@@ -1,4 +1,0 @@
-node_modules/
-*.html
-!assets/*.html
-tests/e2e/out/

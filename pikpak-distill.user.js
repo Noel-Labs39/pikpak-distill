@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.24.1
+// @version      4.25.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.24.1'; // @version と合わせて更新する
+  const VER = '4.25.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -2982,6 +2982,66 @@
   #ppdup:not(.pop):not(.narrow) header .brand > .hbtn[data-a=addlink]{width:auto;padding:0 12px!important}
   #ppdup:not(.pop):not(.narrow) header .brand > .hbtn[data-a=addlink] > span{display:inline}
   @media (max-width:1100px){#ppdup header .hscan > span,#ppdup header .brand > .hbtn[data-a=addlink] > span{display:none!important}#ppdup header .hscan,#ppdup header .brand > .hbtn[data-a=addlink]{width:38px;padding:0!important;justify-content:center}}
+  /* ---- 4.25 シンプル／詳細・整理のホーム（次にやること・絵のタイル・確かめてほしいもの・下に固定の実行） ---- */
+  #ppdup.simple .rail .adv,#ppdup.simple .rail .rl-grp,#ppdup.simple .adv-only{display:none!important}
+  #ppdup.simple header nav{display:none}
+  #ppdup .rail .rl-mode{display:flex;flex:none;gap:2px;margin:8px 6px 0;padding:3px;border-radius:12px;background:var(--panel2)}
+  #ppdup .rail .rl-mode button{flex:1;width:auto!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:7px 4px!important;font-size:12px!important;font-weight:700!important;border-radius:9px!important;color:var(--mute)!important}
+  #ppdup .rail .rl-mode button.on{background:var(--panel)!important;color:var(--fg)!important;box-shadow:0 1px 3px #0003}
+  #ppdup .rail .rl-mode svg{width:16px!important;height:16px!important;color:currentColor!important}
+  #ppdup.pop .rail .rl-mode,#ppdup.narrow .rail .rl-mode,#ppdup.navmin .rail .rl-mode{flex-direction:column;margin:8px 0 0}
+  #ppdup.pop .rail .rl-mode span,#ppdup.narrow .rail .rl-mode span,#ppdup.navmin .rail .rl-mode span{display:none}
+  #ppdup .hm{--warn:#b35f00;--warn-soft:#fff4e0;display:flex;flex-direction:column;gap:18px;max-width:1180px;min-height:100%;box-sizing:border-box}
+  html.pd-dark #ppdup .hm{--warn:#f3a54a;--warn-soft:#3a2a12}
+  #ppdup .hm-next{display:flex;align-items:center;gap:20px;padding:20px 22px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--pri-soft)}
+  #ppdup .hm-next .ic{width:48px;height:48px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--pri-soft);color:var(--pri)}
+  #ppdup .hm-next.ok .ic{background:#1f9d5522;color:var(--ok)}
+  #ppdup .hm-next.warn .ic{background:var(--warn-soft);color:var(--warn)}
+  #ppdup .hm svg.oi{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #ppdup .hm-next .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  #ppdup .hm-next .tx small{font-size:12px;font-weight:800;color:var(--pri)}
+  #ppdup .hm-next .tx b{font-size:20px;line-height:1.35}
+  #ppdup .hm-next .tx span{font-size:13.5px;color:var(--mute);line-height:1.6}
+  #ppdup .hm-next > button{flex:none;height:48px;padding:0 24px;border-radius:24px;font-size:15px}
+  #ppdup .hm-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:2px 0 -6px}
+  #ppdup .hm-h b{font-size:15px}
+  #ppdup .hm-h span{font-size:12.5px;color:var(--mute)}
+  #ppdup .op-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+  #ppdup .op-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--mute);cursor:pointer}
+  #ppdup .op-tile b{font-size:14px;color:var(--fg)}
+  #ppdup .op-tile em{font-style:normal;font-size:20px;font-weight:800;line-height:1}
+  #ppdup .op-tile.on{border-color:var(--pri);background:var(--pri-soft);color:var(--pri)}
+  #ppdup .op-tile.on em{color:var(--pri)}
+  #ppdup .op-tile.on::after{content:'';position:absolute;top:8px;right:8px;width:16px;height:16px;border-radius:50%;background:var(--pri) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+  #ppdup .op-tile.off{border-style:dashed}
+  #ppdup .op-tile.off em,#ppdup .op-tile.off b{color:var(--mute)}
+  #ppdup .op-tile:disabled{opacity:.5;cursor:default;border-style:solid}
+  #ppdup .op-tile.rv{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+  #ppdup .op-tile.rv em,#ppdup .op-tile.rv b{color:var(--warn)}
+  #ppdup .op-tile:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+  #ppdup .hm-rv{display:flex;flex-direction:column;border-radius:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+  #ppdup .hm-rv > div{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line);font-size:13.5px}
+  #ppdup .hm-rv > div:first-child{border-top:0}
+  #ppdup .hm-rv > div > span{flex:1;min-width:0}
+  #ppdup .hm-rv > div > span small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #ppdup .hm-rv i.dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--warn)}
+  #ppdup .hm-rv button{flex:none;height:34px;padding:0 16px;border-radius:17px}
+  #ppdup .hm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  #ppdup .hm-st{display:flex;flex-direction:column;gap:6px;padding:14px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+  #ppdup .hm-st span{font-size:12.5px;color:var(--mute)}
+  #ppdup .hm-st b{font-size:21px}
+  #ppdup .hm-st b small{font-size:13px;font-weight:500;color:var(--mute)}
+  #ppdup .hm-st .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+  #ppdup .hm-st .bar i{display:block;height:100%;background:var(--pri)}
+  #ppdup .op-bar{position:sticky;bottom:0;margin:auto -18px -14px;padding:12px 18px 14px;display:flex;align-items:center;gap:14px;background:var(--panel);border-top:1px solid var(--line);z-index:3}
+  #ppdup .op-bar > div{flex:1;min-width:0;font-size:13.5px;line-height:1.5}
+  #ppdup .op-bar > div small{display:block;color:var(--mute);font-size:12px}
+  #ppdup .op-bar > button{flex:none;height:46px;padding:0 24px;border-radius:23px;font-size:15px}
+  #ppdup.narrow .hm-next{flex-wrap:wrap}
+  #ppdup.narrow .hm-next > button{flex:1 1 100%}
+  #ppdup.narrow .op-tiles{grid-template-columns:repeat(3,1fr)}
+  #ppdup.narrow .op-bar{display:none}
+  #ppdup.narrow .hm{padding-bottom:90px}
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
@@ -3018,6 +3078,8 @@
     set: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     log: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5V8h4M10 12h5M10 15.5h5"/></svg>',
     setinfo: '<svg viewBox="0 0 24 24"><path d="M8 4v12M4.5 12.5L8 16l3.5-3.5"/><path d="M16 20V8M12.5 11.5L16 8l3.5 3.5"/></svg>',
+    simple: '<svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/></svg>',
+    adv: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>',
     changelog: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   };
   const IC = {
@@ -3053,16 +3115,17 @@
       <div class="rl-grp" aria-hidden="true">見る</div>
       <button data-a="lib" data-v="recent" data-rail="lib-recent" title="最近追加したもの（追加日の新しい順）">${RAIL_IC.recent}<span>最近の追加</span><i class="rb" data-r="rb-recent"></i></button>
       <button data-a="lib" data-v="cont" data-rail="lib-cont" title="続きを見る（途中で止めた動画）">${RAIL_IC.cont}<span>続きを見る</span></button>
-      <button data-a="lib" data-v="people" data-rail="lib-people" title="出演者・販売者（作品の情報から、出演者・販売者ごとに作品を並べます。フォルダは動かしません）">${RAIL_IC.people}<span>出演者・販売者</span></button>
-      <button data-a="lib" data-v="star" data-rail="lib-star" title="スター付き">${RAIL_IC.star}<span>スター</span><i class="rb" data-r="rb-star"></i></button>
-      <button data-a="lib" data-v="hist" data-rail="lib-hist" title="再生した履歴">${RAIL_IC.hist}<span>再生履歴</span><i class="rb" data-r="rb-hist"></i></button>
+      <button data-a="lib" data-v="people" data-rail="lib-people" class="adv" title="出演者・販売者（作品の情報から、出演者・販売者ごとに作品を並べます。フォルダは動かしません）">${RAIL_IC.people}<span>出演者・販売者</span></button>
+      <button data-a="lib" data-v="star" data-rail="lib-star" class="adv" title="スター付き">${RAIL_IC.star}<span>スター</span><i class="rb" data-r="rb-star"></i></button>
+      <button data-a="lib" data-v="hist" data-rail="lib-hist" class="adv" title="再生した履歴">${RAIL_IC.hist}<span>再生履歴</span><i class="rb" data-r="rb-hist"></i></button>
       <div class="rl-grp" aria-hidden="true">片付ける</div>
-      <button data-a="lib" data-v="dl" data-rail="lib-dl" title="追加したもの（リンク・マグネットで追加した作品の保存状況とダウンロードの進み具合）">${RAIL_IC.dl}<span>追加したもの</span><i class="rb" data-r="rb-dl"></i></button>
-      <button data-a="lib" data-v="cand" data-rail="lib-cand" title="消す候補（見ながら仕分けで D を付けたもの）">${RAIL_IC.cand}<span>消す候補</span><i class="rb" data-r="rb-cand"></i></button>
+      <button data-a="lib" data-v="dl" data-rail="lib-dl" class="adv" title="追加したもの（リンク・マグネットで追加した作品の保存状況とダウンロードの進み具合）">${RAIL_IC.dl}<span>追加したもの</span><i class="rb" data-r="rb-dl"></i></button>
+      <button data-a="lib" data-v="cand" data-rail="lib-cand" class="adv" title="消す候補（見ながら仕分けで D を付けたもの）">${RAIL_IC.cand}<span>消す候補</span><i class="rb" data-r="rb-cand"></i></button>
       <button data-a="lib" data-v="trash" data-rail="lib-trash" title="ゴミ箱（中身を見る・元に戻す・完全に削除）">${RAIL_IC.trash}<span>ゴミ箱</span><i class="rb" data-r="rb-trash"></i></button>
       <div class="rl-sep"></div>
       <button data-a="settings" data-rail="set" title="設定（表示・再生・整理・情報）">${RAIL_IC.set}<span>設定</span></button>
-      <button class="rl-sub" data-a="log" title="ログを見る・不具合を報告する">${RAIL_IC.log}<span>ログ・不具合の報告</span></button>
+      <button class="rl-sub adv" data-a="log" title="ログを見る・不具合を報告する">${RAIL_IC.log}<span>ログ・不具合の報告</span></button>
+      <div class="rl-mode" role="group" aria-label="見せ方"><button data-a="uimode" data-v="simple" title="シンプル（よく使う機能だけ）" aria-label="シンプル">${RAIL_IC.simple}<span>シンプル</span></button><button data-a="uimode" data-v="adv" title="詳細（すべての機能）" aria-label="詳細">${RAIL_IC.adv}<span>詳細</span></button></div>
       <button class="rl-acct" data-a="acct" data-r="acct" title="PikPak のログイン状態と同期"></button>
     </aside>
     <header>
@@ -3111,11 +3174,12 @@
   EN.push(...[["まず PikPak の中身を読み込みます", "First, load your PikPak contents"], ["フォルダとファイルの一覧を読み込んで、重複や不要ファイルを見つけます。", "Loads the list of folders and files to find duplicates and unneeded files. "], ["読むだけで、ファイルは何も変更しません。", "It only reads; nothing is changed."], ["読み込みを始める", "Start loading"], ["あとで", "Later"], ["次からは確認しない", "Don't ask again"], ["リンクを追加", "Add links"], ["リンク", "Links"], ["販売者を調べています", "Looking up sellers"], ["一時停止", "Pause"], ["再開", "Resume"], ["分かった ", "Found "], ["分からない ", "Unknown "], ["横向きにすると見やすくなります", "Rotate to landscape for a better view"], ["このまま使う", "Use as is"], ["残り ", "Left "]]);
   EN.push(...[["📦 解凍", "📦 Extract"], ["解凍できます", "Can be extracted"], ["パスワードが必要です", "Password required"], ["パスワードが違います", "Wrong password"], ["記録したパスワードで開けました", "Opened with a saved password"], ["解凍できたら元の圧縮ファイルをゴミ箱へ", "Move the archive to trash after extracting"], ["解凍するもの ", "To extract: "], ["件を解凍", " to extract"], ["試す", "Try"]]);
   EN.push(...[["仕分け後の確認：置き場所が違う", "After-sort check: wrong place"], ["置き場所の修正", "Fix placement"], ["同じ品番が複数", "Same ID in several places"], ["同じ品番のフォルダが複数（確認用）", "Same ID in several folders (for review)"], ["販売者違い", "Wrong seller"], ["置き場所違い", "Wrong place"], ["販売者が判明", "Seller found"], ["重複", "Duplicate"]]);
+  EN.push(...[["PikPak で追加・削除したものを反映します。読むだけで、ファイルは何も変更しません。", "Picks up what you added or deleted in PikPak. It only reads; no files are changed."], ["前回の読み込みから ", "Since the last load: "], ["販売者がまだ分からない作品が ", "Works whose seller is not known yet: "], ["調べるだけで、フォルダは動かしません。調べた結果は記録するので、次からは待ちません。", "This only looks them up; no folders are moved. Results are saved, so there is no wait next time."], ["確かめてほしいものが ", "Items to check: "], ["中身が違うかもしれないものです。自動では消さず、名前も変えません。", "Their contents may differ, so they are not deleted or renamed automatically."], ["整理できるものが ", "Items to organize: "], ["下の絵で、入れるもの・外すものを選べます。消すものは PikPak のゴミ箱へ移します（戻せます）。", "Use the tiles below to include or skip each kind. Deleted items go to the PikPak trash (you can restore them)."], ["まとめて実行（", "Run all ("], ["実行（", "Run ("], ["整理は済んでいます", "Everything is organized"], ["PikPak でファイルを追加・操作したら、「読み込み直す」で最新にできます。", "After adding or changing files in PikPak, use \"Reload\" to update."], ["最近の追加を見る", "See recently added"], ["次にやること", "Next step"], ["青＝実行する・点線＝外す（押して切り替え）", "Blue = run · dashed = skip (click to switch)"], ["確かめてほしいもの ", "Please check: "], ["確かめてほしいもの", "Please check"], ["（まとめて実行には入りません）", " (not included in \"Run all\")"], ["自動では消しません。決めると「まとめて実行」に入ります", "Not deleted automatically. Once you decide, they join \"Run all\""], ["同じか分からない動画", "Videos that may or may not be the same"], ["不要か分からないファイル ", "Files that may be junk: "], ["広告かどうか、名前だけでは決められないもの", "Can't tell from the name alone whether it's an ad"], ["中身が違うかもしれないフォルダ ", "Folders whose contents may differ: "], ["(1) が付いたフォルダ・同じ名前のフォルダ", "Folders with (1) or with the same name"], ["販売者が分からない作品 ", "Works with an unknown seller: "], ["調べても見つからなかった・名前が分かれたもの", "Not found, or the name differs between sites"], ["整理で空く容量（目安）", "Space freed (estimate)"], ["不要ファイルと重複の合計", "Junk files and duplicates combined"], ["PikPak の使用量", "PikPak storage used"], ["読み込んだ中身", "Loaded"], ["まとめて実行：", "Run all: "], ["不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）", "In order: junk → duplicates → sort → sellers → names → folder names → tidy. Deleted items go to the trash (restorable)"], ["押すと「まとめて実行」から外します", "Click to skip it in \"Run all\""], ["押すと「まとめて実行」に入れます", "Click to include it in \"Run all\""], ["対象はありません", "Nothing to do"], ["読み込み済みです。「次にやること」か、下の「まとめて実行」から進められます。", "Loaded. Continue from \"Next step\" or \"Run all\" below."], ["見せ方", "View mode"], ["シンプル（よく使う機能だけ）", "Simple (only the most-used features)"], ["詳細（すべての機能）", "Advanced (all features)"], ["シンプル：よく使う機能だけ。詳細：すべての機能（1〜8 のステップ・スター・再生履歴・ログなど）。どちらでも記録や判定は同じです", "Simple: only the most-used features. Advanced: everything (steps 1–8, stars, history, log, etc.). Your records and decisions are the same in both"]]);
   EN.sort((a, b) => b[0].length - a[0].length); // 長い言い回しから先に置き換える
   const EN_MAP = new Map(EN);
   const EN_UNIT = EN.filter(([a]) => a.length > 1 && /^(件|項目|組|作品|本)./.test(a));
   // 1 語だけで表示される単位・見出し（文の途中では訳さない）
-  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders' };
+  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', ファイル: 'files' };
   // 列ごとの訳し分け（種類の列は単数形）
   const EN_COL = { 'c-kind': { フォルダ: 'Folder', ビデオ: 'Video', イメージ: 'Image', 字幕: 'Subtitles' } };
   const HAS_JA = /[\u3040-\u30ff\u4e00-\u9fff\uff01-\uff5e]/;
@@ -3270,6 +3334,28 @@
   const junkChecked = (p) => (junkSel.has(p.id) ? junkSel.get(p.id) : p.level === 'del');
   // ほかのステップで使うファイル（オンのときは「作品と関係ない」と判断したものを除く）
   const workFiles = () => (junkEnabled() ? (prepJunk(files, folders), files).filter((f) => { const j = junkInfo(f); return !j || j.level !== 'del'; }) : files);
+  // シンプル／詳細（Simple / Advanced）：出す機能を変えるだけ。記録や判定は同じ
+  //   はじめての人はシンプル。もう読み込んだことのある人は、いまと同じ見た目の「詳細」から始める
+  const LS_UIMODE = 'ppdup:uimode:v1';
+  let uiMode = lsGet(LS_UIMODE) === 'simple' || (!lsGet(LS_UIMODE) && !meta) ? 'simple' : 'adv';
+  if (!lsGet(LS_UIMODE)) lsSet(LS_UIMODE, uiMode);
+  const isSimple = () => uiMode === 'simple';
+  function applyUiMode() {
+    root.classList.toggle('simple', isSimple());
+    root.querySelectorAll('[data-a=uimode]').forEach((b) => { const on = b.dataset.v === uiMode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+  }
+  function setUiMode(m) {
+    const v = m === 'simple' ? 'simple' : 'adv'; if (v === uiMode) return;
+    uiMode = v; lsSet(LS_UIMODE, v); applyUiMode();
+    log('info', '見せ方を' + (v === 'simple' ? 'シンプル' : '詳細') + 'に変更');
+    if (root.classList.contains('on') && !busy && !libSt) setView(view);
+    if (document.getElementById('pd-set')) renderSettings();
+  }
+  applyUiMode();
+  // まとめて実行に入れないもの（ホームの絵のタイルで外したもの。次に開いたときも外したまま）
+  const LS_OPOFF = 'ppdup:opoff:v1';
+  const opOff = new Set(lsJson(LS_OPOFF, []));
+  const saveOpOff = () => { lsSetJson(LS_OPOFF, [...opOff]); };
 
 
   // ---------- ログイン切れの自動回復 ----------
@@ -3439,7 +3525,7 @@
       if (!play) prim = [];
       ctx = [...all('[data-r=tb] button').filter((x) => !x.closest('.tr-path')), ...all('[data-r=tsel] button:not([data-ta=play])')];
     } else {
-      const dk = all('.sv-dock .dk-b button').sort((x, y) => (y.classList.contains('pri') - x.classList.contains('pri')) || ((y.dataset.a === 'rescan') - (x.dataset.a === 'rescan')));
+      const dk = all('.hm-act button').filter((x, i, a) => a.findIndex((y) => y.dataset.a === x.dataset.a && y.dataset.v === x.dataset.v) === i).sort((x, y) => (y.classList.contains('pri') - x.classList.contains('pri')) || ((y.dataset.a === 'rescan') - (x.dataset.a === 'rescan')));
       prim = dk.slice(0, 2); ctx = dk.slice(2);
     }
     prim = prim.filter(Boolean);
@@ -3825,33 +3911,74 @@
       ],
       sd, pend, unknown,
       junkReview: jp.filter((x) => x.level === 'review').length,
+      free: { junk: (() => { const ids = new Set(jp.filter((x) => x.level === 'del').map((x) => x.id)); return files.reduce((a, f) => a + (ids.has(f.id) ? +f.size || 0 : 0), 0); })(), dup: sd.auto.reduce((a, x) => a + (+x.del.size || 0), 0) },
     };
   }
-  function onePanelHtml() {
-    if (!hasScan()) return '';
+  // ---- 整理のホーム（AJ・AN：次にやること → 絵のタイル → 確かめてほしいもの → 下に固定の実行） ----
+  //   タイル：絵＋短い名前＋件数。押すと「まとめて実行」に入れる・外す（外したものは次に開いたときも外したまま）
+  const OI = (d) => `<svg class="oi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const OP_TILE = {
+    junk: ['不要', OI('<path d="M4 7h16M9.5 7V4.8h5V7"/><path d="M6 7l1 12.2A1.5 1.5 0 0 0 8.5 20.6h7a1.5 1.5 0 0 0 1.5-1.4L18 7"/><path d="M10 11v6M14 11v6"/>')],
+    dup: ['重複', OI('<rect x="3" y="4" width="11" height="13" rx="2"/><path d="M8 8h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10"/>')],
+    sort: ['仕分け', OI('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M8.5 13h7M13 10.5l2.5 2.5-2.5 2.5"/>')],
+    seller: ['販売者', OI('<path d="M4.5 9.5L6 4.5h12l1.5 5"/><path d="M4.5 9.5h15v.8a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M6 13v7h12v-7M10 20v-4h4v4"/>')],
+    name: ['名前', OI('<path d="M4 7V5h10v2M9 5v14M7 19h4"/><path d="M14.5 12.5h6M17.5 12.5V19M16 19h3"/>')],
+    ren: ['フォルダ名', OI('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M9.5 15.5l4.5-4.5 1.6 1.6-4.5 4.5H9.5z"/>')],
+    clean: ['片付け', OI('<path d="M12 3.5l1.6 4.4L18 9.5l-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>')],
+  };
+  const OI_ALERT = OI('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/>');
+  const OI_OK = OI('<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.7L16.2 9.5"/>');
+  const OI_SCAN = OI('<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>');
+  const OI_GO = OI('<path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/>');
+  // 人が確かめるもの（まとめて実行には入れない）
+  function opReview(P, c) {
+    const rv = [];
+    P.sd.review.forEach((g) => rv.push({ t: '同じか分からない動画', sub: `${g.key.replace('#', ' -')}（${g.why}）`, b: `<button data-opcmp="${esc(g.key)}" title="2 本を並べて見比べる">比べる</button>` }));
+    if (P.junkReview) rv.push({ t: `不要か分からないファイル ${P.junkReview} 件`, sub: '広告かどうか、名前だけでは決められないもの', b: '<button data-step="junk">見る</button>' });
+    if (c && c.cleanSkip) rv.push({ t: `中身が違うかもしれないフォルダ ${c.cleanSkip} 件`, sub: '(1) が付いたフォルダ・同じ名前のフォルダ', b: '<button data-step="clean">見る</button>' });
+    if (P.unknown) rv.push({ t: `販売者が分からない作品 ${P.unknown} 件`, sub: '調べても見つからなかった・名前が分かれたもの', b: '<button data-step="seller">見る</button>' });
+    return rv;
+  }
+  // 次にやること（上から順に最初のもの）
+  function opNext(P, nrv, total, staleH) {
+    if (staleH >= 24) return { cls: 'warn', ic: OI_SCAN, t: `前回の読み込みから ${staleH >= 48 ? Math.floor(staleH / 24) + ' 日' : staleH + ' 時間'}たっています`, d: 'PikPak で追加・削除したものを反映します。読むだけで、ファイルは何も変更しません。', b: '<button class="pri" data-a="rescan">読み込み直す</button>' };
+    if (P.pend) return { ic: OP_TILE.seller[1], t: `販売者がまだ分からない作品が ${P.pend} 件あります`, d: '調べるだけで、フォルダは動かしません。調べた結果は記録するので、次からは待ちません。', b: `<button class="pri" data-a="oplookup">販売者を調べる（${P.pend} 件）</button>` };
+    if (nrv) return { cls: 'warn', ic: OI_ALERT, t: `確かめてほしいものが ${nrv} 件あります`, d: '中身が違うかもしれないものです。自動では消さず、名前も変えません。', b: '<button class="pri" data-a="opreview">確かめる</button>' };
+    if (total) return { ic: OI_GO, t: `整理できるものが ${total} 件あります`, d: '下の絵で、入れるもの・外すものを選べます。消すものは PikPak のゴミ箱へ移します（戻せます）。', b: `<button class="pri" data-a="onepass"${busy ? ' disabled' : ''}>まとめて実行（${total}）</button>` };
+    return { cls: 'ok', ic: OI_OK, t: '整理は済んでいます', d: 'PikPak でファイルを追加・操作したら、「読み込み直す」で最新にできます。', b: '<button class="pri" data-a="lib" data-v="recent">最近の追加を見る</button>' };
+  }
+  function homeHtml(c, staleH) {
     const P = onePlan();
-    const total = P.auto.reduce((a, x) => a + x[2], 0);
-    const rv = P.sd.review;
-    const rvRow = (g) => `<div class="op-rv"><div class="op-rvh"><b>${esc(g.key.replace('#', ' -'))}</b><span class="pd-tag">${esc(g.why)}</span><span class="sp"></span><button data-opcmp="${esc(g.key)}" title="2 本を並べて見比べる">▶ 見比べ</button></div>${g.items.map((f) => { const m = metaGet(f); return `<div class="op-rf"><span>${esc(f.name)}</span><small>${esc(f.path || '')}</small><em>${fmt(f.size)}${m.res ? ' ・ ' + m.res : ''}${m.dur ? ' ・ ' + fmtClock(m.dur) : ''}</em></div>`; }).join('')}</div>`;
-    const tabs = [
-      ['dup', '違う可能性がある重複', rv.length],
-      ['junk', '不要ファイル（要確認）', P.junkReview],
-      ['seller', '販売者が分からない', P.unknown],
-    ].filter((x) => x[2]);
-    return `<section class="op">
-      <div class="op-hd"><b>まとめて整理</b><span class="note">判定した結果です。自動で決まった分は件数だけ、人が決めるものだけを下に並べています</span></div>
-      ${P.pend ? `<div class="op-base"><span>販売者が<b>未調査の作品が ${P.pend} 件</b>あります。調べると、販売者ごとの仕分けに入ります（調べた結果は記録されるので次からは待ちません）</span><button class="pri" data-a="oplookup">販売者を調べる</button></div>` : ''}
-      <div class="op-auto">${P.auto.map(([k, t, n, u, d]) => `<button class="op-a${n ? '' : ' zero'}" data-step="${k}" title="開くと中身を見られます"><span>${t}</span><b>${n.toLocaleString()}<small> ${u}</small></b><em>${d}</em></button>`).join('')}</div>
-      ${tabs.length ? `<div class="op-q"><b>人が決めるもの</b>${tabs.map(([k, t, n]) => `<button data-step="${k}">${t} <i>${n}</i></button>`).join('')}</div>` : '<div class="op-q"><b>人が決めるものはありません</b></div>'}
-      ${rv.length ? `<div class="op-rvs">${rv.slice(0, 5).map(rvRow).join('')}${rv.length > 5 ? `<button class="lnk" data-step="dup">ほか ${rv.length - 5} 組を見る →</button>` : ''}</div>` : ''}
-      <div class="op-run"><div><b>${total ? `まとめて実行すると：${P.auto.filter((x) => x[2]).map(([, t, n, u]) => `${t} ${n} ${u}`).join(' ・ ')}` : '実行するものはありません'}</b><div class="note">不要ファイル → 重複 → 作品ごと → 販売者ごと → ファイル名 → フォルダ名 → 片付け の順。消すものは PikPak のゴミ箱へ（戻せます）。人が決めるもの（違う可能性がある重複）は、消さず名前も変えません</div></div><span class="sp"></span><button class="pri" data-a="onepass"${total && !busy ? '' : ' disabled'}>まとめて実行</button></div>
-    </section>`;
+    const on = P.auto.filter((x) => x[2] && !opOff.has(x[0]));
+    const total = on.reduce((a, x) => a + x[2], 0);
+    const rv = opReview(P, c);
+    const nrv = P.sd.review.length + P.junkReview + ((c && c.cleanSkip) || 0) + P.unknown;
+    const nx = opNext(P, nrv, total, staleH);
+    const tile = ([k, t, n, u, d]) => {
+      const [nm, ic] = OP_TILE[k]; const st = !n ? 'zero' : opOff.has(k) ? 'off' : 'on';
+      const tip = `${t}：${d}（${n} ${u}）。${!n ? '対象はありません' : st === 'on' ? '押すと「まとめて実行」から外します' : '押すと「まとめて実行」に入れます'}`;
+      return `<button class="op-tile ${st}" data-optile="${k}"${n ? ` aria-pressed="${st === 'on'}"` : ' disabled'} title="${esc(tip)}" aria-label="${esc(tip)}">${ic}<b>${nm}</b><em>${n.toLocaleString()}</em></button>`;
+    };
+    const free = (on.some((x) => x[0] === 'junk') ? P.free.junk : 0) + (on.some((x) => x[0] === 'dup') ? P.free.dup : 0);
+    const qOk = quota && quota.usage > 0;
+    const pct = qOk && quota.limit > 0 ? Math.min(100, Math.round(quota.usage / quota.limit * 100)) : 0;
+    const bar = total ? `<div class="op-bar hm-act" data-r="opbar"><div><b>まとめて実行：</b>${esc(on.map(([k, , n]) => `${OP_TILE[k][0]} ${n}`).join('・'))}<small>不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）</small></div><button class="pri" data-a="onepass"${busy ? ' disabled' : ''}>実行（${total}）</button></div>` : '';
+    const top = `<div class="hm-next${nx.cls ? ' ' + nx.cls : ''} hm-act" data-r="hmnext"><span class="ic">${nx.ic}</span><div class="tx"><small>次にやること</small><b>${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>${nx.b}</div>
+      <div class="hm-h"><b>まとめて整理</b><span>青＝実行する・点線＝外す（押して切り替え）</span></div>
+      <div class="op-tiles" data-r="optiles">${P.auto.map(tile).join('')}${nrv ? `<button class="op-tile rv" data-a="opreview" title="${esc(`確かめてほしいもの ${nrv} 件（まとめて実行には入りません）`)}" aria-label="${esc(`確かめてほしいもの ${nrv} 件`)}">${OI_ALERT}<b>要確認</b><em>${nrv}</em></button>` : ''}</div>
+      ${rv.length ? `<div class="hm-h" data-r="oprv"><b>確かめてほしいもの</b><span>自動では消しません。決めると「まとめて実行」に入ります</span></div><div class="hm-rv">${rv.slice(0, 6).map((x) => `<div><i class="dot"></i><span>${esc(x.t)}<small>${esc(x.sub)}</small></span>${x.b}</div>`).join('')}${rv.length > 6 ? `<div><span>ほか ${rv.length - 6} 件</span><button data-step="dup">すべて見る</button></div>` : ''}</div>` : ''}
+      <div class="hm-stats">
+        <div class="hm-st"><span>整理で空く容量（目安）</span><b>${esc(fmt(free))}</b><span>不要ファイルと重複の合計</span></div>
+        ${qOk ? `<div class="hm-st"><span>PikPak の使用量</span><b>${esc(fmtCap(quota.usage))}${quota.limit > 0 ? ` <small>／ ${esc(fmtCap(quota.limit))}</small>` : ''}</b>${quota.limit > 0 ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}</div>` : ''}
+        <div class="hm-st"><span>読み込んだ中身</span><b>${meta.nfi.toLocaleString()} <small>ファイル</small></b><span>フォルダ ${meta.nfo.toLocaleString()}</span></div>
+      </div>`;
+    return { top, bar };
   }
   let oneRunning = false;
   async function runOnePass() {
     if (busy || oneRunning || !ensureSession(view)) return;
     const P = onePlan();
-    const sum = P.auto.filter((x) => x[2]).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
+    const sum = P.auto.filter((x) => x[2] && !opOff.has(x[0])).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
     if (!sum) { status('実行するものはありません'); return; }
     if (!confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum + tr('\n\nよろしいですか？'))) return;
     oneRunning = true; window.__ppdupStop = false;
@@ -3859,13 +3986,13 @@
     const step = (t) => status(`まとめて実行：${t}`);
     try {
       // 1. 不要ファイル
-      if (junkEnabled()) {
+      if (junkEnabled() && !opOff.has('junk')) {
         jplan = buildJunkPlan(files, folders);
         const list = jplan.filter((x) => x.level === 'del' && junkChecked(x)).map((x) => files.find((f) => f.id === x.id)).filter(Boolean);
         if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e)); busy = false; done.push(`不要ファイル ${r.n} 件`); }
       }
       // 2. 重複（自動で決まったものだけ）
-      if (!window.__ppdupStop) {
+      if (!window.__ppdupStop && !opOff.has('dup')) {
         const sd = smartDup(); const list = sd.auto.map((x) => x.del).filter((f) => files.some((y) => y.id === f.id));
         if (list.length) {
           step('重複をゴミ箱へ'); busy = true; renderNav();
@@ -3879,6 +4006,7 @@
       // 3〜7. 仕分け・販売者・名前・フォルダ名・片付け（各ステップの実行をそのまま使う）
       for (const v of ['sort', 'seller', 'name', 'ren', 'clean']) {
         if (window.__ppdupStop) break;
+        if (opOff.has(v)) continue;
         if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } done.push(`販売者ごとに仕分け ${n} 作品`); continue; }
         if (!stepOn(v)) continue;
         kitPlan(v); if (v === 'name') hold.forEach((id) => kitSetOff('name', id, true));
@@ -3896,8 +4024,6 @@
   // 初めて読み込むときは、いきなり読み込まずに案内を出す（「次からは確認しない」で省略）
   const LS_SCANASK = 'ppdup:scanask:v1';
   const scanAsk = () => { return lsGet(LS_SCANASK) !== '0'; };
-  // 読み込み済みのときのダッシュボード（大きな数字・作業カード・最近追加したもの・右下のボタン群）
-  const DASH_TINT = { junk: ['#fdebe1', '#c2561a'], name: ['#f1ebff', '#6a3fd1'], sort: ['#e6f6ee', '#17703f'], ren: ['#fff4dc', '#8a5600'], dup: ['#e8efff', '#306fff'], clean: ['#e3f4f7', '#0f6f80'], seller: ['#fde8f0', '#b4235f'] };
   // ---- ホームの直下に新しく増えたフォルダの見守りと、そのフォルダだけの確認 ----
   const LS_TOPSEEN = 'ppdup:topseen:v1';
   let scopeTop = null; // 確認中のフォルダ（folders の項目）
@@ -3918,47 +4044,26 @@
   function scopeBannerHtml() {
     return `<div class="sv-stale nt-scope" style="border-color:#306fff"><b>「${esc(scopeTop.name)}」の中を中心に確認しています</b><span class="note"> 重複は、ほかのフォルダにある同じファイルとも比べています</span> <button data-a="ntclear">すべてに戻す</button></div>`;
   }
-  function renderDash(where, c, next) {
-    const done = allDone(c);
-    const when = fmtDate(meta.at);
+  function renderDash(where, c) {
     const staleH = Math.floor((Date.now() - meta.at) / 3600000);
-    const stat = (l, v, u, d, cls) => `<div class="db-st${cls ? ' ' + cls : ''}"><span>${l}</span><b>${v}<small>${u}</small></b><em>${d}</em></div>`;
-    const qv = quota && quota.usage ? fmtCap(quota.usage).split(' ') : ['—', ''];
-    const todo = WORK.filter((k) => c[k] > 0).length;
-    const card = (k) => {
-      const i = STEPS.findIndex((x) => x.v === k), [bg, fg] = DASH_TINT[k];
-      const off = (k === 'name' && !nameEnabled()) || (k === 'junk' && !junkEnabled()) || (k === 'seller' && !sellerEnabled());
-      const n = c[k] || 0, warn = (k === 'clean' && !n && c.cleanSkip) || (k === 'junk' && !n && c.junkReview);
-      const v = off ? 'オフ' : n ? `${n} ${UNIT_OF[k]}` : warn ? `要確認 ${warn} 件` : '対象なし';
-      return `<button class="db-tk${off || (!n && !warn) ? ' zero' : ''}${k === next ? ' next' : ''}" data-step="${k}" style="--tk-bg:${bg};--tk-fg:${fg}" title="${esc(STEPS[i].d)}"><span class="n">${i + 1}</span><b>${esc(STEPS[i].t)}</b><em>${esc(v)}</em><span class="go">${k === next ? 'おすすめ：' : ''}${off ? '設定で使う' : n || warn ? '確認する' : '見る'} →</span></button>`;
-    };
     const rec = files.filter((f) => f.ct).sort((a, b) => Date.parse(b.ct) - Date.parse(a.ct)).slice(0, 6);
     const th = (f) => `<button class="db-th" data-a="lib" data-v="recent" title="${esc(f.name)}"><span class="im">${f.thumb ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(f.thumb)}" alt="">` : ICON_FILE({ name: f.name, ext: extOf(f.name) })}</span><b>${esc(f.name)}</b><small>${new Date(Date.parse(f.ct)).toLocaleDateString(loc(), { month: 'numeric', day: 'numeric' })}・${fmt(f.size)}</small></button>`;
-    const nx = next && STEPS.find((s) => s.v === next);
-    const quick = [['tree', 'フォルダ一覧', '見る・再生'], ['lib:dl', '追加したもの', libBadge.dl ? libBadge.dl + ' 件 進行中' : '進み具合'], ['lib:recent', '最近の追加', '直近 7 日'], ['lib:cont', '続きを見る', '途中から'], ['lib:hist', '再生履歴', '見たもの'], ['lib:star', 'スター', 'スター付き'], ['lib:trash', 'ゴミ箱', quota ? fmtCap(quota.trash) : '中身を見る']];
-    $('[data-r=main]').innerHTML = `<div class="db">
-      <div class="db-hd"><h2>整理</h2><span class="db-chip on" title="読み込んだ場所">${esc(where)}</span><span class="sp"></span><span class="note">前回の読み込み：${esc(when)}（フォルダ ${meta.nfo.toLocaleString()} ／ ファイル ${meta.nfi.toLocaleString()}）</span></div>
-      ${staleH >= 6 && staleH < 24 ? `<div class="sv-stale">前回の読み込みから ${staleH >= 48 ? Math.floor(staleH / 24) + ' 日' : staleH + ' 時間'}たっています。PikPak で追加・削除したものは「読み込み直す」で反映されます。</div>` : ''}
-      <div class="db-stats">${stat('使用量', qv[0], ' ' + (qv[1] || ''), quota && quota.limit > 0 ? `${fmtCap(quota.limit)} 中 ${Math.round(quota.usage / quota.limit * 100)}%` : '契約容量', 'pri')}${stat('ファイル', meta.nfi.toLocaleString(), ' 件', `フォルダ ${meta.nfo.toLocaleString()}`)}${stat('重複', String(c.dup || 0), ' 組', '同じ作品が複数')}${stat('残っている作業', String(todo), ' 件', done ? 'すべて完了' : nx ? 'おすすめ：' + esc(nx.t) : '')}</div>
+    const H = homeHtml(c, staleH);
+    $('[data-r=main]').innerHTML = `<div class="db hm">
+      <div class="db-hd"><h2>整理</h2><span class="db-chip on" title="読み込んだ場所">${esc(where)}</span><span class="sp"></span><span class="note">前回の読み込み：${esc(fmtDate(meta.at))}（フォルダ ${meta.nfo.toLocaleString()} ／ ファイル ${meta.nfi.toLocaleString()}）</span></div>
       ${newTopHtml()}
-      ${onePanelHtml()}
-      <div class="db-main">
-        <div class="db-tasks">${WORK.map(card).join('')}</div>
-        <div class="db-card"><div class="db-ct"><i></i>最近追加したもの<span class="sp"></span><button class="lnk" data-a="lib" data-v="recent">すべて見る →</button></div><div class="db-ths">${rec.map(th).join('') || '<div class="note">この 30 日に追加したものはありません</div>'}</div></div>
-      </div>
-      <label class="sv-opt" title="オンにすると、作品と関係ないファイルを、仕分け・名前の変更・重複比較の対象から外します（「2. 不要ファイルを削除」で確認・削除できます）"><span class="sw"><input type="checkbox" data-a="junkopt"${junkEnabled() ? ' checked' : ''}><i></i></span><span><b>作品と関係ないファイルを除外する</b><small>広告・宣伝のファイルや 10MB 以下のファイルなどを、ほかの作業の対象から外します</small></span></label>
-      <div class="sv-dock"><button class="dk-h" data-a="dockx" title="メニューを広げる・たたむ" aria-label="メニューを広げる"><i></i></button>
-        <div class="dk-b"><button data-a="addlink">リンクを追加</button><button data-a="rescan">読み込み直す</button>${nx ? `<button class="pri" data-step="${nx.v}">おすすめ：${STEPS.indexOf(nx) + 1}. ${esc(nx.t)} →</button>` : '<button class="pri" data-a="tree">フォルダ一覧へ →</button>'}</div>
-        <div class="dk-q">${quick.map(([k, t, d]) => `<button ${k === 'tree' ? 'data-a="tree"' : `data-a="lib" data-v="${k.slice(4)}"`}><b>${t}</b><small>${esc(d)}</small></button>`).join('')}</div>
-      </div>
+      ${H.top}
+      <div class="db-card adv-only"><div class="db-ct"><i></i>最近追加したもの<span class="sp"></span><button class="lnk" data-a="lib" data-v="recent">すべて見る →</button></div><div class="db-ths">${rec.map(th).join('') || '<div class="note">この 30 日に追加したものはありません</div>'}</div></div>
+      <label class="sv-opt adv-only" title="オンにすると、作品と関係ないファイルを、仕分け・名前の変更・重複比較の対象から外します（「2. 不要ファイルを削除」で確認・削除できます）"><span class="sw"><input type="checkbox" data-a="junkopt"${junkEnabled() ? ' checked' : ''}><i></i></span><span><b>作品と関係ないファイルを除外する</b><small>広告・宣伝のファイルや 10MB 以下のファイルなどを、ほかの作業の対象から外します</small></span></label>
+      ${H.bar}
     </div>`;
-    status(done ? '整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。' : '読み込み済みです。カードから作業を選べます。');
+    status(allDone(c) ? '整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。' : '読み込み済みです。「次にやること」か、下の「まとめて実行」から進められます。');
   }
   function renderScan() {
     const where = scanWhereLabel();
     const c = counts();
     const next = c && (WORK.find((k) => c[k] > 0));
-    if (meta && c && !busy) { renderDash(crumbs().map((x) => x.name).filter(Boolean).join(' › ') || meta.where || 'ホーム', c, next); return; }
+    if (meta && c && !busy) { renderDash(crumbs().map((x) => x.name).filter(Boolean).join(' › ') || meta.where || 'ホーム', c); return; }
     const val = (k) => {
       if ((k === 'name' && !nameEnabled()) || (k === 'junk' && !junkEnabled()) || (k === 'seller' && !sellerEnabled())) return { v: 'オフ', cls: 'off' };
       if (c[k]) return { v: c[k], u: UNIT_OF[k], cls: 'todo' };
@@ -6108,6 +6213,7 @@
       <div class="tabs" role="tablist">${SET_TABS.map(([k, l]) => `<button role="tab" data-s="tab" data-v="${k}" class="${setTab === k ? 'on' : ''}" aria-selected="${setTab === k}">${l}</button>`).join('')}</div>
       <div class="bd">
         ${sec('view') ? `<h3>表示</h3>
+        <div class="row"><span><b>見せ方</b><small>シンプル：よく使う機能だけ。詳細：すべての機能（1〜8 のステップ・スター・再生履歴・ログなど）。どちらでも記録や判定は同じです</small></span><span class="seg">${[['simple', 'シンプル'], ['adv', '詳細']].map(([k, l]) => `<button data-s="uimode" data-v="${k}" class="${uiMode === k ? 'on' : ''}" aria-pressed="${uiMode === k}">${l}</button>`).join('')}</span></div>
         <div class="row"><span><b>テーマ</b></span><span class="seg">${[['light', 'ライト'], ['dark', 'ダーク'], ['auto', '自動']].map(([k, l]) => `<button data-s="theme" data-v="${k}" class="${th === k ? 'on' : ''}">${l}</button>`).join('')}</span></div>
         <div class="row col"><b>開き方</b>${[['full', '全画面（おすすめ）', 'PikPak の画面を Dedupe に切り替えて、広い画面で使います'], ['pop', 'ポップアップ', 'PikPak の画面の上に重ねて開きます。動かしたり大きさを変えたりでき、後ろの PikPak もそのまま使えます']].map(([k, l, d]) => `<label><input type="radio" name="pdopen" data-s="openmode" value="${k}"${(root.classList.contains('on') ? winMode : openPref()) === k ? ' checked' : ''}> <span><b>${l}</b><small style="display:block">${d}</small></span></label>`).join('')}</div>
         <div class="row"><span><b>表示言語</b></span><select data-s="lang"><option value="auto"${lp === 'auto' ? ' selected' : ''}>自動（ブラウザ）</option><option value="ja" data-raw${lp === 'ja' ? ' selected' : ''}>日本語</option><option value="en" data-raw${lp === 'en' ? ' selected' : ''}>English</option></select></div>
@@ -6151,6 +6257,7 @@
     if (k === 'close') closeSettings();
     else if (k === 'tab') { setTab = b.dataset.v; renderSettings(); }
     else if (k === 'theme') setTheme(b.dataset.v);
+    else if (k === 'uimode') setUiMode(b.dataset.v);
     else if (k === 'log') { closeSettings(); showLog(); }
     else if (k === 'fabreset') { setFabPos(null, '入口ボタンを元の位置に戻しました'); renderSettings(); }
     else if (k === 'sclear') { if (confirm(tr('調べた販売者の結果（手入力を含む）をすべて消去しますか？'))) { sellerDb = {}; saveSellerDb(); syncCleared(LS_SELLER); sellerSel.clear(); log('info', '販売者の調査結果を消去'); renderSettings(); if (root.classList.contains('on') && !busy) setView(view); } }
@@ -6721,7 +6828,9 @@
     if (a === 'edgescroll') { setEdge(!edgeOn()); status(edgeOn() ? '端でスクロールをオンにしました（一覧の下・上の端にマウスを持っていくと、ゆっくりスクロールします）' : '端でスクロールをオフにしました'); return; }
     if (a === 'acct') { openAcct(t); return; }
     if (a === 'bell') { const u = updRead(); if (u.latest && verNewer(u.latest, VER) && u.skip !== u.latest) { const el = $('[data-r=upd]'); if (el) { el.hidden = false; el.scrollIntoView({ block: 'nearest' }); } } showLog(); return; }
-    if (a === 'dockx') { const dk = t.closest('.sv-dock'); if (dk) dk.classList.toggle('open'); return; }
+    if (t.dataset.optile) { if (busy) return; const k = t.dataset.optile; if (opOff.has(k)) opOff.delete(k); else opOff.add(k); saveOpOff(); const m = $('[data-r=main]'), y = m.scrollTop; render(); m.scrollTop = y; const nb = m.querySelector(`[data-optile="${k}"]`); if (nb) nb.focus({ preventScroll: true }); return; }
+    if (a === 'opreview') { const el = $('[data-r=oprv]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (a === 'uimode') { setUiMode(t.dataset.v); return; }
     if (a === 'slookup') { runSellerLookup(); return; }
     if (a === 'sinfo') { runSellerLookup(t.dataset.v); return; }
     if (a === 'sdiff') { showSellerDiffs(); return; }
@@ -8923,12 +9032,12 @@
     if (!edgeOn()) { if (edgeV) edgeStop(); return; }
     const t = e.target;
     // 下の帯・ボタン・入力欄・プレーヤーの上では動かさない（押したいものに届かなくなるため）
-    if (!t || !t.closest || t.closest('.st-bar,.sv-dock,.lk-ft,.sl-bar,.lk-hd,.lb-tabs,.kit-tabs,button,input,select,textarea,video,.qp-ui,.lb-pv,#pd-ql,#pd-player')) { edgeStop(); return; }
+    if (!t || !t.closest || t.closest('.st-bar,.op-bar,.lk-ft,.sl-bar,.lk-hd,.lb-tabs,.kit-tabs,button,input,select,textarea,video,.qp-ui,.lb-pv,#pd-ql,#pd-player')) { edgeStop(); return; }
     const sc = t.closest('#ppdup [data-r=main], #pd-lib .lk-list');
     if (!sc || sc.scrollHeight <= sc.clientHeight + 2) { edgeStop(); return; }
     const r = sc.getBoundingClientRect();
     // 画面の下にある帯（下の実行ボタンの帯など）の分は、端の位置から外す
-    let bottom = r.bottom; const bar = sc.querySelector(':scope > .st-bar, :scope .sv-dock'); if (bar) { const br = bar.getBoundingClientRect(); if (br.top < bottom && br.bottom >= bottom - 4) bottom = br.top; }
+    let bottom = r.bottom; const bar = sc.querySelector(':scope > .st-bar, :scope .op-bar'); if (bar) { const br = bar.getBoundingClientRect(); if (br.top < bottom && br.bottom >= bottom - 4) bottom = br.top; }
     const dB = bottom - e.clientY, dT = e.clientY - r.top;
     let v = 0;
     if (dB >= 0 && dB < EDGE_Z) v = Math.ceil((1 - dB / EDGE_Z) * 8);

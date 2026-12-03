@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.26.0
+// @version      4.26.1
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.26.0'; // @version と合わせて更新する
+  const VER = '4.26.1'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3073,6 +3073,8 @@
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
+  // 日本語の変換中の Esc・Enter（変換の取り消し・確定）は、画面の操作に使わない（パネルを閉じる・名前を確定する、などをしない）
+  window.addEventListener('keydown', (e) => { if ((e.isComposing || e.keyCode === 229) && (e.key === 'Escape' || e.key === 'Enter') && e.target && e.target.closest && e.target.closest('#ppdup,#pd-set,#pd-add,#pd-unzip,#pd-lib,#pd-dlg,#pd-ctx,#pd-ql,#pd-player')) e.stopImmediatePropagation(); }, true);
   const STEPS = [
     { v: 'scan', t: '読み込む', d: '開いているフォルダ以下のファイルとフォルダを読み込みます。ほかの機能はこのあとで使えます。' },
     { v: 'junk', t: '不要ファイルを削除', d: '広告・宣伝のファイルや 10MB 以下のファイルなど、作品と関係ないものを削除します。ほかのステップでは対象から外します（使うかどうかを選べます）。' },
@@ -7072,7 +7074,9 @@
   root.addEventListener('click', (e) => { const r = e.target.closest('[data-sr]'); if (r && view === 'tree' && !busy) revealInTree(r.dataset.sr); });
   const syncTqs = () => root.querySelectorAll('[data-a=tqs]').forEach((b) => b.classList.toggle('on', (tree.qs || 'here') === b.dataset.v));
   syncTqs();
-  root.addEventListener('input', (e) => { if (e.target.dataset.kq !== undefined && kitQ[view] !== undefined) { kitQ[view] = e.target.value; clearTimeout(kitQ.t); kitQ.t = setTimeout(() => { render(); const q = $('[data-kq]'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); return; } if (e.target.dataset.a === 'q') render(); if (e.target.dataset.a === 'tq') { tree.q = e.target.value; if (view !== 'tree' && tree.q.trim()) { if (busy) return; tree.qs = 'all'; syncTqs(); setView('tree'); const qi = $('[data-a=tq]'); if (qi) { qi.value = tree.q; qi.focus(); } } renderTree(); } });
+  // 日本語の変換中は検索しない（確定したときに 1 回だけ。compositionend から input を送り直す）
+  root.addEventListener('compositionend', (e) => { const d = e.target.dataset || {}; if (d.kq !== undefined || d.a === 'tq' || d.a === 'q') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  root.addEventListener('input', (e) => { if (e.isComposing) return; if (e.target.dataset.kq !== undefined && kitQ[view] !== undefined) { kitQ[view] = e.target.value; clearTimeout(kitQ.t); kitQ.t = setTimeout(() => { render(); const q = $('[data-kq]'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 250); return; } if (e.target.dataset.a === 'q') render(); if (e.target.dataset.a === 'tq') { tree.q = e.target.value; if (view !== 'tree' && tree.q.trim()) { if (busy) return; tree.qs = 'all'; syncTqs(); setView('tree'); const qi = $('[data-a=tq]'); if (qi) { qi.value = tree.q; qi.focus(); } } renderTree(); } });
   // ---------- 開き方（ポップアップ／全画面） ----------
   // ポップアップは PikPak の画面の上に重ねる小さな画面。見出しをつかんで移動、右下で大きさを変える。位置と大きさは覚えておく
   const LS_OPEN = 'ppdup:open:v1', LS_POPGEOM = 'ppdup:popgeom:v1', LS_POPBAN = 'ppdup:popban:v1';
@@ -8028,12 +8032,18 @@
         else if (e.key === ' ') { e.preventDefault(); c.click(); const it = libItem(c.dataset.lbc); if (libIsVid(it)) libPreview(it.id, { armed: true }); }
       });
       // 名前で絞り込む（入力のたびに左の一覧だけ描き直す）
+      //   ・日本語の変換中は絞り込まない（確定したときに 1 回だけ）
+      //   ・入力欄は作り直さない（作り直すと変換中の文字が途中で確定されるため）。名前の一覧の部分だけを描き直す
       d.addEventListener('input', (e) => {
-        const t = e.target; if (!libSt || t.dataset.lbpq === undefined) return;
+        const t = e.target; if (!libSt || t.dataset.lbpq === undefined || e.isComposing) return;
+        if (libSt.pq === t.value) return;
         libSt.pq = t.value; const side = d.querySelector('.pp-side'); if (!side) return;
-        const pos = t.selectionStart; libSt.ppScroll = 0; side.outerHTML = pplSideHtml();
-        const ni = d.querySelector('[data-lbpq]'); if (ni) { ni.focus(); try { ni.setSelectionRange(pos, pos); } catch (er) { /* 無視 */ } }
+        libSt.ppScroll = 0;
+        const tmp = document.createElement('div'); tmp.innerHTML = pplSideHtml();
+        const now = side.querySelector('.pp-names'), nx = tmp.querySelector('.pp-names');
+        if (now && nx) { now.replaceWith(nx); if (LANG === 'en') nx.querySelectorAll('*').forEach(trNode); }
       });
+      d.addEventListener('compositionend', (e) => { if (e.target.dataset && e.target.dataset.lbpq !== undefined) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
       // 右クリック・長押し・Shift+F10（メニューキー）で作品のメニュー
       const libMenu = (c, x, y, kbd) => {
         const it = libItem(c.dataset.lbc); if (!it || it.folder) return;

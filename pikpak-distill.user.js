@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.25.0
+// @version      4.26.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.25.0'; // @version と合わせて更新する
+  const VER = '4.26.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3042,6 +3042,34 @@
   #ppdup.narrow .op-tiles{grid-template-columns:repeat(3,1fr)}
   #ppdup.narrow .op-bar{display:none}
   #ppdup.narrow .hm{padding-bottom:90px}
+  /* ---- 4.26 おまかせ ---- */
+  #ppdup .omk-btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 20px;border:0;border-radius:16px;background:linear-gradient(0deg,var(--pri),var(--pri));color:#fff;text-align:left;cursor:pointer}
+  #ppdup .omk-btn:hover:not(:disabled){filter:brightness(1.08)}
+  #ppdup .omk-btn:disabled{opacity:.55;cursor:default}
+  #ppdup .omk-btn svg.oi{width:30px;height:30px;flex:none}
+  #ppdup .omk-btn span{display:flex;flex-direction:column;gap:2px}
+  #ppdup .omk-btn b{font-size:17px}
+  #ppdup .omk-btn small{font-size:12.5px;opacity:.9}
+  #pd-dlg .omk-box svg.oi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  #pd-dlg .omk-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 14px}
+  #pd-dlg .omk-c{display:inline-flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;padding:10px 8px;border-radius:12px;border:1.5px solid #306fff;background:#306fff14;color:#306fff}
+  #pd-dlg .omk-c b{font-size:12.5px;color:inherit}
+  #pd-dlg .omk-c em{font-style:normal;font-size:15px;font-weight:800}
+  #pd-dlg .omk-ar{opacity:.5;font-size:18px}
+  #pd-dlg .omk-rv{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:#fff4e0;color:#8a4a00;font-size:13px}
+  html.pd-dark #pd-dlg .omk-rv{background:#3a2a12;color:#f3a54a}
+  html.pd-dark #pd-dlg .omk-c{color:#7aa5ff;border-color:#7aa5ff}
+  #ppdup .omk-res{margin:0;padding:16px 18px;border-radius:16px;align-items:flex-start;font-weight:500}
+  #ppdup .omk-res span.ic{width:30px;height:30px;background:none}
+  #ppdup .omk-res span.ic svg.oi{width:30px;height:30px}
+  #ppdup .omk-res button svg.ic{background:none;border-radius:0;width:16px;height:16px}
+  #ppdup .omk-res .tx{display:flex;flex-direction:column;gap:3px}
+  #ppdup .omk-res .tx b{font-size:16px}
+  #ppdup .omk-res .tx small{font-size:13px;line-height:1.5;opacity:.9}
+  #ppdup .omk-res .tx small.lf{font-weight:700;opacity:1}
+  #ppdup .omk-res button.omk-go{width:auto!important;height:36px!important;padding:0 18px!important;border-radius:18px!important;border:1.5px solid currentColor!important;font-weight:700;align-self:center}
+  #pd-dlg .omk-note{margin-bottom:12px;line-height:1.6}
+  #pd-dlg .omk-ask{display:flex;align-items:center;gap:6px;margin-bottom:14px;font-size:13px}
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
@@ -3175,11 +3203,12 @@
   EN.push(...[["📦 解凍", "📦 Extract"], ["解凍できます", "Can be extracted"], ["パスワードが必要です", "Password required"], ["パスワードが違います", "Wrong password"], ["記録したパスワードで開けました", "Opened with a saved password"], ["解凍できたら元の圧縮ファイルをゴミ箱へ", "Move the archive to trash after extracting"], ["解凍するもの ", "To extract: "], ["件を解凍", " to extract"], ["試す", "Try"]]);
   EN.push(...[["仕分け後の確認：置き場所が違う", "After-sort check: wrong place"], ["置き場所の修正", "Fix placement"], ["同じ品番が複数", "Same ID in several places"], ["同じ品番のフォルダが複数（確認用）", "Same ID in several folders (for review)"], ["販売者違い", "Wrong seller"], ["置き場所違い", "Wrong place"], ["販売者が判明", "Seller found"], ["重複", "Duplicate"]]);
   EN.push(...[["PikPak で追加・削除したものを反映します。読むだけで、ファイルは何も変更しません。", "Picks up what you added or deleted in PikPak. It only reads; no files are changed."], ["前回の読み込みから ", "Since the last load: "], ["販売者がまだ分からない作品が ", "Works whose seller is not known yet: "], ["調べるだけで、フォルダは動かしません。調べた結果は記録するので、次からは待ちません。", "This only looks them up; no folders are moved. Results are saved, so there is no wait next time."], ["確かめてほしいものが ", "Items to check: "], ["中身が違うかもしれないものです。自動では消さず、名前も変えません。", "Their contents may differ, so they are not deleted or renamed automatically."], ["整理できるものが ", "Items to organize: "], ["下の絵で、入れるもの・外すものを選べます。消すものは PikPak のゴミ箱へ移します（戻せます）。", "Use the tiles below to include or skip each kind. Deleted items go to the PikPak trash (you can restore them)."], ["まとめて実行（", "Run all ("], ["実行（", "Run ("], ["整理は済んでいます", "Everything is organized"], ["PikPak でファイルを追加・操作したら、「読み込み直す」で最新にできます。", "After adding or changing files in PikPak, use \"Reload\" to update."], ["最近の追加を見る", "See recently added"], ["次にやること", "Next step"], ["青＝実行する・点線＝外す（押して切り替え）", "Blue = run · dashed = skip (click to switch)"], ["確かめてほしいもの ", "Please check: "], ["確かめてほしいもの", "Please check"], ["（まとめて実行には入りません）", " (not included in \"Run all\")"], ["自動では消しません。決めると「まとめて実行」に入ります", "Not deleted automatically. Once you decide, they join \"Run all\""], ["同じか分からない動画", "Videos that may or may not be the same"], ["不要か分からないファイル ", "Files that may be junk: "], ["広告かどうか、名前だけでは決められないもの", "Can't tell from the name alone whether it's an ad"], ["中身が違うかもしれないフォルダ ", "Folders whose contents may differ: "], ["(1) が付いたフォルダ・同じ名前のフォルダ", "Folders with (1) or with the same name"], ["販売者が分からない作品 ", "Works with an unknown seller: "], ["調べても見つからなかった・名前が分かれたもの", "Not found, or the name differs between sites"], ["整理で空く容量（目安）", "Space freed (estimate)"], ["不要ファイルと重複の合計", "Junk files and duplicates combined"], ["PikPak の使用量", "PikPak storage used"], ["読み込んだ中身", "Loaded"], ["まとめて実行：", "Run all: "], ["不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）", "In order: junk → duplicates → sort → sellers → names → folder names → tidy. Deleted items go to the trash (restorable)"], ["押すと「まとめて実行」から外します", "Click to skip it in \"Run all\""], ["押すと「まとめて実行」に入れます", "Click to include it in \"Run all\""], ["対象はありません", "Nothing to do"], ["読み込み済みです。「次にやること」か、下の「まとめて実行」から進められます。", "Loaded. Continue from \"Next step\" or \"Run all\" below."], ["見せ方", "View mode"], ["シンプル（よく使う機能だけ）", "Simple (only the most-used features)"], ["詳細（すべての機能）", "Advanced (all features)"], ["シンプル：よく使う機能だけ。詳細：すべての機能（1〜8 のステップ・スター・再生履歴・ログなど）。どちらでも記録や判定は同じです", "Simple: only the most-used features. Advanced: everything (steps 1–8, stars, history, log, etc.). Your records and decisions are the same in both"]]);
+  EN.push(...[["おまかせで全部整理", "Organize everything for me"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます（人が確かめるものはあとに残します）", "Loads, organizes, looks up sellers and tidies up, in order (items that need your check are left for later)"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます", "Loads, organizes, looks up sellers and tidies up, in order"], ["は、手を付けずにあとに残します", " are left untouched for later"], ["消すものはすべて PikPak のゴミ箱へ移します（戻せます）。", "Everything deleted goes to the PikPak trash (restorable). "], ["販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。", "To look up sellers, one small window opens behind this screen. It comes to the front only when a confirmation page (such as an age check) appears; please complete it yourself. "], ["途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。", "You can use other screens meanwhile. Press \"Stop\" at the bottom at any time."], ["次から聞かない", "Don't ask again"], ["やめる", "Cancel"], ["始める", "Start"], ["読み込み直しています", "Reloading"], ["自動で済むものを実行しています", "Running the automatic items"], ["販売者を調べています", "Looking up sellers"], ["販売者ごとに仕分け・片付けをしています", "Sorting by seller and tidying up"], ["読み込み直して確かめています", "Reloading to check"], ["おまかせが終わりました", "\"Organize everything\" finished"], ["おまかせを途中で止めました", "\"Organize everything\" was stopped"], ["実行したものはありません", "nothing was run"], ["が残っています", " remain"], ["販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）", "Couldn't open the lookup window, so sellers were not looked up (allow pop-ups to look them up next time)"], ["おまかせ ", "Auto "]]);
   EN.sort((a, b) => b[0].length - a[0].length); // 長い言い回しから先に置き換える
   const EN_MAP = new Map(EN);
   const EN_UNIT = EN.filter(([a]) => a.length > 1 && /^(件|項目|組|作品|本)./.test(a));
   // 1 語だけで表示される単位・見出し（文の途中では訳さない）
-  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', ファイル: 'files' };
+  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', 読み込む: 'Load', 調べる: 'Look up', ファイル: 'files' };
   // 列ごとの訳し分け（種類の列は単数形）
   const EN_COL = { 'c-kind': { フォルダ: 'Folder', ビデオ: 'Video', イメージ: 'Image', 字幕: 'Subtitles' } };
   const HAS_JA = /[\u3040-\u30ff\u4e00-\u9fff\uff01-\uff5e]/;
@@ -3279,7 +3308,9 @@
   if (darkMQ) { try { darkMQ.addEventListener('change', applyTheme); } catch (e) { if (darkMQ.addListener) darkMQ.addListener(applyTheme); } }
   const $ = (s) => root.querySelector(s);
   // 状態表示（ratio を渡すと進捗バーを出す）
+  let omk = null; // おまかせの途中（{ i, n }）：状態表示の頭に「おまかせ 2/5：」を付ける
   const status = (t, ratio, sub) => {
+    if (omk && t) t = `おまかせ ${omk.i}/${omk.n}：${t}`;
     const st = $('[data-r=status]'); st.textContent = t || ''; st.title = t || '';
     const busy = typeof ratio === 'number';
     $('[data-r=prog]').classList.toggle('busy', busy);
@@ -3963,7 +3994,7 @@
     const qOk = quota && quota.usage > 0;
     const pct = qOk && quota.limit > 0 ? Math.min(100, Math.round(quota.usage / quota.limit * 100)) : 0;
     const bar = total ? `<div class="op-bar hm-act" data-r="opbar"><div><b>まとめて実行：</b>${esc(on.map(([k, , n]) => `${OP_TILE[k][0]} ${n}`).join('・'))}<small>不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）</small></div><button class="pri" data-a="onepass"${busy ? ' disabled' : ''}>実行（${total}）</button></div>` : '';
-    const top = `<div class="hm-next${nx.cls ? ' ' + nx.cls : ''} hm-act" data-r="hmnext"><span class="ic">${nx.ic}</span><div class="tx"><small>次にやること</small><b>${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>${nx.b}</div>
+    const top = `${omkResHtml()}${omkButtonHtml()}<div class="hm-next${nx.cls ? ' ' + nx.cls : ''} hm-act" data-r="hmnext"><span class="ic">${nx.ic}</span><div class="tx"><small>次にやること</small><b>${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>${nx.b}</div>
       <div class="hm-h"><b>まとめて整理</b><span>青＝実行する・点線＝外す（押して切り替え）</span></div>
       <div class="op-tiles" data-r="optiles">${P.auto.map(tile).join('')}${nrv ? `<button class="op-tile rv" data-a="opreview" title="${esc(`確かめてほしいもの ${nrv} 件（まとめて実行には入りません）`)}" aria-label="${esc(`確かめてほしいもの ${nrv} 件`)}">${OI_ALERT}<b>要確認</b><em>${nrv}</em></button>` : ''}</div>
       ${rv.length ? `<div class="hm-h" data-r="oprv"><b>確かめてほしいもの</b><span>自動では消しません。決めると「まとめて実行」に入ります</span></div><div class="hm-rv">${rv.slice(0, 6).map((x) => `<div><i class="dot"></i><span>${esc(x.t)}<small>${esc(x.sub)}</small></span>${x.b}</div>`).join('')}${rv.length > 6 ? `<div><span>ほか ${rv.length - 6} 件</span><button data-step="dup">すべて見る</button></div>` : ''}</div>` : ''}
@@ -3975,24 +4006,26 @@
     return { top, bar };
   }
   let oneRunning = false;
-  async function runOnePass() {
-    if (busy || oneRunning || !ensureSession(view)) return;
+  // o.quiet：確認を出さず、終わっても画面を切り替えない（おまかせから使う）。o.only：この中のものだけ実行する
+  async function runOnePass(o = {}) {
+    if (busy || oneRunning || !ensureSession(view)) return null;
+    const want = (k) => !opOff.has(k) && (!o.only || o.only.includes(k));
     const P = onePlan();
-    const sum = P.auto.filter((x) => x[2] && !opOff.has(x[0])).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
-    if (!sum) { status('実行するものはありません'); return; }
-    if (!confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum + tr('\n\nよろしいですか？'))) return;
+    const sum = P.auto.filter((x) => x[2] && want(x[0])).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
+    if (!sum) { if (!o.quiet) status('実行するものはありません'); return { done: [] }; }
+    if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum + tr('\n\nよろしいですか？'))) return null;
     oneRunning = true; window.__ppdupStop = false;
     const done = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
     const step = (t) => status(`まとめて実行：${t}`);
     try {
       // 1. 不要ファイル
-      if (junkEnabled() && !opOff.has('junk')) {
+      if (junkEnabled() && want('junk')) {
         jplan = buildJunkPlan(files, folders);
         const list = jplan.filter((x) => x.level === 'del' && junkChecked(x)).map((x) => files.find((f) => f.id === x.id)).filter(Boolean);
         if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e)); busy = false; done.push(`不要ファイル ${r.n} 件`); }
       }
       // 2. 重複（自動で決まったものだけ）
-      if (!window.__ppdupStop && !opOff.has('dup')) {
+      if (!window.__ppdupStop && want('dup')) {
         const sd = smartDup(); const list = sd.auto.map((x) => x.del).filter((f) => files.some((y) => y.id === f.id));
         if (list.length) {
           step('重複をゴミ箱へ'); busy = true; renderNav();
@@ -4006,19 +4039,137 @@
       // 3〜7. 仕分け・販売者・名前・フォルダ名・片付け（各ステップの実行をそのまま使う）
       for (const v of ['sort', 'seller', 'name', 'ren', 'clean']) {
         if (window.__ppdupStop) break;
-        if (opOff.has(v)) continue;
+        if (!want(v)) continue;
         if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } done.push(`販売者ごとに仕分け ${n} 作品`); continue; }
         if (!stepOn(v)) continue;
         kitPlan(v); if (v === 'name') hold.forEach((id) => kitSetOff('name', id, true));
         const n = kitTargets(v).length; if (!n) continue;
         step(STEPS.find((x) => x.v === v).t); await runKit(v, false); done.push(`${STEPS.find((x) => x.v === v).t} ${n} ${UNIT_OF[v] || '件'}`);
       }
-    } catch (err) { busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return; }
+    } catch (err) { busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return { done, error: true }; }
     busy = false; oneRunning = false;
+    if (o.quiet) return { done, reflow };
     const msg = `${window.__ppdupStop ? '途中で止めました' : 'まとめて実行しました'}（${fmtDur(Date.now() - t0)}）：${done.join(' ・ ') || '実行したものはありません'}`;
     log('info', msg);
     view = 'scan'; mode = 'flow'; setView('scan'); renderNav(); status(msg + '。失敗があれば各ステップの「失敗」タブに理由があります');
     if (reflow.back || reflow.merged) askReflow(reflow.back, reflow.merged);
+  }
+  // ---------- おまかせ（Organize everything for me） ----------
+  //   読み込み直す（1 時間以上たっているとき）→ 自動で済むもの → 販売者を調べる → 販売者ごとに仕分け・片付け → 読み込み直して確かめる
+  //   ・人が確かめるもの（同じか分からない動画など）には手を付けず、最後に件数で残す
+  //   ・消すものはすべて PikPak のゴミ箱へ（戻せる）。完全削除はしない
+  //   ・調べものの小さなウィンドウは「始める」を押した直後に 1 つだけ開き、最後まで使い回す（あとから開くとブラウザに止められるため）
+  //   ・年齢確認や Cloudflare の確認画面は、利用者が自分で押す（ツールは押さない）
+  const LS_OMKASK = 'ppdup:omkask:v1';
+  const OMK_STALE = 3600e3;
+  const OMK_N = 5;
+  let omkRunning = false;
+  const OI_SEARCH = OI('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>');
+  function omkPlan() {
+    const P = onePlan();
+    const want = (k) => !opOff.has(k);
+    const pre = P.auto.filter((x) => x[2] && want(x[0]) && x[0] !== 'seller' && x[0] !== 'clean');
+    return {
+      P, pre,
+      stale: !meta || Date.now() - meta.at >= OMK_STALE,
+      pend: sellerEnabled() && want('seller') ? P.pend : 0,
+      seller: want('seller'), clean: want('clean'),
+      review: P.sd.review.length + P.junkReview + P.unknown,
+    };
+  }
+  function omkButtonHtml() {
+    return `<button class="omk-btn" data-a="omakase"${busy || omkRunning ? ' disabled' : ''} title="読み込み・整理・販売者を調べる・片付けまで、順に進めます（人が確かめるものはあとに残します）">${OI('<path d="M12 3.5l1.6 4.4L18 9.5l-4.4 1.6L12 15.5l-1.6-4.4L6 9.5l4.4-1.6z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>')}<span><b>おまかせで全部整理</b><small>読み込み・整理・販売者を調べる・片付けまで、順に進めます</small></span></button>`;
+  }
+  function omkResHtml() {
+    const r = lastResult.scan; if (!r || !r.omk) return '';
+    return `<div class="st-res omk-res${r.warn ? ' warn' : ''}" role="status" data-r="omkres"><span class="ic">${r.warn ? OI_ALERT : OI_OK}</span><span class="tx"><b>${esc(r.title)}</b><small>${esc(r.done)}</small>${r.notes.map((x) => `<small>${esc(x)}</small>`).join('')}${r.left ? `<small class="lf">確かめてほしいもの ${r.left} 件が残っています</small>` : ''}</span>${r.left ? '<button class="omk-go" data-a="opreview">確かめる</button>' : ''}<button data-a="resclose" title="閉じる" aria-label="閉じる">${IC.x}</button></div>`;
+  }
+  function askOmakase() {
+    if (busy || omkRunning || document.getElementById('pd-dlg')) return;
+    const S = omkPlan();
+    if (lsGet(LS_OMKASK) === '0') { runOmakase(S); return; }
+    const chip = (ic, t, n) => `<span class="omk-c">${ic}<b>${esc(t)}</b>${n ? `<em>${n.toLocaleString()}</em>` : ''}</span>`;
+    const flow = [
+      S.stale ? chip(OI_SCAN, '読み込む') : '',
+      ...S.pre.map(([k, , n]) => chip(OP_TILE[k][1], OP_TILE[k][0], n)),
+      S.pend ? chip(OI_SEARCH, '調べる', S.pend) : '',
+      S.seller && sellerEnabled() ? chip(OP_TILE.seller[1], '販売者') : '',
+      S.clean ? chip(OP_TILE.clean[1], '片付け') : '',
+      chip(OI_OK, '確かめる'),
+    ].filter(Boolean).join('<span class="omk-ar" aria-hidden="true">›</span>');
+    const d = mkEl('pd-dlg');
+    d.innerHTML = `<div class="box omk-box" role="dialog" aria-label="おまかせで全部整理" style="width:min(640px,94vw)"><h3>おまかせで全部整理</h3>
+      <div class="omk-flow">${flow}</div>
+      ${S.review ? `<div class="omk-rv">${OI_ALERT}<span>確かめてほしいもの ${S.review} 件は、手を付けずにあとに残します</span></div>` : ''}
+      <div class="note omk-note">消すものはすべて PikPak のゴミ箱へ移します（戻せます）。${S.pend ? '販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。' : ''}途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。</div>
+      <label class="omk-ask"><input type="checkbox" data-omkask> 次から聞かない</label>
+      <div class="acts"><button data-no>やめる</button><button data-go style="background:#306fff;border-color:#306fff;color:#fff;font-weight:700">始める</button></div></div>`;
+    const close = () => { d.remove(); document.removeEventListener('keydown', onKey, true); };
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); } };
+    document.addEventListener('keydown', onKey, true);
+    d.addEventListener('mousedown', (e) => { if (e.target === d) close(); });
+    d.querySelector('[data-no]').onclick = close;
+    d.querySelector('[data-go]').onclick = () => {
+      if (d.querySelector('[data-omkask]').checked) lsSet(LS_OMKASK, '0');
+      close(); runOmakase(omkPlan());
+    };
+    d.querySelector('[data-go]').focus();
+  }
+  async function runOmakase(S) {
+    if (busy || omkRunning || !ensureSession(view)) return;
+    // ボタンを押した直後にだけ、ウィンドウを開ける
+    let win = null;
+    if (S.pend) { win = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); if (win) parkWin(win); }
+    omkRunning = true; window.__ppdupStop = false;
+    const t0 = Date.now(), done = [], notes = [];
+    const stopped = () => !!window.__ppdupStop;
+    const phase = (i, t) => { omk = { i, n: OMK_N }; status(t, 0); renderNav(); };
+    log('info', 'おまかせを始めました');
+    try {
+      // 1. 読み込み直す（前回から 1 時間以上たっているときだけ）
+      if (S.stale && !stopped()) { phase(1, '読み込み直しています'); await runScan(); if (!hasScan()) throw new Error('読み込みができませんでした'); done.push('読み込み'); }
+      // 2. 自動で済むもの（販売者ごと・片付けは、販売者を調べてから）
+      if (!stopped()) {
+        phase(2, '自動で済むものを実行しています');
+        const r = await runOnePass({ quiet: true, only: ['junk', 'dup', 'sort', 'name', 'ren'] });
+        if (r && r.error) throw new Error('まとめて実行で止まりました');
+        if (r && r.done.length) done.push(...r.done);
+      }
+      // 3. 販売者を調べる
+      if (!stopped() && sellerEnabled() && !opOff.has('seller')) {
+        phase(3, '販売者を調べています');
+        selPlan = buildSellerPlan(folders);
+        const need = selPlan.some((p) => p.kind === 'pending');
+        if (need && !win) notes.push('販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）');
+        else if (need) {
+          const r = await runSellerLookup(undefined, { win, quiet: true }); win = null;
+          if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`);
+          if (r && r.stop) notes.push(r.stop);
+        }
+      }
+      if (win) { try { win.close(); } catch (e) { /* 無視 */ } win = null; }
+      // 4. 販売者ごとに仕分け・片付け
+      if (!stopped()) {
+        phase(4, '販売者ごとに仕分け・片付けをしています');
+        const r = await runOnePass({ quiet: true, only: ['seller', 'clean'] });
+        if (r && r.error) throw new Error('仕分け・片付けで止まりました');
+        if (r && r.done.length) done.push(...r.done);
+      }
+      // 5. 読み込み直して確かめる（何か動かしたときだけ）
+      if (!stopped() && done.some((x) => x !== '読み込み')) { phase(5, '読み込み直して確かめています'); await runScan(); }
+    } catch (err) {
+      notes.push(String(err && err.message || err));
+      log('error', 'おまかせを止めました', String(err && err.message || err));
+    }
+    if (win) { try { win.close(); } catch (e) { /* 無視 */ } }
+    omk = null; omkRunning = false; busy = false;
+    const left = hasScan() ? omkPlan().review : 0;
+    const msg = `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）：${done.join('・') || '実行したものはありません'}${left ? `。確かめてほしいもの ${left} 件が残っています` : ''}${notes.length ? '。' + notes.join('。') : ''}`;
+    log('info', msg);
+    // 終わったことが分かるよう、ホームのいちばん上に結果を残す（閉じるまで出したまま）
+    lastResult.scan = { omk: true, at: Date.now(), stop: stopped(), warn: stopped() || notes.length > 0, title: `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）`, done: done.join('・') || '実行したものはありません', left, notes };
+    if (!libSt) setView('scan'); else renderNav();
+    status(msg);
   }
   // ---------- 1. 読み込む ----------
   // 初めて読み込むときは、いきなり読み込まずに案内を出す（「次からは確認しない」で省略）
@@ -4995,16 +5146,17 @@
     workFiles().forEach((f) => { const { k } = infoKeyOf(f.id, f.name); if (!k || k.noLookup || k.kind === 'brand' || seen.has(k.key)) return; seen.add(k.key); if (scope === 'all' || !hasInfo(k.key)) out.push(k); });
     return out;
   }
-  async function runSellerLookup(mode) {
-    if (busy) return;
+  // o.win：先に開いておいた小さなウィンドウ（おまかせ）。o.quiet：終わっても画面を切り替えず、結果を返す
+  async function runSellerLookup(mode, o = {}) {
+    if (busy) { if (o.win) try { o.win.close(); } catch (e) { /* 無視 */ } return null; }
     const info = mode === 'missing' || mode === 'all';
     const keys = []; const seen = new Set();
     if (info) keys.push(...infoTargets(mode));
     else selPlan.filter((p) => p.kind === 'pending').forEach((p) => p.keys.forEach((k) => { if (k.kind !== 'brand' && !sellerDb[k.key] && !seen.has(k.key)) { seen.add(k.key); keys.push(k); } }));
-    if (!keys.length) { status(info ? '調べる作品はありません（情報はそろっています）。' : '未調査の作品はありません。'); return; }
+    if (!keys.length) { if (o.win) try { o.win.close(); } catch (e) { /* 無視 */ } if (!o.quiet) status(info ? '調べる作品はありません（情報はそろっています）。' : '未調査の作品はありません。'); return { done: 0, ok: 0, miss: 0, stop: '' }; }
     if (info && !window.confirm(`作品の情報（出演者・タイトル・タグ・配信日・収録時間・サイトごとの販売者名）を ${keys.length} 作品分調べます。\n\n・FC2 は fd2ppv.cc を開き、足りない情報があるときだけ fc2cmadb.com も開きます。ABC-123 の形は FANZA を開きます\n・目安：約 ${Math.max(1, Math.round(keys.length * (sellerCfg().interval + 6) * 1.6 / 60))} 分（確認画面が出るとさらにかかります）。途中で一時停止・中断できます\n・記録済みの販売者は変えません（違いは「販売者名の違い」で確かめられます）。手入力した出演者名も上書きしません\n\n始めますか？`)) return;
     // ポップアップを止められないよう、押した直後に開く
-    let win = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720');
+    let win = o.win || window.open('about:blank', 'ppdup-lookup', 'width=560,height=720');
     if (!win) { status('小さなウィンドウを開けませんでした。ブラウザのアドレスバーで、このサイトのポップアップを許可してから、もう一度押してください。'); return; }
     const cfg = sellerCfg();
     busy = true; window.__ppdupStop = false; renderNav(); renderToolbar();
@@ -5047,6 +5199,7 @@
     }
     try { win.close(); } catch (e) { /* 無視 */ }
     lookupSt.on = false;
+    if (o.quiet) { busy = false; sellerAck = false; log('info', `販売者を調べた（おまかせ）：${done} 件（判明 ${ok}・不明 ${miss}）${stop ? '・' + stop : ''}`); return { done, ok, miss, stop }; }
     busy = false; sellerAck = false; setView('seller');
     if (info) {
       const nd = sellerDiffs().length;
@@ -6865,6 +7018,7 @@
     if (a === 'ntscope') { const d = folders.find((x) => x.id === t.dataset.id); if (!d) return; scopeTop = d; log('info', `ホームの新しいフォルダ「${d.name}」を確認：${t.dataset.v === 'dup' ? '重複' : '仕分け・移動'}`); setView(t.dataset.v); return; }
     if (a === 'scan') return runScan();
     if (a === 'onepass') return runOnePass();
+    if (a === 'omakase') return askOmakase();
     if (a === 'oplookup') { selPlan = buildSellerPlan(folders); return runSellerLookup(); }
     if (a === 'resclose') { delete lastResult[view]; const r = t.closest('.st-res'); if (r) r.remove(); return; }
     if (a === 'visual') return runVisual();

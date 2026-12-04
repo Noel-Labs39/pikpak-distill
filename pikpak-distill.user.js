@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.28.0
+// @version      4.28.1
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.28.0'; // @version と合わせて更新する
+  const VER = '4.28.1'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -255,6 +255,7 @@
       markTrashMissed: () => markTrashMissed,
       mediaList: () => mediaList,
       mergeHistory: () => mergeHistory,
+      mergeLog: () => mergeLog,
       parseWork: () => parseWork,
       partOf: () => partOf,
       peopleWorks: () => peopleWorks,
@@ -1213,7 +1214,7 @@
     // src/core/store.mjs
     var DB = "ppdup-store";
     var ST = "kv";
-    function createBigStore({ keys, idb = globalThis.indexedDB, ls = globalThis.localStorage, log = () => {
+    function createBigStore({ keys, merge = {}, idb = globalThis.indexedDB, ls = globalThis.localStorage, log = () => {
     }, delay = 300, setTimer = (f, ms2) => setTimeout(f, ms2) }) {
       const BIG = new Set(keys);
       const cache = /* @__PURE__ */ new Map(), dirty = /* @__PURE__ */ new Set();
@@ -1287,17 +1288,36 @@
         }
         return mode;
       }
-      async function flush() {
-        if (mode !== "idb" || !dirty.size) return;
+      async function flush(force = []) {
+        if (mode !== "idb") return;
+        force.forEach((k) => {
+          if (merge[k]) dirty.add(k);
+        });
+        if (!dirty.size) return;
         clearTimeout(timer);
         timer = 0;
         const ks = [...dirty];
         dirty.clear();
         flushing = flushing.then(async () => {
           try {
-            const tx = db.transaction(ST, "readwrite"), os = tx.objectStore(ST);
-            ks.forEach((k) => cache.has(k) ? os.put(cache.get(k), k) : os.delete(k));
-            await done(tx);
+            const tx = db.transaction(ST, "readwrite"), os = tx.objectStore(ST), fin = done(tx);
+            const mk = ks.filter((k) => merge[k] && (cache.has(k) || force.includes(k)));
+            ks.filter((k) => !mk.includes(k)).forEach((k) => cache.has(k) ? os.put(cache.get(k), k) : os.delete(k));
+            await Promise.all(mk.map(async (k) => {
+              const cur = await req(os.get(k));
+              if (!cache.has(k)) {
+                if (typeof cur === "string") cache.set(k, cur);
+                return;
+              }
+              let v = cache.get(k);
+              try {
+                v = String(merge[k](typeof cur === "string" ? cur : null, v));
+              } catch (e) {
+              }
+              cache.set(k, v);
+              os.put(v, k);
+            }));
+            await fin;
           } catch (e) {
             ks.forEach((k) => dirty.add(k));
             if (!warned) {
@@ -1318,6 +1338,8 @@
         keys: BIG,
         ready,
         flush,
+        // ほかのタブが書いた分を合わせて読み込む（merge を渡したキーだけ）
+        sync: (k) => flush([k]),
         mode: () => mode,
         has: (k) => BIG.has(k) && mode === "idb",
         get: (k) => cache.has(k) ? cache.get(k) : null,
@@ -1334,6 +1356,30 @@
         }
       };
     }
+    function mergeLog(stored, mine, clearedAt = 0, max = 1e3) {
+      const parse = (s) => {
+        try {
+          const a = JSON.parse(s || "[]");
+          return Array.isArray(a) ? a : [];
+        } catch (e) {
+          return [];
+        }
+      };
+      const byKey = /* @__PURE__ */ new Map();
+      for (const x of parse(stored).concat(parse(mine))) {
+        if (!x || typeof x.t !== "number" || x.t < clearedAt) continue;
+        const k = `${x.t}${x.level}${x.msg}${x.ctx || ""}`;
+        const o = byKey.get(k);
+        if (!o) {
+          byKey.set(k, { ...x });
+          continue;
+        }
+        if ((x.n || 1) > (o.n || 1)) o.n = x.n;
+        if ((x.t2 || 0) > (o.t2 || 0)) o.t2 = x.t2;
+      }
+      const out = [...byKey.values()].sort((a, b) => a.t - b.t);
+      return JSON.stringify(out.length > max ? out.slice(out.length - max) : out);
+    }
     return __toCommonJS(index_exports);
   })();
   // ↑ ここまで
@@ -1346,8 +1392,11 @@
   // ---------- 大きい記録の置き場所（IndexedDB・src/core/store.mjs） ----------
   // 読み込み結果・作品の情報・販売者の記録・再生の記録・ログを IndexedDB に置く。起動のはじめに全部を読み、そのあとはすぐに読み書きできる
   // （ここで待つので、この先の部品はすべて読み終えてから動く。使えないときは今までどおり localStorage）
+  const LS_LOGCLEAR = 'ppdup:logclear:v1'; // ログを消去した時刻（これより前の行は、ほかのタブから戻さない）
   bigKV = PPCore.createBigStore({
     keys: [LS_SCAN, LS_FOLD, LS_LOG, 'ppdup:winfo:v1', 'ppdup:seller:v1', 'ppdup:media:v1'],
+    // ログは、書くたびに保存されている最新のログと合わせる（タブを 2 つ開いても、ほかのタブの記録を消さない）
+    merge: { [LS_LOG]: (stored, mine) => PPCore.mergeLog(stored, mine, +(lsGet(LS_LOGCLEAR) || 0), LOG_MAX) },
     log: (lv, m) => setTimeout(() => { try { log(lv, m); } catch (e) { /* 無視 */ } }, 0),
   });
   await bigKV.ready();
@@ -3688,7 +3737,9 @@
   }
   // 同じ記録が続いたときの回数（「×20・最後は 18:09:43」）
   const logRep = (x) => (x.n > 1 ? ` ×${x.n}・最後は ${fmtDate(x.t2 || x.t, 'full')}` : '');
-  function showLog() {
+  async function showLog() {
+    // ほかのタブが書いた分も合わせてから見せる
+    try { if (bigKV && bigKV.sync) await bigKV.sync(LS_LOG); } catch (e) { /* 無視 */ }
     const logs = readLog().slice().reverse();
     const text = () => `PikPak Distill ${VER} / ${navigator.userAgent}\n` + readLog().map((x) => `${fmtDate(x.t, 'full')} [${x.level}] ${x.msg}${x.ctx ? ' | ' + x.ctx : ''}${logRep(x)}${x.v ? ' (v' + x.v + ')' : ''}`).join('\n');
     const d = mkEl('pd-dlg');
@@ -3701,7 +3752,7 @@
     d.querySelector('[data-close]').onclick = () => d.remove();
     d.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(text()); d.querySelector('[data-copy]').textContent = 'コピーしました'; } catch (e) { d.querySelector('[data-copy]').textContent = 'コピー失敗'; } };
     d.querySelector('[data-save]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text()], { type: 'text/plain' })); a.download = 'pikpak-distill-log.txt'; a.click(); };
-    d.querySelector('[data-clear]').onclick = () => { if (confirm(tr('ログを消去しますか？'))) { lsDel(LS_LOG); d.remove(); updateLogBadge(); } };
+    d.querySelector('[data-clear]').onclick = () => { if (confirm(tr('ログを消去しますか？'))) { lsSet('ppdup:logclear:v1', String(Date.now())); lsDel(LS_LOG); d.remove(); updateLogBadge(); } };
   }
 
   // 左メニューの「再読み込み」：いきなり始めず、確認してから（読み込み中はファイルの操作ができないため）

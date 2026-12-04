@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.27.1
+// @version      4.27.2
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.27.1'; // @version と合わせて更新する
+  const VER = '4.27.2'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3310,6 +3310,14 @@
     ['こちらを残して、もう片方を「削除する」にする（重複の判断に記録）', 'Keep this one and mark the other "Delete" (saved as a duplicate decision)'], ['こちらを残す', 'Keep this one'],
     ['コマ一覧', 'Frames'], ['▶ 選んだコマから再生', '▶ Play from the selected frame'], ['画像で保存', 'Save as image'],
     ['コマは動画を読み込みながら順に出ます（1 本 10〜30 秒ほど）。コマを押して選び、「選んだコマから再生」（またはコマをダブルクリック）でその位置から再生します。', 'Frames appear as the video loads (about 10–30 seconds per video). Click a frame to select it, then "Play from the selected frame" (or double-click the frame) to play from there.'],
+    // 4.27.2
+    ['整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。', 'Everything is organized. After making changes in PikPak, press "Reload" to update.'],
+    ['PikPak の画面などで追加', 'Added in PikPak'], ['保存済み', 'Saved'], ['まだ同期していません', 'Not synced yet'],
+    ['オフ（このブラウザにだけ保存）', 'Off (saved in this browser only)'], ['前回は失敗：', 'Last attempt failed: '],
+    ['すぐ保存', 'Saved instantly'], ['クラウドダウンロード', 'Cloud download'], ['順番待ち', 'Queued'], ['失敗', 'Failed'],
+    ['追加できませんでした', "Couldn't add"], ['見つかりません', 'Not found'], ['もう一度追加', 'Add again'],
+    ['保存先に見当たりません（削除・移動した可能性があります）', 'Not in the save folder (it may have been deleted or moved)'],
+    ['このリンクを、リンク追加の画面にもう一度入れます', 'Put this link into the add-links screen again'],
   ];
   // 数や名前が入る言い回し（k：前後の空白を除いた文。全体に合うときだけ使う）
   const EN_RE = [
@@ -3333,6 +3341,11 @@
     [/^([\d,]+) 件（手入力 ([\d,]+) 件を含む）。このブラウザにだけ保存$/, (m, n, k) => `${enN(n, '件')} (including ${k} entered manually). Saved in this browser only`],
     [/^([\d,]+) コマ$/, (m, n) => `${n} frames`],
     [/^(.+)（([\d,]+) 作品）$/, (m, a, n) => `${tr(a)} (${enN(n, '作品')})`],
+    // 4.27.2
+    [/^ほかの環境の内容を取り込みました（([\d,]+) 項目）$/, (m, n) => `Imported from another device (${enN(n, '項目')})`],
+    [/^最後に同期：(.+)$/, (m, a) => `Last synced: ${tr(a)}`],
+    [/^ダウンロード中 (\d+)%$/, (m, n) => `Downloading ${n}%`],
+    [/^([\d,]+) 項目・空$/, (m, n) => `${enN(n, '項目')} · empty`],
   ];
   // ---------- 表示言語（日本語／英語） ----------
   // 画面はすべて日本語で組み立て、英語のときは表示の直前に置き換える（ファイル名・フォルダ名は置き換えない）
@@ -3389,7 +3402,7 @@
     return s;
   }
   // ファイル名・フォルダ名など、利用者のデータを表示している場所は訳さない
-  const RAW_SEL = '.nm,.pd-name,.pd-path,.hv-n span,.ql-h b,.pl-h b,.mv-r span,.tl-h b,.tl-h .pp,.tr-path [data-tbase]:not([data-root]),.raw,textarea,option[data-raw]';
+  const RAW_SEL = '.nm,.pd-name,.pd-path,.hv-n span,.ql-h b,.pl-h b,.mv-r span,.tl-h b,.tl-h .pp,.tr-path [data-tbase]:not([data-root]),.tr-row,.raw,textarea,option[data-raw]';
   const UI_SEL = '#ppdup,#ppdup-fab,#ppdup-btn,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-hover,#pd-drag,#pd-set,#pd-add,#pd-unzip,#pd-lib,#pd-cmp,#pd-frames,#pd-acct,#pd-ext,#pd-reopen,#pd-tip';
   const ATTRS = ['title', 'placeholder', 'aria-label'];
   function trNode(n) {
@@ -8362,7 +8375,7 @@
       const openId = tab === 'dl' && it.st === 'ok' ? it.fid : '';
       const retry = tab === 'dl' && it.url && (it.st === 'fail' || it.st === 'err' || it.st === 'missing') ? `<button data-lbre="${esc(it.id)}" title="このリンクを、リンク追加の画面にもう一度入れます">もう一度追加</button>` : '';
       const bar = tab === 'dl' && it.st === 'run' ? `<span class="uz-bar"><i style="width:${it.pct}%"></i></span>` : '';
-      return `<div class="lb-row">${cb(it)}<span class="lb-t"><b title="${esc(it.name)}">${it.folder ? '📁 ' : ''}${esc(it.name)}</b><small>${esc(info.filter(Boolean).join('・'))}</small>${bar}</span>${tag}${retry}${openId ? `<button data-lbopen="${esc(openId)}" title="フォルダ一覧でこの項目の場所を開く">場所を開く</button>` : ''}</div>`;
+      return `<div class="lb-row">${cb(it)}<span class="lb-t"><b class="raw" title="${esc(it.name)}">${it.folder ? '📁 ' : ''}${esc(it.name)}</b><small>${esc(info.filter(Boolean).join('・'))}</small>${bar}</span>${tag}${retry}${openId ? `<button data-lbopen="${esc(openId)}" title="フォルダ一覧でこの項目の場所を開く">場所を開く</button>` : ''}</div>`;
     };
     const lv = libView();
     const lsz = (() => { return lsGet('ppdup:libsize:v1') || 'm'; })();

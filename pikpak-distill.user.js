@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.26.1
+// @version      4.27.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.26.1'; // @version と合わせて更新する
+  const VER = '4.27.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3070,11 +3070,21 @@
   #ppdup .omk-res button.omk-go{width:auto!important;height:36px!important;padding:0 18px!important;border-radius:18px!important;border:1.5px solid currentColor!important;font-weight:700;align-self:center}
   #pd-dlg .omk-note{margin-bottom:12px;line-height:1.6}
   #pd-dlg .omk-ask{display:flex;align-items:center;gap:6px;margin-bottom:14px;font-size:13px}
+  /* ---- 4.27 追加したあと調べて仕分け ---- */
+  #ppdup .add-ready{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;padding:16px 18px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--pri)}
+  #ppdup .add-ready .ic{width:44px;height:44px;flex:none;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--pri-soft);color:var(--pri)}
+  #ppdup .add-ready .tx{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:3px}
+  #ppdup .add-ready .tx b{font-size:16px}
+  #ppdup .add-ready .tx small{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+  #ppdup .add-ready > button{flex:none;height:40px;padding:0 18px;border-radius:20px}
+  #ppdup .add-ready > button{flex:1 1 auto}
+  @media (min-width:760px){#ppdup .add-ready > button{flex:none}}
+  #pd-add .lk-sortopt{display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;cursor:pointer}
   `;
   const style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
   // 日本語の変換中の Esc・Enter（変換の取り消し・確定）は、画面の操作に使わない（パネルを閉じる・名前を確定する、などをしない）
-  window.addEventListener('keydown', (e) => { if ((e.isComposing || e.keyCode === 229) && (e.key === 'Escape' || e.key === 'Enter') && e.target && e.target.closest && e.target.closest('#ppdup,#pd-set,#pd-add,#pd-unzip,#pd-lib,#pd-dlg,#pd-ctx,#pd-ql,#pd-player')) e.stopImmediatePropagation(); }, true);
+  window.addEventListener('keydown', (e) => { if ((e.isComposing || e.keyCode === 229) && (e.key === 'Escape' || e.key === 'Enter') && e.target && e.target.closest && e.target.closest('#ppdup,#pd-set,#pd-add,#pd-unzip,#pd-lib,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-cmp,#pd-frames,#pd-acct,#pd-ext')) e.stopImmediatePropagation(); }, true);
   const STEPS = [
     { v: 'scan', t: '読み込む', d: '開いているフォルダ以下のファイルとフォルダを読み込みます。ほかの機能はこのあとで使えます。' },
     { v: 'junk', t: '不要ファイルを削除', d: '広告・宣伝のファイルや 10MB 以下のファイルなど、作品と関係ないものを削除します。ほかのステップでは対象から外します（使うかどうかを選べます）。' },
@@ -3202,15 +3212,17 @@
   EN.push(...[["▦ コマ一覧", "▦ Frames"], ["▦ コマで比べる", "▦ Compare frames"], ["▦ 2 本をコマで比べる", "▦ Compare 2 videos by frames"], ["コマ一覧", "Frames"], ["同じ位置のコマを左右に並べています", "Frames at the same positions, side by side"], ["▶ 選んだコマから再生", "▶ Play from selected frame"], ["画像で保存", "Save as image"], ["動画を読み込んでいます…", "Loading video…"], ["コマを作っています… ", "Making frames… "], ["コマを作れませんでした：", "Could not make frames: "], ["この動画はブラウザの制限でコマを作れません", "The browser does not allow frames for this video"], ["再生速度：", "Speed: "], ["残す", "Keep"], [" コマ", " frames"]]);
   EN.push(...[["名前で絞り込み・検索", "Filter / search by name"], ["このフォルダ", "This folder"], ["すべて", "All"], ["行を押すとその場所を開きます", "Click a row to open its location"], ["名前とパスで探しています", "searching names and paths"], ["書き出し／読み込み", "Export / import"], ["別のブラウザやパソコンへ移すときに使います（ログイン情報は含めません）", "Use this to move to another browser or PC (login info is not included)"], ["書き出す（.json）", "Export (.json)"], ["読み込む…", "Import…"], ["販売者の調査結果と手入力", "Seller lookups and manual entries"], ["重複の判断（残す・削除の記録）", "Duplicate decisions (keep / delete)"], ["解凍パスワード", "Archive passwords"], ["読み込む内容", "What to import"], ["今のものに足す（同じものは読み込んだ方を優先）", "Add to the current data (imported wins on conflicts)"], ["置き換える", "Replace"]]);
   EN.push(...[["まず PikPak の中身を読み込みます", "First, load your PikPak contents"], ["フォルダとファイルの一覧を読み込んで、重複や不要ファイルを見つけます。", "Loads the list of folders and files to find duplicates and unneeded files. "], ["読むだけで、ファイルは何も変更しません。", "It only reads; nothing is changed."], ["読み込みを始める", "Start loading"], ["あとで", "Later"], ["次からは確認しない", "Don't ask again"], ["リンクを追加", "Add links"], ["リンク", "Links"], ["販売者を調べています", "Looking up sellers"], ["一時停止", "Pause"], ["再開", "Resume"], ["分かった ", "Found "], ["分からない ", "Unknown "], ["横向きにすると見やすくなります", "Rotate to landscape for a better view"], ["このまま使う", "Use as is"], ["残り ", "Left "]]);
-  EN.push(...[["📦 解凍", "📦 Extract"], ["解凍できます", "Can be extracted"], ["パスワードが必要です", "Password required"], ["パスワードが違います", "Wrong password"], ["記録したパスワードで開けました", "Opened with a saved password"], ["解凍できたら元の圧縮ファイルをゴミ箱へ", "Move the archive to trash after extracting"], ["解凍するもの ", "To extract: "], ["件を解凍", " to extract"], ["試す", "Try"]]);
+  EN.push(...[["📦 解凍", "📦 Extract"], ["解凍できます", "Can be extracted"], ["パスワードが必要です", "Password required"], ["パスワードが違います", "Wrong password"], ["記録したパスワードで開けました", "Opened with a saved password"], ["解凍できたら元の圧縮ファイルをゴミ箱へ", "Move the archive to trash after extracting"], ["解凍するもの ", "To extract: "], ["件を解凍", " to extract"], ["件を追加", " to add"], ["試す", "Try"]]);
   EN.push(...[["仕分け後の確認：置き場所が違う", "After-sort check: wrong place"], ["置き場所の修正", "Fix placement"], ["同じ品番が複数", "Same ID in several places"], ["同じ品番のフォルダが複数（確認用）", "Same ID in several folders (for review)"], ["販売者違い", "Wrong seller"], ["置き場所違い", "Wrong place"], ["販売者が判明", "Seller found"], ["重複", "Duplicate"]]);
   EN.push(...[["PikPak で追加・削除したものを反映します。読むだけで、ファイルは何も変更しません。", "Picks up what you added or deleted in PikPak. It only reads; no files are changed."], ["前回の読み込みから ", "Since the last load: "], ["販売者がまだ分からない作品が ", "Works whose seller is not known yet: "], ["調べるだけで、フォルダは動かしません。調べた結果は記録するので、次からは待ちません。", "This only looks them up; no folders are moved. Results are saved, so there is no wait next time."], ["確かめてほしいものが ", "Items to check: "], ["中身が違うかもしれないものです。自動では消さず、名前も変えません。", "Their contents may differ, so they are not deleted or renamed automatically."], ["整理できるものが ", "Items to organize: "], ["下の絵で、入れるもの・外すものを選べます。消すものは PikPak のゴミ箱へ移します（戻せます）。", "Use the tiles below to include or skip each kind. Deleted items go to the PikPak trash (you can restore them)."], ["まとめて実行（", "Run all ("], ["実行（", "Run ("], ["整理は済んでいます", "Everything is organized"], ["PikPak でファイルを追加・操作したら、「読み込み直す」で最新にできます。", "After adding or changing files in PikPak, use \"Reload\" to update."], ["最近の追加を見る", "See recently added"], ["次にやること", "Next step"], ["青＝実行する・点線＝外す（押して切り替え）", "Blue = run · dashed = skip (click to switch)"], ["確かめてほしいもの ", "Please check: "], ["確かめてほしいもの", "Please check"], ["（まとめて実行には入りません）", " (not included in \"Run all\")"], ["自動では消しません。決めると「まとめて実行」に入ります", "Not deleted automatically. Once you decide, they join \"Run all\""], ["同じか分からない動画", "Videos that may or may not be the same"], ["不要か分からないファイル ", "Files that may be junk: "], ["広告かどうか、名前だけでは決められないもの", "Can't tell from the name alone whether it's an ad"], ["中身が違うかもしれないフォルダ ", "Folders whose contents may differ: "], ["(1) が付いたフォルダ・同じ名前のフォルダ", "Folders with (1) or with the same name"], ["販売者が分からない作品 ", "Works with an unknown seller: "], ["調べても見つからなかった・名前が分かれたもの", "Not found, or the name differs between sites"], ["整理で空く容量（目安）", "Space freed (estimate)"], ["不要ファイルと重複の合計", "Junk files and duplicates combined"], ["PikPak の使用量", "PikPak storage used"], ["読み込んだ中身", "Loaded"], ["まとめて実行：", "Run all: "], ["不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）", "In order: junk → duplicates → sort → sellers → names → folder names → tidy. Deleted items go to the trash (restorable)"], ["押すと「まとめて実行」から外します", "Click to skip it in \"Run all\""], ["押すと「まとめて実行」に入れます", "Click to include it in \"Run all\""], ["対象はありません", "Nothing to do"], ["読み込み済みです。「次にやること」か、下の「まとめて実行」から進められます。", "Loaded. Continue from \"Next step\" or \"Run all\" below."], ["見せ方", "View mode"], ["シンプル（よく使う機能だけ）", "Simple (only the most-used features)"], ["詳細（すべての機能）", "Advanced (all features)"], ["シンプル：よく使う機能だけ。詳細：すべての機能（1〜8 のステップ・スター・再生履歴・ログなど）。どちらでも記録や判定は同じです", "Simple: only the most-used features. Advanced: everything (steps 1–8, stars, history, log, etc.). Your records and decisions are the same in both"]]);
   EN.push(...[["おまかせで全部整理", "Organize everything for me"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます（人が確かめるものはあとに残します）", "Loads, organizes, looks up sellers and tidies up, in order (items that need your check are left for later)"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます", "Loads, organizes, looks up sellers and tidies up, in order"], ["は、手を付けずにあとに残します", " are left untouched for later"], ["消すものはすべて PikPak のゴミ箱へ移します（戻せます）。", "Everything deleted goes to the PikPak trash (restorable). "], ["販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。", "To look up sellers, one small window opens behind this screen. It comes to the front only when a confirmation page (such as an age check) appears; please complete it yourself. "], ["途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。", "You can use other screens meanwhile. Press \"Stop\" at the bottom at any time."], ["次から聞かない", "Don't ask again"], ["やめる", "Cancel"], ["始める", "Start"], ["読み込み直しています", "Reloading"], ["自動で済むものを実行しています", "Running the automatic items"], ["販売者を調べています", "Looking up sellers"], ["販売者ごとに仕分け・片付けをしています", "Sorting by seller and tidying up"], ["読み込み直して確かめています", "Reloading to check"], ["おまかせが終わりました", "\"Organize everything\" finished"], ["おまかせを途中で止めました", "\"Organize everything\" was stopped"], ["実行したものはありません", "nothing was run"], ["が残っています", " remain"], ["販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）", "Couldn't open the lookup window, so sellers were not looked up (allow pop-ups to look them up next time)"], ["おまかせ ", "Auto "]]);
+  EN.push(...[["追加したら調べて仕分け", "Look up & sort after adding"], ["追加したものだけを、作品の情報を調べて作品ごと・販売者ごとに仕分けます。クラウドダウンロードは、終わったらホームで知らせます", "Looks up only what you added and sorts it by work and by seller. For cloud downloads, you'll be notified on Home when they finish"], ["追加した作品 ", "Added works: "], ["のダウンロードが終わりました", " finished downloading"], [" 件のダウンロードが終わりました", " finished downloading"], ["作品の情報を調べて、作品ごと・販売者ごとに仕分けます（ほかの作品には手を付けません）", "Looks up the works and sorts them by work and by seller (other works are not touched)"], ["今回はしない", "Not this time"], ["調べて仕分け", "Look up & sort"], ["追加した作品を調べて仕分けました", "Looked up and sorted the added works"], ["追加した作品の仕分けを途中で止めました", "Stopped sorting the added works"], ["仕分けるものはありませんでした", "Nothing to sort"], ["追加した作品を、作品ごとのフォルダに分けています", "Putting the added works into folders by work"], ["追加した作品を、販売者ごとに分けています", "Sorting the added works by seller"], ["追加した作品を確かめています", "Checking the added works"], ["追加した作品の仕分け", "Sorting the added works"], ["追加したものが読み込んだ範囲の外にあるため、調べて仕分けるのは飛ばしました（読み込み直すと、おまかせで仕分けられます）", "What you added is outside the loaded area, so it was not sorted (reload, then use \"Organize everything\")"], ["追加した作品の仕分けは、今回はしません（おまかせ・各ステップからいつでも仕分けられます）", "The added works won't be sorted this time (you can sort them anytime from \"Organize everything\" or each step)"]]);
+  EN.push(...[[".torrent の形式ではありません", "This is not a valid .torrent file"], [".torrent の中に info がありません", "The .torrent has no info section"], ["（名前なし）", "(no name)"], ["リンクが見つかりません。マグネット・http(s) のリンクを 1 行に 1 つずつ貼り付けてください", "No links found. Paste magnet or http(s) links, one per line"], ["キャッシュがないファイルがあるため、すべて保存します（不要と判定したファイルは、ダウンロードが終わったら自動でゴミ箱へ移します）", "Some files have no cache, so everything will be saved (files judged unnecessary are moved to the trash after the download finishes)"], ["（チェックを入れ直すと、もう一度追加します）", " (check it again to add it again)"], [" に同じ品番", " already has the same ID"], ["（すべて保存として追加はできます）", " (you can still add it as \"save all\")"], ["クラウドダウンロードに追加", "Add to cloud download"], ["追加するものはありませんでした", "Nothing was added"], ["クラウドダウンロードの分は、完了すると保存先に出ます。", "Cloud downloads appear in the save location when they finish."], ["1 行に 1 つ。マグネット・http(s)・40 桁のハッシュ・.torrent（ドロップ）に対応。同じリンクと文中のほかの文字は取り除きます。", "One per line. Magnet, http(s), 40-character hashes and .torrent (drop) are supported. Duplicate links and other text are removed."], ["読み込んだライブラリと照らして、もうある作品を知らせます。", " Works you already have in the loaded library are flagged."], ["確認中…", "Checking…"], ["中身を確認しています", "Checking contents"], ["追加しています", "Adding"], ["いま：", "Now: "], ["1 件ごとに PikPak へ中身を問い合わせています（1 件数秒）。", "Asking PikPak for the contents of each link (a few seconds each)."], ["保存先を確かめてから 1 件ずつ追加しています。", "Checking the save location, then adding one by one."], ["追加中…", "Adding…"], ["追加中", "Adding"], ["止めています…", "Stopping…"], ["確認を中断", "Stop checking"], ["追加を中断", "Stop adding"], ["中身を確認（", "Check contents ("], ["追加したものを一覧に反映するため、読み込み直しますか？", "Reload to show what you added in the list?"], ["読み込み中は移動・削除などの操作ができません。", "While loading, you can't move or delete items."], ["キャッシュがないファイル", "Files without cache"], ["件は、一部だけの保存では保存できません（すべてにチェックを入れると、すべて保存になります）", " can't be saved with \"save selected only\" (check all to save everything)"], ["保存先のフォルダ「", "The save folder \""], ["」が PikPak に見つかりません（削除・移動された可能性があります）。上の「保存先」を選び直してから、もう一度「追加」を押してください。", "\" was not found in PikPak (it may have been deleted or moved). Choose \"Save to\" again, then press \"Add\"."], ["保存先に同じものがあるため追加しません：", "Not added because the save location already has it: "], ["リンクを追加（", "Add links ("], ["保存先のフォルダが見つかりません（削除・移動された可能性があります。保存先を選び直してください）", "The save folder was not found (it may have been deleted or moved; choose the save location again)"], ["件を追加しました", " added"], ["合言葉（8 文字以上）を入れてください。忘れると、ほかの端末や書き出したファイルからは戻せません。", "Enter a passphrase (8+ characters). If you forget it, it can't be restored from other devices or exported files."], ["合言葉は 8 文字以上にしてください", "Use 8 or more characters for the passphrase"], ["確認のため、もう一度入れてください", "Enter it again to confirm"], ["合言葉が一致しませんでした", "The passphrases didn't match"], ["合言葉が違うため、解凍パスワードを同期できません（設定 → 情報 で合言葉を入れ直してください）", "Wrong passphrase, so extraction passwords can't be synced (re-enter it in Settings → Info)"], ["選んだ中に、解凍できるファイル（.zip・.rar・.7z）がありません", "None of the selected files can be extracted (.zip, .rar, .7z)"], ["解凍中", "Extracting"], ["✓ 解凍しました", "✓ Extracted"], ["（元はゴミ箱へ）", " (original moved to trash)"], ["・解凍後", " · after extraction"], ["解凍後 ", "after extraction "], ["解凍先：それぞれ同じフォルダ", "Extract to: the same folder as each file"], ["解凍（", "Extract ("], ["（解凍後 約", " (about "], ["・PikPak の容量を使います）", " of PikPak storage after extraction)"], ["解凍できるものを選んでください", "Choose what to extract"], ["（パスワードが必要なものは入力して「試す」）", " (for password-protected ones, enter it and press \"Try\")"], ["解凍に失敗しました", "Extraction failed"], ["時間切れ（PikPak 側で続いている可能性があります）", "Timed out (PikPak may still be working on it)"], ["元の圧縮ファイルをゴミ箱へ移せませんでした：", "Couldn't move the original archive to the trash: "], ["解凍できませんでした：", "Couldn't extract: "], ["件を解凍しました", " extracted"], ["。フォルダ一覧は「再読み込み」で最新になります。", ". Reload to update the folder list."], ["作品ごとの仕分けで ", "Sorting by work: "], ["件が失敗しました（「作品ごとに仕分け」の「失敗」タブに理由があります）", " failed (see the \"Failed\" tab of \"Sort by work\")"], ["販売者を調べた ", "Looked up sellers: "], ["件（分かった ", " (found "], ["販売者ごとの仕分けで ", "Sorting by seller: "], ["件が移動できませんでした（ログに理由があります）", " couldn't be moved (see the log)"]]);
   EN.sort((a, b) => b[0].length - a[0].length); // 長い言い回しから先に置き換える
   const EN_MAP = new Map(EN);
   const EN_UNIT = EN.filter(([a]) => a.length > 1 && /^(件|項目|組|作品|本)./.test(a));
   // 1 語だけで表示される単位・見出し（文の途中では訳さない）
-  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', 読み込む: 'Load', 調べる: 'Look up', ファイル: 'files' };
+  const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 広告: 'Ad', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', 読み込む: 'Load', 調べる: 'Look up', ファイル: 'files' };
   // 列ごとの訳し分け（種類の列は単数形）
   const EN_COL = { 'c-kind': { フォルダ: 'Folder', ビデオ: 'Video', イメージ: 'Image', 字幕: 'Subtitles' } };
   const HAS_JA = /[\u3040-\u30ff\u4e00-\u9fff\uff01-\uff5e]/;
@@ -3235,7 +3247,7 @@
   }
   // ファイル名・フォルダ名など、利用者のデータを表示している場所は訳さない
   const RAW_SEL = '.nm,.pd-name,.pd-path,.hv-n span,.ql-h b,.pl-h b,.mv-r span,.tl-h b,.tl-h .pp,.tr-path [data-tbase]:not([data-root]),.raw,textarea,option[data-raw]';
-  const UI_SEL = '#ppdup,#ppdup-fab,#ppdup-btn,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-hover,#pd-drag,#pd-set';
+  const UI_SEL = '#ppdup,#ppdup-fab,#ppdup-btn,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-hover,#pd-drag,#pd-set,#pd-add,#pd-unzip';
   const ATTRS = ['title', 'placeholder', 'aria-label'];
   function trNode(n) {
     if (n.nodeType === 3) {
@@ -3996,7 +4008,7 @@
     const qOk = quota && quota.usage > 0;
     const pct = qOk && quota.limit > 0 ? Math.min(100, Math.round(quota.usage / quota.limit * 100)) : 0;
     const bar = total ? `<div class="op-bar hm-act" data-r="opbar"><div><b>まとめて実行：</b>${esc(on.map(([k, , n]) => `${OP_TILE[k][0]} ${n}`).join('・'))}<small>不要 → 重複 → 仕分け → 販売者 → 名前 → フォルダ名 → 片付け の順。消すものはゴミ箱へ（戻せます）</small></div><button class="pri" data-a="onepass"${busy ? ' disabled' : ''}>実行（${total}）</button></div>` : '';
-    const top = `${omkResHtml()}${omkButtonHtml()}<div class="hm-next${nx.cls ? ' ' + nx.cls : ''} hm-act" data-r="hmnext"><span class="ic">${nx.ic}</span><div class="tx"><small>次にやること</small><b>${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>${nx.b}</div>
+    const top = `${addReadyHtml()}${omkResHtml()}${omkButtonHtml()}<div class="hm-next${nx.cls ? ' ' + nx.cls : ''} hm-act" data-r="hmnext"><span class="ic">${nx.ic}</span><div class="tx"><small>次にやること</small><b>${esc(nx.t)}</b><span>${esc(nx.d)}</span></div>${nx.b}</div>
       <div class="hm-h"><b>まとめて整理</b><span>青＝実行する・点線＝外す（押して切り替え）</span></div>
       <div class="op-tiles" data-r="optiles">${P.auto.map(tile).join('')}${nrv ? `<button class="op-tile rv" data-a="opreview" title="${esc(`確かめてほしいもの ${nrv} 件（まとめて実行には入りません）`)}" aria-label="${esc(`確かめてほしいもの ${nrv} 件`)}">${OI_ALERT}<b>要確認</b><em>${nrv}</em></button>` : ''}</div>
       ${rv.length ? `<div class="hm-h" data-r="oprv"><b>確かめてほしいもの</b><span>自動では消しません。決めると「まとめて実行」に入ります</span></div><div class="hm-rv">${rv.slice(0, 6).map((x) => `<div><i class="dot"></i><span>${esc(x.t)}<small>${esc(x.sub)}</small></span>${x.b}</div>`).join('')}${rv.length > 6 ? `<div><span>ほか ${rv.length - 6} 件</span><button data-step="dup">すべて見る</button></div>` : ''}</div>` : ''}
@@ -4017,14 +4029,14 @@
     if (!sum) { if (!o.quiet) status('実行するものはありません'); return { done: [] }; }
     if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum + tr('\n\nよろしいですか？'))) return null;
     oneRunning = true; window.__ppdupStop = false;
-    const done = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
+    const done = [], fails = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
     const step = (t) => status(`まとめて実行：${t}`);
     try {
       // 1. 不要ファイル
       if (junkEnabled() && want('junk')) {
         jplan = buildJunkPlan(files, folders);
         const list = jplan.filter((x) => x.level === 'del' && junkChecked(x)).map((x) => files.find((f) => f.id === x.id)).filter(Boolean);
-        if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e)); busy = false; done.push(`不要ファイル ${r.n} 件`); }
+        if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e)); busy = false; if (r.n) done.push(`不要ファイル ${r.n} 件`); if (r.fails.size) fails.push(`不要ファイル ${r.fails.size} 件`); }
       }
       // 2. 重複（自動で決まったものだけ）
       if (!window.__ppdupStop && want('dup')) {
@@ -4032,7 +4044,7 @@
         if (list.length) {
           step('重複をゴミ箱へ'); busy = true; renderNav();
           sd.auto.forEach((x) => { decision[x.keep.id] = 'keep'; decision[x.del.id] = 'del'; }); saveDecision();
-          const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：重複 ${d} / ${t}`, d / t, e)); busy = false; done.push(`重複 ${r.n} 件`);
+          const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：重複 ${d} / ${t}`, d / t, e)); busy = false; if (r.n) done.push(`重複 ${r.n} 件`); if (r.fails.size) fails.push(`重複 ${r.fails.size} 件`);
           log('info', 'まとめて実行：重複の内訳', sd.auto.map((x) => `${x.del.name}（${x.why}）`).slice(0, 50).join(' ／ '));
         }
       }
@@ -4042,16 +4054,16 @@
       for (const v of ['sort', 'seller', 'name', 'ren', 'clean']) {
         if (window.__ppdupStop) break;
         if (!want(v)) continue;
-        if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } done.push(`販売者ごとに仕分け ${n} 作品`); continue; }
+        if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } if (rr && rr.ok) done.push(`販売者ごとに仕分け ${rr.ok} 作品`); if (rr && rr.failed) fails.push(`販売者ごとに仕分け ${rr.failed} 件`); continue; }
         if (!stepOn(v)) continue;
         kitPlan(v); if (v === 'name') hold.forEach((id) => kitSetOff('name', id, true));
         const n = kitTargets(v).length; if (!n) continue;
-        step(STEPS.find((x) => x.v === v).t); await runKit(v, false); done.push(`${STEPS.find((x) => x.v === v).t} ${n} ${UNIT_OF[v] || '件'}`);
+        step(STEPS.find((x) => x.v === v).t); const rk = await runKit(v, false); if (rk && rk.ok) done.push(`${STEPS.find((x) => x.v === v).t} ${rk.ok} ${UNIT_OF[v] || '件'}`); if (rk && rk.ng) fails.push(`${STEPS.find((x) => x.v === v).t} ${rk.ng} 件`);
       }
     } catch (err) { busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return { done, error: true }; }
     busy = false; oneRunning = false;
-    if (o.quiet) return { done, reflow };
-    const msg = `${window.__ppdupStop ? '途中で止めました' : 'まとめて実行しました'}（${fmtDur(Date.now() - t0)}）：${done.join(' ・ ') || '実行したものはありません'}`;
+    if (o.quiet) return { done, fails, reflow };
+    const msg = `${window.__ppdupStop ? '途中で止めました' : 'まとめて実行しました'}（${fmtDur(Date.now() - t0)}）：${done.join(' ・ ') || '実行したものはありません'}${fails.length ? `。失敗：${fails.join(' ・ ')}` : ''}`;
     log('info', msg);
     view = 'scan'; mode = 'flow'; setView('scan'); renderNav(); status(msg + '。失敗があれば各ステップの「失敗」タブに理由があります');
     if (reflow.back || reflow.merged) askReflow(reflow.back, reflow.merged);
@@ -4135,7 +4147,7 @@
         phase(2, '自動で済むものを実行しています');
         const r = await runOnePass({ quiet: true, only: ['junk', 'dup', 'sort', 'name', 'ren'] });
         if (r && r.error) throw new Error('まとめて実行で止まりました');
-        if (r && r.done.length) done.push(...r.done);
+        if (r && r.done.length) done.push(...r.done); if (r && r.fails && r.fails.length) notes.push('失敗：' + r.fails.join('・') + '（各ステップの「失敗」タブに理由があります）');
       }
       // 3. 販売者を調べる
       if (!stopped() && sellerEnabled() && !opOff.has('seller')) {
@@ -4155,7 +4167,7 @@
         phase(4, '販売者ごとに仕分け・片付けをしています');
         const r = await runOnePass({ quiet: true, only: ['seller', 'clean'] });
         if (r && r.error) throw new Error('仕分け・片付けで止まりました');
-        if (r && r.done.length) done.push(...r.done);
+        if (r && r.done.length) done.push(...r.done); if (r && r.fails && r.fails.length) notes.push('失敗：' + r.fails.join('・') + '（各ステップの「失敗」タブに理由があります）');
       }
       // 5. 読み込み直して確かめる（何か動かしたときだけ）
       if (!stopped() && done.some((x) => x !== '読み込み')) { phase(5, '読み込み直して確かめています'); await runScan(); }
@@ -4496,6 +4508,7 @@
     status(`${ok} ${unit}を${KIT_VERB[v]}しました${skipped ? `（${skipped} 件は実行直前の確認で対象外になりました）` : ''}${ng ? `・失敗 ${ng} 件（「失敗」タブに理由があります。チェックしたまま実行すると、もう一度試します）` : ''}${window.__ppdupStop ? '・中断しました' : ''}。`);
     log('info', `${STEPS.find((x) => x.v === v).t}：${ok} 件・対象外 ${skipped}・失敗 ${ng}`);
     refreshView();
+    return { ok, ng, skipped };
   }
   const renderName = () => renderKit('name'), renderSort = () => renderKit('sort'), renderRen = () => renderKit('ren'), renderClean = () => renderKit('clean');
   const runName = (o) => runKit('name', o), runSort = (o) => runKit('sort', o), runRen = (o) => runKit('ren', o), runClean = (o) => runKit('clean', o);
@@ -5297,7 +5310,7 @@
     status(`${ok} 作品を移動しました${back ? `（My Pack へ戻した ${back} 作品は、1 から振り分け直します）` : ''}${skip ? `（移動しなかった ${skip} 件${failed.length ? `・うち失敗 ${failed.length} 件：${failed.slice(0, 3).join('・')}${failed.length > 3 ? ' …' : ''}（ログに詳細）` : '：同じ名前があった・移動先が自分自身など'}）` : ''}。`);
     log('info', `販売者ごとに仕分け ${ok} 作品${back ? `・My Pack へ戻した ${back}` : ''}${merged ? `・同じ品番をまとめた ${merged}` : ''}${skip ? `（移動しなかった ${skip}）` : ''}`); refreshView();
     if ((back || merged) && !quiet) askReflow(back, merged);
-    return { back, merged };
+    return { back, merged, ok, failed: failed.length };
   }
   // My Pack へ戻した作品・同じ品番をまとめたフォルダは、1（読み込み）からもう一度流す（名前・仕分け・重複の確認・販売者の仕分けをやり直す）
   function askReflow(back, merged) {
@@ -7021,6 +7034,8 @@
     if (a === 'scan') return runScan();
     if (a === 'onepass') return runOnePass();
     if (a === 'omakase') return askOmakase();
+    if (a === 'addsort') return runAddSortReady();
+    if (a === 'addsortskip') { const ids = new Set(addReady().map((r) => r.lid)); addLogWrite(addLogRead().map((r) => (ids.has(r.lid) ? { ...r, sdone: true } : r))); const el = $('[data-r=addready]'); if (el) el.remove(); status('追加した作品の仕分けは、今回はしません（おまかせ・各ステップからいつでも仕分けられます）'); return; }
     if (a === 'oplookup') { selPlan = buildSellerPlan(folders); return runSellerLookup(); }
     if (a === 'resclose') { delete lastResult[view]; const r = t.closest('.st-res'); if (r) r.remove(); return; }
     if (a === 'visual') return runVisual();
@@ -7924,7 +7939,7 @@
     if (tab === 'dl') {
       const d = await api(`/tasks?type=offline&limit=100&thumbnail_size=SIZE_SMALL&filters=${encF({ phase: { in: 'PHASE_TYPE_RUNNING,PHASE_TYPE_PENDING,PHASE_TYPE_ERROR,PHASE_TYPE_COMPLETE' } })}`);
       const tasks = new Map((d.tasks || []).map((t) => [t.id, t]));
-      addJunkSweep(tasks);
+      addJunkSweep(tasks); addSortCheck(tasks);
       const ST = { PHASE_TYPE_RUNNING: 'run', PHASE_TYPE_PENDING: 'wait', PHASE_TYPE_ERROR: 'err', PHASE_TYPE_COMPLETE: 'ok' };
       const lim = Date.now() - 60 * 864e5;
       const logs = addLogRead().filter((r) => r.at >= lim);
@@ -8288,6 +8303,7 @@
       libBadge.trash = (t.files || []).length + (t.next_page_token ? 1 : 0);
     } catch (e) { if (e.session) return; }
     renderRail();
+    addSortCheck();
   }
   function renderUpdate() {
     const el = $('[data-r=upd]'); if (!el) return;
@@ -8512,7 +8528,7 @@
     if (syncTouch() || Date.now() - syncAt > 10 * 60e3) syncNow(Date.now() - syncAt > 10 * 60e3 ? '定期' : '変更');
   }, 20e3);
   // 追加したもののダウンロードが終わったかを 2 分おきに見て、不要ファイルを片付ける（読み込み中・操作中は休む）
-  setInterval(() => { if (!busy && !scanning) addJunkSweep(); }, 120e3);
+  setInterval(() => { if (!busy && !scanning) { addJunkSweep(); addSortCheck(); } }, 120e3);
   // ---------- 一括解凍（PikPak のサーバー側で解凍する。成功したパスワードを記録して次から自動で試す） ----------
   const LS_UNZIPPW = 'ppdup:unzippw:v1';
   const DEC = 'https://api-drive.mypikpak.com/decompress/v1';
@@ -8654,10 +8670,10 @@
       const ext = (it.name.match(/\.([a-z0-9]+)(?:\.\d+)?$/i) || [, ''])[1].toUpperCase();
       const st = it.st === 'new' || it.st === 'checking' ? tag('pend', '中身を確認中…') : it.st === 'ready' ? tag('ok', it.autoPw ? '記録したパスワードで開けました' : it.pw ? 'パスワードで開けました' : '解凍できます')
         : it.st === 'pw' ? tag('warn', it.bad ? 'パスワードが違います' : 'パスワードが必要です') : it.st === 'running' ? tag('pri', `解凍中 ${it.pct || 0}%`) : it.st === 'done' ? tag('ok', '✓ 解凍しました' + (it.trashed ? '（元はゴミ箱へ）' : '')) : tag('del', 'できません');
-      const info = `${esc(it.path || '/')}/・${fmt(it.size)}${it.n != null ? ` → ${it.n} 項目${it.usize ? `・解凍後 ${fmt(it.usize)}` : ''}` : ''}${it.st === 'err' ? `・${esc(it.err || '')}` : ''}`;
+      const info = `<span class="raw">${esc((it.path || '').replace(/\/$/, ''))}/</span>・${fmt(it.size)}${it.n != null ? ` → ${it.n} 項目${it.usize ? `・解凍後 ${fmt(it.usize)}` : ''}` : ''}${it.st === 'err' ? `・${esc(it.err || '')}` : ''}`;
       const pw = it.st === 'pw' ? `<span class="uz-pw"><input type="password" data-uzpw="${i}" placeholder="パスワード" value="${esc(typed[i] || '')}"><button data-uztry="${i}">試す</button></span>` : '';
       const bar = it.st === 'running' ? `<span class="uz-bar"><i style="width:${it.pct || 0}%"></i></span>` : '';
-      return `<div class="uz-row"><input type="checkbox" data-uzi="${i}"${it.on ? ' checked' : ''}${it.st !== 'ready' || uzSt.busy ? ' disabled' : ''}><span class="uz-ext">${esc(ext)}</span><span class="uz-t"><b title="${esc(it.name)}">${esc(it.name)}</b><small>${info}</small></span>${st}${pw}${bar}</div>`;
+      return `<div class="uz-row"><input type="checkbox" data-uzi="${i}"${it.on ? ' checked' : ''}${it.st !== 'ready' || uzSt.busy ? ' disabled' : ''}><span class="uz-ext">${esc(ext)}</span><span class="uz-t"><b class="raw" title="${esc(it.name)}">${esc(it.name)}</b><small>${info}</small></span>${st}${pw}${bar}</div>`;
     };
     const n = uzSt.items.filter((x) => x.on && x.st === 'ready').length;
     const sz = uzSt.items.filter((x) => x.on && x.st === 'ready').reduce((s, x) => s + (x.usize || 0), 0);
@@ -8868,7 +8884,7 @@
     const item = (it, i) => {
       const mode = addMode(it);
       const tag = it.failed ? pill('del', '失敗') : it.st === 'loading' ? pill('pend', '中身を確認中…') : it.st === 'new' ? pill('pend', '未確認') : it.exists ? pill('warn', 'もうあります') : it.st === 'err' ? pill('warn', '中身を確認できません') : pill(mode === 'part' ? 'pri' : 'ok', mode === 'part' ? '一部だけ保存' : 'すべて保存');
-      const info = it.failed ? `${esc(it.failed)}（チェックを入れ直すと、もう一度追加します）` : it.exists ? `${esc(it.exists.path)} に同じ品番${it.exists.size ? `（${fmt(it.exists.size)}）` : ''}${it.on ? '・それでも追加します' : '・追加しません'}`
+      const info = it.failed ? `${esc(it.failed)}（チェックを入れ直すと、もう一度追加します）` : it.exists ? `<span class="raw">${esc(it.exists.path)}</span> に同じ品番${it.exists.size ? `（${fmt(it.exists.size)}）` : ''}${it.on ? '・それでも追加します' : '・追加しません'}`
         : it.st === 'err' ? `${esc(it.err || '')}（すべて保存として追加はできます）` : it.files ? `${it.files.filter((f) => f.on).length} / ${it.files.length} ファイル・${fmt(it.files.filter((f) => f.on).reduce((s, f) => s + f.size, 0))}` : it.kind === 'url' ? 'クラウドダウンロードに追加' : '';
       const fl = it.files && it.files.length > 1 || (it.files && it.files.length === 1 && (it.files[0].junk || it.files[0].exists)) ? it.files.map((f, k) => {
         const part = mode === 'part';
@@ -8876,7 +8892,7 @@
         const t = f.junk ? pill('del', /広告/.test(f.junk) ? '広告' : '小さいファイル') : f.exists ? pill('warn', 'もうあります') : f.sub ? pill('mute', f.sub) : !f.gcid ? pill('mute', 'キャッシュなし') : '';
         return `<label class="lk-f${dis ? ' dis' : ''}" style="padding-left:${38 + (f.dir ? f.dir.split('/').length * 14 : 0)}px"><input type="checkbox" data-adf="${i}:${k}"${f.on ? ' checked' : ''}${dis ? ' disabled' : ''}><span class="nm" title="${esc((f.dir ? f.dir + '/' : '') + f.name)}">${f.dir ? `<i>${esc(f.dir)}/</i>` : ''}${esc(f.name)}</span>${t}<span class="sz">${fmt(f.size)}</span></label>`;
       }).join('') : '';
-      return `<div class="lk-it${it.exists ? ' ex' : ''}"><div class="lk-h"><input type="checkbox" data-adi="${i}"${it.on ? ' checked' : ''}${it.st === 'new' || it.st === 'loading' ? ' disabled' : ''}><b title="${esc(it.url)}">${esc(it.name || it.rootName || it.url)}</b>${tag}<span class="sp"></span><span class="note">${info}</span></div>${it.note ? `<div class="lk-note">${esc(it.note)}</div>` : ''}${fl}</div>`;
+      return `<div class="lk-it${it.exists ? ' ex' : ''}"><div class="lk-h"><input type="checkbox" data-adi="${i}"${it.on ? ' checked' : ''}${it.st === 'new' || it.st === 'loading' ? ' disabled' : ''}><b class="raw" title="${esc(it.url)}">${esc(it.name || it.rootName || it.url)}</b>${tag}<span class="sp"></span><span class="note">${info}</span></div>${it.note ? `<div class="lk-note">${esc(it.note)}</div>` : ''}${fl}</div>`;
     };
     const sum = addSummary();
     const checked = addSt.items.some((x) => x.st === 'ok' || x.st === 'err');
@@ -8886,12 +8902,12 @@
     const etaTx = !pg ? '' : pg.done < 1 ? '残り時間を計算中…' : (() => { const left = (Date.now() - pg.t0) / pg.done * (pg.total - pg.done); return left < 5000 ? 'まもなく完了' : `あと約 ${fmtDur(left)}`; })();
     const doneCard = dn ? `<div class="lk-done"><div class="ic">${dn.ng && !dn.ok ? '!' : '✓'}</div><b>${dn.ok ? `${dn.ok} 件を追加しました` : '追加するものはありませんでした'}</b><small>${dn.nfile ? `すぐ保存したファイル ${dn.nfile}。` : ''}${dn.dupl ? `PikPak に同じタスクがあった ${dn.dupl} 件。` : ''}${dn.already ? `保存先に同じものがあった ${dn.already} 件は追加しませんでした。` : ''}${dn.skipped ? `保存先にすでにあったファイル ${dn.skipped} 個は入れていません。` : ''}${dn.ng ? `失敗 ${dn.ng} 件（下の一覧に残しています）。` : ''}クラウドダウンロードの分は、完了すると保存先に出ます。</small>${dn.names.length ? `<ul>${dn.names.slice(0, 8).map((n) => `<li>${esc(n)}</li>`).join('')}${dn.names.length > 8 ? `<li>ほか ${dn.names.length - 8} 件</li>` : ''}</ul>` : ''}</div>` : '';
     d.innerHTML = `<div class="lk-box" role="dialog" aria-label="リンク・マグネットを追加">
-      <div class="lk-hd"><b>リンク・マグネットを追加</b><span class="sp"></span><span class="note">保存先</span><select data-adpid>${addDestOptions().map(([id, l]) => `<option value="${esc(id)}"${(addSt.pid || 'DL') === id ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="x" data-adclose title="閉じる（Esc）" aria-label="閉じる">${IC.x}</button></div>
+      <div class="lk-hd"><b>リンク・マグネットを追加</b><span class="sp"></span><span class="note">保存先</span><select data-adpid>${addDestOptions().map(([id, l]) => `<option value="${esc(id)}"${(addSt.pid || 'DL') === id ? ' selected' : ''}${id !== 'DL' && !isHomeId(id) ? ' data-raw' : ''}>${esc(l)}</option>`).join('')}</select><button class="x" data-adclose title="閉じる（Esc）" aria-label="閉じる">${IC.x}</button></div>
       <div class="lk-in"><textarea rows="4" placeholder="magnet:?xt=urn:btih:…&#10;https://…&#10;（.torrent ファイルはここにドロップ）" spellcheck="false">${esc(addSt.text)}</textarea>
         <div class="lk-row"><span class="note">1 行に 1 つ。マグネット・http(s)・40 桁のハッシュ・.torrent（ドロップ）に対応。同じリンクと文中のほかの文字は取り除きます。${hasScan() ? '読み込んだライブラリと照らして、もうある作品を知らせます。' : '<b>まだ読み込んでいないため、もうあるかは確かめられません</b>（先に「Dedupe スキャン」で読み込むと確かめられます）。'}</span><span class="sp"></span><button class="${checked ? '' : 'pri'}" data-adcheck${addSt.busy || !nLinks ? ' disabled' : ''}>${addSt.busy ? '確認中…' : `中身を確認（${nLinks} 件）`}</button></div>
         ${pg ? `<div class="lk-prog"><div class="hd"><span class="spin"></span><b>${pg.phase === 'check' ? '中身を確認しています' : '追加しています'}　${pg.done} / ${pg.total}</b><span class="sp"></span><span class="eta">${esc(etaTx)}</span></div><div class="bar"><i style="width:${pctV}%"></i></div><small>${pg.cur ? `いま：${esc(pg.cur)}　` : ''}${pg.phase === 'check' ? '1 件ごとに PikPak へ中身を問い合わせています（1 件数秒）。' : '保存先を確かめてから 1 件ずつ追加しています。'}この画面を閉じずにお待ちください。</small></div>` : addSt.msg ? `<div class="lk-msg">${esc(addSt.msg)}</div>` : ''}</div>
       <div class="lk-list">${addSt.items.map(item).join('') || (dn ? doneCard : '<div class="empty">リンクを貼り付けて「中身を確認」を押すと、ここに中身が出ます</div>')}</div>
-      <div class="lk-ft">${dn && !addSt.items.length ? `<span class="tx"><b>追加が終わりました</b>（次のリンクを貼り付ければ、続けて追加できます）</span><button data-addl>追加したものを見る</button><button class="pri" data-adclose>閉じる</button>` : (pg ? `<span class="tx"><b>${pg.phase === 'check' ? '確認中' : '追加中'}… ${pg.done} / ${pg.total}</b>（${esc(etaTx)}）</span><button data-adstop${addSt.stop ? ' disabled' : ''}>${addSt.stop ? '止めています…' : pg.phase === 'check' ? '確認を中断' : '追加を中断'}</button><button class="pri" disabled>${pg.phase === 'check' ? '確認中…' : '追加中…'}</button>` : `<span class="tx">${sum.text}</span><button data-adclose>${dn ? '閉じる' : 'キャンセル'}</button><button class="${checked ? 'pri' : ''}" data-adgo${sum.n && !addSt.busy ? '' : ' disabled'}>${sum.n} 件を追加</button>`)}</div></div>`;
+      <div class="lk-ft">${dn && !addSt.items.length ? `<span class="tx"><b>追加が終わりました</b>（次のリンクを貼り付ければ、続けて追加できます）</span><button data-addl>追加したものを見る</button><button class="pri" data-adclose>閉じる</button>` : (pg ? `<span class="tx"><b>${pg.phase === 'check' ? '確認中' : '追加中'}… ${pg.done} / ${pg.total}</b>（${esc(etaTx)}）</span><button data-adstop${addSt.stop ? ' disabled' : ''}>${addSt.stop ? '止めています…' : pg.phase === 'check' ? '確認を中断' : '追加を中断'}</button><button class="pri" disabled>${pg.phase === 'check' ? '確認中…' : '追加中…'}</button>` : `<span class="tx">${sum.text}</span><label class="lk-sortopt" title="追加したものだけを、作品の情報を調べて作品ごと・販売者ごとに仕分けます。クラウドダウンロードは、終わったらホームで知らせます"><input type="checkbox" data-adsort${addSortOn() ? ' checked' : ''}> 追加したら調べて仕分け</label><button data-adclose>${dn ? '閉じる' : 'キャンセル'}</button><button class="${checked ? 'pri' : ''}" data-adgo${sum.n && !addSt.busy ? '' : ' disabled'}>${sum.n} 件を追加</button>`)}</div></div>`;
     if (LANG === 'en') d.querySelectorAll('*').forEach(trNode);
     const nta = d.querySelector('textarea');
     nta.addEventListener('input', () => { addSt.text = nta.value; const b = d.querySelector('[data-adcheck]'); const n = parseLinks(nta.value).length; if (b && !addSt.busy) { b.disabled = !n; b.textContent = tr(`中身を確認（${n} 件）`); } });
@@ -8949,6 +8965,7 @@
   function onAddChange(e) {
     const t = e.target;
     if (t.dataset.adpid !== undefined) { addSt.pid = t.value; return; }
+    if (t.dataset.adsort !== undefined) { lsSet(LS_ADDSORT, t.checked ? '1' : '0'); return; }
     if (t.dataset.adi !== undefined) { const it = addSt.items[+t.dataset.adi]; if (it) { it.on = t.checked; if (t.checked) it.failed = ''; } renderAdd(); return; }
     if (t.dataset.adf) {
       const [i, k] = t.dataset.adf.split(':').map(Number); const it = addSt.items[i]; if (!it) return;
@@ -8963,12 +8980,15 @@
     if (!addSt || addSt.busy) return;
     const list = addSt.items.filter((x) => x.on && x.st !== 'new' && x.st !== 'loading');
     if (!list.length) return;
-    if (!sessionValid()) { try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } ensureSession(view); return; }
+    // 追加したあと調べて仕分ける：その場で保存されるもの（一部だけ保存）があれば、押した直後にウィンドウを開く（あとからはブラウザに止められるため）
+    const sortOn = addSortOn();
+    let sortWin = sortOn && sellerEnabled() && hasScan() && list.some((x) => addMode(x) === 'part') ? openLookupWin() : null;
+    if (!sessionValid()) { closeWin(sortWin); try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } ensureSession(view); return; }
     const pid = addSt.pid === 'DL' ? '' : apiPid(addSt.pid);
     // 保存先のフォルダが本当にあるかを先に確かめる（消した・移したフォルダを選んだままだと、全部「存在しない」で失敗するため）
     if (pid) {
       let okDest = false; try { const g = await apiGet(pid); okDest = !!g && !g.trashed && g.kind === 'drive#folder'; } catch (e) { if (e.session) { handleErr(e, view); return; } okDest = false; }
-      if (!okDest) { addSt.msg = `保存先のフォルダ「${addSt.pid === 'root' ? 'ホーム' : fullPath(addSt.pid)}」が PikPak に見つかりません（削除・移動された可能性があります）。上の「保存先」を選び直してから、もう一度「追加」を押してください。`; renderAdd(); return; }
+      if (!okDest) { addSt.msg = `保存先のフォルダ「${addSt.pid === 'root' ? 'ホーム' : fullPath(addSt.pid)}」が PikPak に見つかりません（削除・移動された可能性があります）。上の「保存先」を選び直してから、もう一度「追加」を押してください。`; renderAdd(); closeWin(sortWin); return; }
     }
     addSt.busy = true; addSt.stop = false; addSt.prog = { phase: 'add', done: 0, total: list.length, cur: '', t0: Date.now() }; renderAdd();
     let ok = 0, ng = 0, dupl = 0, nfile = 0, skipped = 0, already = 0;
@@ -9015,12 +9035,12 @@
           const res = await api('/files', { method: 'POST', captcha: 'POST:/drive/v1/files', body: JSON.stringify(body) });
           // すべて保存になったときも、不要と判定したファイル（広告など）は覚えておき、ダウンロードが終わったらゴミ箱へ移す
           const junk = (it.files || []).filter((f) => f.junk).map((f) => ({ p: ((f.dir ? f.dir + '/' : '') + f.name).toLowerCase(), s: +f.size || 0, r: f.junk }));
-          addLogPush({ mode: 'all', name: it.name || it.rootName || it.url, task: (res && res.task && res.task.id) || '', fid: (res && res.file && res.file.id) || '', url: it.url, size: it.files ? it.files.reduce((a, f) => a + (+f.size || 0), 0) : 0, ...(junk.length ? { junk } : {}) });
+          addLogPush({ mode: 'all', sort: sortOn ? 1 : 0, name: it.name || it.rootName || it.url, task: (res && res.task && res.task.id) || '', fid: (res && res.file && res.file.id) || '', url: it.url, size: it.files ? it.files.reduce((a, f) => a + (+f.size || 0), 0) : 0, ...(junk.length ? { junk } : {}) });
         }
         ok++; it.on = false; it.done = true;
         log('info', `リンクを追加（${addMode(it) === 'part' ? '一部だけ保存' : 'クラウドダウンロード'}）：${it.name || it.url}`);
       } catch (err) {
-        if (err.session) { try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } addSt.busy = false; handleErr(err, view); return; }
+        if (err.session) { closeWin(sortWin); try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } addSt.busy = false; handleErr(err, view); return; }
         if (/exist|already|重複|已存在/i.test(err.message)) { dupl++; it.on = false; continue; }
         ng++; errs.push(`${it.name || it.url}：${err.message}`); addLogPush({ mode: addMode(it) === 'part' ? 'part' : 'all', name: it.name || it.rootName || it.url, url: it.url, fail: err.message || String(err) });
         // 失敗したものはチェックを外して「失敗」と理由を出す（そのままもう一度押せる状態にしない。直してからチェックを入れ直す）
@@ -9047,6 +9067,125 @@
     if (!addSt.items.length) addSt.msg = '';
     renderAdd(); status(addSt.msg); refreshQuota();
     if (view === 'tree' && nfile) refreshView();
+    // 一部だけ保存したもの（その場で保存済み）は、すぐ調べて仕分ける。クラウドダウンロードは終わってからホームで知らせる
+    const ready = sortOn ? addedTops.filter((t) => folders.some((d) => d.id === t.id)).map((t) => ({ id: t.id, kind: 'folder', name: t.name })) : [];
+    if (ready.length) sortAdded(ready, sortWin); else closeWin(sortWin);
+  }
+  // ---------- 追加したあと、作品の情報を調べて仕分けする（4.27） ----------
+  //   ・リンクを追加の画面のチェック（既定オン・前回の選択を覚える）
+  //   ・一部だけ保存（その場で保存されるもの）：「追加」を押した直後にウィンドウを開き、追加が終わったらすぐ調べて仕分ける
+  //   ・クラウドダウンロード：終わったと分かったら、ホームのいちばん上にカードを出す（押すと調べて仕分ける。ウィンドウは押した直後にしか開けないため）
+  //   ・仕分けるのは追加したものだけ（作品ごと → 販売者を調べる → 販売者ごと）。ほかの作品には手を付けない
+  const LS_ADDSORT = 'ppdup:addsort:v1';
+  const addSortOn = () => lsGet(LS_ADDSORT) !== '0';
+  const openLookupWin = () => { let w = null; try { w = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); } catch (e) { w = null; } if (w) parkWin(w); return w; };
+  const closeWin = (w) => { if (w) try { w.close(); } catch (e) { /* 無視 */ } };
+  let addSorting = false;
+  // items：[{ id, kind: 'folder' | 'file', name }]（読み込んだ一覧に入っているもの）
+  async function sortAdded(items, win) {
+    if (addSorting || busy) { closeWin(win); return; }
+    const notes = [], done = []; const t0 = Date.now(); const back = view;
+    const ds = items.filter((x) => x.kind === 'folder').map((x) => folders.find((d) => d.id === x.id)).filter(Boolean);
+    const fids = new Set(items.filter((x) => x.kind !== 'folder').map((x) => x.id).filter((id) => files.some((f) => f.id === id)));
+    if (!hasScan() || (!ds.length && !fids.size)) {
+      closeWin(win);
+      const msg = '追加したものが読み込んだ範囲の外にあるため、調べて仕分けるのは飛ばしました（読み込み直すと、おまかせで仕分けられます）';
+      lastResult.scan = { omk: true, at: Date.now(), warn: true, title: '追加した作品の仕分け', done: '実行したものはありません', left: 0, notes: [msg] };
+      log('info', msg); if (root.classList.contains('on') && view === 'scan' && !libSt) render(); status(msg); return;
+    }
+    addSorting = true; window.__ppdupStop = false;
+    const inDs = (path) => ds.some((d) => path === d.path || String(path).startsWith(d.path + '/'));
+    log('info', `追加した作品を調べて仕分けます：${items.map((x) => x.name).slice(0, 5).join('、')}`);
+    try {
+      // 1. 作品ごとに仕分け（追加したフォルダの中・追加したファイルだけ）
+      kitPlan('sort');
+      const offNow = [];
+      kitTargets('sort').forEach((it) => {
+        const g = kitRaw('sort', it.id);
+        const mine = g && (inDs(g.cpath) || (g.items || []).some((x) => fids.has(x.id)));
+        if (!mine) { kitSetOff('sort', it.id, true); offNow.push(it.id); }
+      });
+      const nSort = kitTargets('sort').length;
+      if (nSort && stepOn('sort')) { status('追加した作品を、作品ごとのフォルダに分けています'); const r = await runKit('sort', false); if (r && r.ok) done.push(`作品ごとに仕分け ${r.ok} 作品`); if (r && r.ng) notes.push(`作品ごとの仕分けで ${r.ng} 件が失敗しました（「作品ごとに仕分け」の「失敗」タブに理由があります）`); }
+      offNow.forEach((id) => kitSetOff('sort', id, false));
+      // 仕分けで作品のフォルダに入ったファイルは、そのフォルダを対象にする
+      const scope = new Set(ds.map((d) => d.id));
+      fids.forEach((id) => { const f = files.find((x) => x.id === id); if (f && f.parentId) scope.add(f.parentId); });
+      const mineP = (p) => scope.has(p.id) || inDs(p.path);
+      // 2. 販売者を調べる → 3. 販売者ごとに仕分け
+      if (!window.__ppdupStop && sellerEnabled()) {
+        selPlan = buildSellerPlan(folders).filter(mineP);
+        if (selPlan.some((p) => p.kind === 'pending')) {
+          if (!win) notes.push('販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）');
+          else { const r = await runSellerLookup(undefined, { win, quiet: true }); win = null; if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`); if (r && r.stop) notes.push(r.stop); }
+        }
+        if (!window.__ppdupStop) {
+          selPlan = buildSellerPlan(folders).filter(mineP);
+          const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length;
+          if (n) { status('追加した作品を、販売者ごとに分けています'); const r = await runSeller(false, true); if (r && r.ok) done.push(`販売者ごとに仕分け ${r.ok} 作品`); if (r && r.failed) notes.push(`販売者ごとの仕分けで ${r.failed} 件が移動できませんでした（ログに理由があります）`); }
+        }
+      }
+    } catch (err) { notes.push(String((err && err.message) || err)); log('error', '追加した作品の仕分けを止めました', String((err && err.message) || err)); }
+    closeWin(win);
+    busy = false; addSorting = false;
+    const stopped = !!window.__ppdupStop;
+    const title = `${stopped ? '追加した作品の仕分けを途中で止めました' : '追加した作品を調べて仕分けました'}（${fmtDur(Date.now() - t0)}）`;
+    lastResult.scan = { omk: true, at: Date.now(), warn: stopped || notes.length > 0, title, done: done.join('・') || '仕分けるものはありませんでした', left: 0, notes };
+    log('info', `${title}：${done.join('・') || 'なし'}${notes.length ? '・' + notes.join('・') : ''}`);
+    if (root.classList.contains('on') && !libSt) setView(back === 'sort' || back === 'seller' ? 'scan' : back);
+    status(`${title}：${done.join('・') || '仕分けるものはありませんでした'}${notes.length ? '。' + notes.join('。') : ''}`);
+  }
+  // ---- クラウドダウンロードが終わったかを見る（開いたとき・2 分おき・追加したものの一覧を見たとき） ----
+  let addSortChecking = false;
+  async function addSortCheck(tasks) {
+    if (addSortChecking || !sessionValid()) return;
+    const todo = addLogRead().filter((r) => r.sort && r.mode === 'all' && !r.sready && !r.sdone && Date.now() - r.at < 7 * 864e5);
+    if (!todo.length) return;
+    addSortChecking = true;
+    try {
+      if (!tasks) { const d = await api(`/tasks?type=offline&limit=100&filters=${encodeURIComponent(JSON.stringify({ phase: { in: 'PHASE_TYPE_RUNNING,PHASE_TYPE_PENDING,PHASE_TYPE_ERROR,PHASE_TYPE_COMPLETE' } }))}`); tasks = new Map((d.tasks || []).map((t) => [t.id, t])); }
+      let changed = 0;
+      todo.forEach((r) => {
+        const t = r.task && tasks.get(r.task);
+        if (!t) return;
+        if (t.phase === 'PHASE_TYPE_ERROR') { r.sdone = true; changed++; return; }
+        if (t.phase === 'PHASE_TYPE_COMPLETE' && (t.file_id || r.fid)) { r.sready = t.file_id || r.fid; changed++; }
+      });
+      if (changed) {
+        const byId = new Map(todo.map((r) => [r.lid, r]));
+        addLogWrite(addLogRead().map((r) => byId.get(r.lid) || r));
+        if (root.classList.contains('on') && view === 'scan' && !busy && !libSt) { const m = $('[data-r=main]'), y = m.scrollTop; render(); m.scrollTop = y; }
+      }
+    } catch (e) { if (!e.session) log('warn', '追加したもののダウンロードの確認に失敗：' + (e.message || e)); }
+    finally { addSortChecking = false; }
+  }
+  const addReady = () => addLogRead().filter((r) => r.sort && r.sready && !r.sdone);
+  function addReadyHtml() {
+    const rs = addReady(); if (!rs.length) return '';
+    return `<div class="add-ready" data-r="addready"><span class="ic">${OP_TILE.sort[1]}</span><span class="tx"><b>追加した作品 ${rs.length} 件のダウンロードが終わりました</b><small>${esc(rs.slice(0, 3).map((r) => r.name).join('、'))}${rs.length > 3 ? ` ほか ${rs.length - 3} 件` : ''}</small><small>作品の情報を調べて、作品ごと・販売者ごとに仕分けます（ほかの作品には手を付けません）</small></span><button data-a="addsortskip">今回はしない</button><button class="pri" data-a="addsort"${busy ? ' disabled' : ''}>調べて仕分け</button></div>`;
+  }
+  async function runAddSortReady() {
+    if (busy || addSorting) return;
+    const rs = addReady(); if (!rs.length) return;
+    // 押した直後にだけ、ウィンドウを開ける
+    const win = sellerEnabled() ? openLookupWin() : null;
+    const ids = new Set(rs.map((r) => r.lid));
+    addLogWrite(addLogRead().map((r) => (ids.has(r.lid) ? { ...r, sdone: true } : r)));
+    status('追加した作品を確かめています');
+    const items = [];
+    try {
+      for (const r of rs) {
+        let it = null; try { it = await apiGet(r.sready); } catch (e) { if (e.session) throw e; it = null; }
+        if (!it || it.trashed) continue;
+        const kind = it.kind === 'drive#folder' ? 'folder' : 'file';
+        const have = kind === 'folder' ? folders.some((d) => d.id === it.id) : files.some((f) => f.id === it.id);
+        const parentIn = folders.some((d) => d.id === it.parent_id) || (scanRoot() && scanRoot().id === (it.parent_id || 'root'));
+        if (!have && hasScan() && parentIn) { try { await addToScan({ id: it.id, name: it.name, kind: it.kind, size: it.size, thumb: it.thumbnail_link }, it.parent_id || scanRoot().id); } catch (e) { log('warn', '追加したものを一覧に反映できませんでした：' + (e.message || e), it.name); } }
+        items.push({ id: it.id, kind, name: it.name });
+      }
+      if (items.length) saveAll();
+    } catch (e) { closeWin(win); handleErr(e, view); return; }
+    await sortAdded(items, win);
   }
   // ---------- スマホ（案 A）：縦向きのときは横向きをすすめる。横向きは左のメニューを文字なしにして詰める ----------
   const SS_ROTATE = 'ppdup:rotate-ok';
@@ -9266,5 +9405,5 @@
   resumeAfterReload();
   ddStart();
 
-  window.PPDup = { visHooks, lsGet, bigKV, apiGet, addJunkSweep, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
+  window.PPDup = { visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
 })();

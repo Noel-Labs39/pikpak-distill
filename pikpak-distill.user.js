@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.27.0
+// @version      4.27.1
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.27.0'; // @version と合わせて更新する
+  const VER = '4.27.1'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3194,6 +3194,146 @@
     <div class="prog" data-r="prog"><div class="pr1"><span data-r="status"></span><span data-r="pright"></span></div><div class="pr2"><span class="pb"><i data-r="pbar"></i></span><b class="pp" data-r="ppct"></b><span class="ps" data-r="psub"></span><button class="pstop" data-a="stop" title="中断（そこまでの分は反映されます）">中断</button></div></div>`;
   document.body.appendChild(root);
 
+  // ---------- 英語の訳（4.27.1 で足したもの） ----------
+  //   EN_MORE：そのままの言い回し（文の一部でも可。長いものから先に置き換える）
+  //   EN_RE：数や名前が入る言い回し（正規表現。置き換えは文字列か、関数（tr で中身も訳せる））
+  //   どちらも 11-i18n.js の EN・tr() から使う
+  const EN_UNITW = { 件: ['item', 'items'], 作品: ['work', 'works'], 組: ['group', 'groups'], 本: ['file', 'files'], 項目: ['item', 'items'] };
+  const enN = (n, u) => `${n} ${(EN_UNITW[u] || EN_UNITW['件'])[n === '1' ? 0 : 1]}`;
+  const EN_MORE = [
+    // 左メニュー・上のバー（どの画面にも出る）
+    ['整理する', 'Organize'], ['整理（1〜8 のステップ）', 'Organize (steps 1–8)'], ['見る', 'Browse'], ['片付ける', 'Clean up'],
+    ['最近追加したもの（追加日の新しい順）', 'Recently added (newest first)'], ['最近の追加', 'Recently added'], ['最近追加したもの', 'Recently added'],
+    ['続きを見る（途中で止めた動画）', 'Continue watching (videos you stopped partway)'], ['続きを見る', 'Continue watching'],
+    ['出演者・販売者（作品の情報から、出演者・販売者ごとに作品を並べます。フォルダは動かしません）', 'Performers & sellers (works grouped by performer and seller from the work info; folders are not moved)'],
+    ['出演者・販売者', 'Performers & sellers'], ['スター付き', 'Starred'], ['スター', 'Starred'], ['再生した履歴', 'Playback history'], ['再生履歴', 'History'],
+    ['追加したもの（リンク・マグネットで追加した作品の保存状況とダウンロードの進み具合）', 'Added (save status and download progress of works added from links or magnets)'], ['追加したもの', 'Added'],
+    ['消す候補（見ながら仕分けで D を付けたもの）', 'To delete (marked with D while sorting)'], ['消す候補', 'To delete'],
+    ['ゴミ箱（中身を見る・元に戻す・完全に削除）', 'Trash (view, restore, delete permanently)'],
+    ['ログを見る・不具合を報告する', 'View the log / report a problem'], ['ログ・不具合の報告', 'Log & report'],
+    ['PikPak のログイン状態と同期', 'PikPak sign-in and sync'], ['PikPak にログイン中', 'Signed in to PikPak'], ['PikPak にログインしていません', 'Not signed in to PikPak'],
+    ['● 同期オフ', '● Sync off'], ['● 同期オン', '● Sync on'],
+    ['左のメニューをアイコンだけにする（いまは広い表示）', 'Show icons only in the left menu (currently wide)'], ['左のメニューを広げる（いまはアイコンだけ）', 'Widen the left menu (currently icons only)'],
+    ['左のメニューの表示を切り替える', 'Toggle the left menu'], ['検索（品番・名前）', 'Search (ID / name)'], ['探す範囲', 'Search scope'],
+    ['PikPak の最新の状態を読み込み直す', 'Reload the latest state from PikPak'], ['読み込み直す', 'Reload'],
+    ['お知らせ（エラー・新しいバージョン）', 'Notifications (errors / new version)'], ['お知らせ', 'Notifications'],
+    ['PikPak の画面を Dedupe に切り替えて、広い画面で使う', 'Switch the PikPak screen to Dedupe and use the full window'],
+    ['小さくする（右下のボタンに戻す。作業中の内容はそのまま）', 'Minimize (back to the button; your work stays as is)'],
+    ['Dedupe を閉じて、PikPak の画面に戻る（作業中の内容はそのまま）', 'Close Dedupe and return to PikPak (your work stays as is)'],
+    ['ファイル名の先頭を品番（FC2-PPV-1234567・ABC-123 など）にそろえ、元のタイトルは「_」のあとに残します。サイト名や広告などの余計な文字は消します（使うかどうかを選べます）。', 'Renames files so they start with the work ID (FC2-PPV-1234567, ABC-123, etc.) and keeps the original title after "_". Removes extra text such as site names and ads (optional).'],
+    ['リンク・マグネットを、表示中の場所へ追加', 'Add links / magnets to the folder shown'], ['リンク・マグネットを、選んでいる場所へ追加', 'Add links / magnets to the selected folder'],
+    ['中断（そこまでの分は反映されます）', 'Stop (what is done so far is kept)'],
+    ['引き出す・しまう（上下にドラッグ・押す）', 'Show / hide (drag up or down, or tap)'], ['引き出す・しまう', 'Show / hide'],
+    ['左のメニューをしまう（左へドラッグ・押す）。右へドラッグで広げる', 'Hide the left menu (drag left or tap). Drag right to widen'], ['左のメニューを引き出す・しまう', 'Show / hide the left menu'],
+    // ホーム
+    ['読み込んだ場所', 'Loaded location'], ['まとめて整理', 'Organize all'], ['すべて見る →', 'See all →'],
+    ['不要ファイル', 'Junk files'], ['重複（自動で決まったもの）', 'Duplicates (decided automatically)'], ['作品ごとに仕分け', 'Sort by work'], ['販売者ごとに仕分け', 'Sort by seller'],
+    ['ファイル名を整える', 'Tidy file names'], ['フォルダ名を揃える', 'Align folder names'], ['片付け', 'Tidy up'],
+    ['広告・10MB 以下など', 'ads, 10 MB or less, etc.'], ['中身が同じ・ほぼ同じ', 'same or nearly the same content'], ['品番のフォルダへ', 'into work ID folders'],
+    ['販売者が分かった作品だけ', 'only works with a known seller'], ['FC2-PPV-品番[-連番]', 'FC2-PPV-ID[-part]'], ['中のファイルの品番に', 'to the ID of the files inside'], ['空のフォルダ・(1) など', 'empty folders, (1), etc.'],
+    ['押すと「まとめて実行」から外します', 'Click to skip it in "Run all"'], ['押すと「まとめて実行」に入れます', 'Click to include it in "Run all"'], ['対象はありません', 'Nothing to do'],
+    ['次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。', 'Runs the following in order. Deleted items go to the PikPak trash (restorable).'], ['よろしいですか？', 'Continue?'],
+    // ステップ
+    ['PikPak の最新の内容ではなく、読み込んだ内容から計画を作り直します', 'Rebuilds the plan from the loaded contents, not from the latest PikPak contents'], ['計画を作り直す', 'Rebuild the plan'],
+    ['実行する', 'Run'], ['このまとまりをすべてチェック／外す', 'Check / uncheck all in this group'], ['広告・宣伝（品番なし）', 'Ad (no work ID)'],
+    ['フォルダ一覧でこの項目の場所を開く', 'Open this item in the folder list'], ['確認画面のあと、PikPak のゴミ箱へ移します', 'After the confirmation, items are moved to the PikPak trash'],
+    ['内容を確かめて、まずは「先頭1件だけ試す」で動きを確かめてください。', 'Check the list, then try "Try the first one only" to see how it works.'],
+    ['新しいフォルダ', 'New folder'], ['このステップで実行するものはありません。', 'Nothing to run in this step.'],
+    ['長さが近くて品番が違う動画を、画面の見た目（5か所）で比べて、同じ動画かもしれない組を探します。自動では削除しません', 'Compares videos of similar length with different IDs by how they look (5 points) to find pairs that may be the same video. Nothing is deleted automatically'],
+    ['見た目で探す', 'Find by look'], ['削除するものあり', 'Has items to delete'],
+    ['この組の 2 本を左右に並べて、いっしょに再生して比べる', 'Play the 2 videos of this group side by side to compare'], ['▶ 見比べ', '▶ Compare'],
+    ['この組の 2 本を、同じ位置のコマで並べて比べる', 'Compare the 2 videos of this group frame by frame at the same points'],
+    ['作品の情報', 'Work info'], ['作品の情報（出演者・タイトル・サイトごとの販売者名など）', 'Work info (performers, title, seller name on each site, etc.)'],
+    ['調べ終わった作品も含めて、すべて調べ直します（時間がかかります）', 'Look up everything again, including works already looked up (takes time)'],
+    ['記録している販売者名とサイトの名前、またはサイトどうしの名前が違う作品を確かめます', 'Check works whose saved seller name differs from the site, or differs between sites'],
+    // フォルダ一覧
+    ['ドラッグで幅を変える（ダブルクリックで元の幅）', 'Drag to resize (double-click to reset)'], ['追加日', 'Added'], ['出す列を選ぶ', 'Choose columns'], ['ホーム', 'Home'],
+    ['⬇ ダウンロード', '⬇ Download'], ['ダウンロード', 'Download'], ['選んだファイルを、このパソコンにダウンロード（一度に 10 本まで。フォルダは選べません）', 'Download the selected files to this computer (up to 10 at a time; folders cannot be selected)'],
+    ['表示のしかた', 'View'], ['🌲 ツリー', '🌲 Tree'],
+    // 左メニューの一覧
+    ['プレビューで動画が終わったら、次の動画を続けて再生します', 'When a video ends in the preview, play the next one'], ['✓ 続けて再生', '✓ Autoplay next'],
+    ['サムネイルの大きさ', 'Thumbnail size'], ['小', 'S'], ['中', 'M'], ['大', 'L'], ['更新', 'Refresh'],
+    ['スペースでプレビュー（止まった状態で開きます。画質はプレビューの中で選べます）、ダブルクリック・Enter は設定の「再生のしかた」（プレビューの中で再生）で開きます。本編は「↗ 外部プレーヤー」（オリジナル画質）がおすすめ。', 'Space opens a preview (paused; choose the quality inside). Double-click or Enter opens it as set in "How to play" (play in the preview). For the full video, "↗ External player" (original quality) is recommended.'],
+    ['選んでスペースでプレビュー、ダブルクリックで「プレビューの中で再生」・3 回クリックで外部プレーヤー', 'Select and press Space to preview; double-click to play in the preview; triple-click for the external player'],
+    ['PikPak が用意している軽い画質で、この画面の中ですぐ見る', 'Watch right here in the light quality PikPak provides'], ['▶ プレビュー（低画質）', '▶ Preview (low quality)'],
+    ['本編をきちんと見るときに。オリジナル画質で外部プレーヤーを開きます', 'For watching the full video: opens the external player in original quality'], ['↗ 外部プレーヤー（本編）', '↗ External player (full)'], ['↗ 外部プレーヤー', '↗ External player'],
+    ['途中で止めた動画（新しい順）。開くと前回の続きから再生します。', 'Videos you stopped partway (newest first). They resume where you left off.'],
+    ['途中で止めた動画はありません（Dedupe で再生して途中で閉じると、ここに出ます）', 'No videos stopped partway (videos you close partway in Dedupe appear here)'],
+    ['作品の情報から、出演者・販売者ごとに作品を並べます（フォルダは動かしません）。右クリック・長押しでメニュー。', 'Works grouped by performer and seller from the work info (folders are not moved). Right-click or long-press for the menu.'],
+    ['出演者', 'Performers'], ['販売者', 'Sellers'], ['名前で絞り込む', 'Filter by name'], ['例：さんぷる', 'e.g. sample'], ['出演者不明', 'Unknown performer'], ['販売者不明', 'Unknown seller'],
+    ['作品の情報（「作品の情報をまとめて調べる」・プレーヤーの ⓘ）から作ります。フォルダは動かしません。', 'Built from the work info ("Look up work info" or ⓘ in the player). Folders are not moved.'], ['販売者：', 'Seller: '],
+    ['PikPak でスターを付けた項目。', 'Items starred in PikPak. '], ['スター付きの項目はありません', 'No starred items'],
+    ['Dedupe と PikPak で再生した動画（新しい順）。Dedupe で再生した分はこのブラウザに記録します。', 'Videos played in Dedupe and PikPak (newest first). Plays in Dedupe are recorded in this browser. '], ['再生した履歴はありません', 'No playback history'],
+    ['リンク・マグネットで追加したもの（直近 60 日）。すぐ保存した分は保存先にあるかを、クラウドダウンロードの分は進み具合を確かめて表示します。「一覧から外す」は記録とタスクを消すだけで、保存したファイルは消しません。', 'Items added from links or magnets (last 60 days). Saved items are checked in their save location; cloud downloads show their progress. "Remove from list" only removes the record and task, not the saved files.'],
+    ['すべて選ぶ', 'Select all'], ['選ぶ', 'Select'], ['タスク終了', 'Task finished'],
+    ['見ながら仕分けで「消す候補」にしたもの。選んで「ゴミ箱へ」で PikPak のゴミ箱へ移します（すぐには消しません）。', 'Items marked "To delete" while sorting. Select them and press "To trash" to move them to the PikPak trash (not deleted right away).'],
+    ['消す候補はありません（再生中に D キーか「消す候補」を押すと、ここに集まります）', 'Nothing to delete (press D or "To delete" while playing to collect items here)'],
+    ['選んだものを消す候補から外す（ファイルはそのまま）', 'Remove the selected items from "To delete" (files stay)'], ['選んだものを PikPak のゴミ箱へ移す（ゴミ箱から戻せます）', 'Move the selected items to the PikPak trash (restorable from the trash)'],
+    ['ゴミ箱は空です', 'The trash is empty'], ['ゴミ箱を空にする', 'Empty the trash'],
+    // 設定
+    ['サムネイルをぼかす', 'Blur thumbnails'], ['人に画面を見られても分からないよう、サムネイル・プレビュー・コマをぼかします（このブラウザだけの設定）', 'Blurs thumbnails, previews and frames so others can\'t tell what they are (this browser only)'],
+    ['マウスを乗せたら、はっきり表示', 'Unblur on hover'], ['「サムネイルをぼかす」がオンのとき、マウスを乗せた（スマホは押している）間だけぼかしを外します', 'When "Blur thumbnails" is on, removes the blur while hovering (while pressing on phones)'],
+    ['起動時に Dedupe を全画面で開く', 'Open Dedupe full screen at start'], ['PikPak を開いたら、最初から Dedupe の画面で使います（✕ で閉じれば PikPak の画面に戻ります）。開いている画面は URL に残るので、戻る・再読み込み・ブックマークで同じ画面に戻れます', 'Use the Dedupe screen as soon as PikPak opens (✕ returns to PikPak). The open screen is kept in the URL, so Back, Reload and bookmarks return to it'],
+    ['端でスクロール', 'Edge scrolling'], ['一覧の下（上）の端にマウスを持っていくと、ゆっくりスクロールします', 'Scrolls slowly when the mouse is near the bottom (top) edge of a list'],
+    ['入口ボタン（Dedupe）の位置', 'Position of the Dedupe button'], ['ボタンはドラッグで好きな場所へ動かせます（右クリックで置き場所を選べます）。既定は PikPak の左メニューの空き', 'Drag the button anywhere (right-click to choose a place). By default it sits in the free space of the PikPak left menu'],
+    ['元に戻す', 'Reset'], ['外部プレーヤーをすぐ開く操作', 'Shortcut to open the external player'],
+    ['一覧の動画をこの回数クリックすると、上の設定に関係なく外部プレーヤー（オリジナル画質）で開きます。ふだんは簡易プレーヤーで見て、本編だけ外部で、という使い方向け。外部プレーヤーをいつも使うなら、上で「外部プレーヤーで再生」を選んでください', 'Clicking a video in a list this many times opens it in the external player (original quality) regardless of the setting above. Handy for watching in the quick player and using the external one for full videos. To always use the external player, choose "Play in the external player" above'],
+    ['トリプルクリック（3 回）', 'Triple-click (3)'], ['ダブルクリック（2 回）', 'Double-click (2)'], ['使わない', 'Off'],
+    ['簡易プレーヤーの操作', 'Quick player controls'],
+    ['Space / K 再生・一時停止、← → 移動（Shift で大きく）、J / L 戻る・進む、, . 1 コマ、↑ ↓ 音量、M 消音、0〜9 位置、[ ] 速度、F 全画面、ホイール・ピンチ・Z / X ズーム（R・ダブルクリックで戻す）、Enter 外部プレーヤー', 'Space / K play/pause, ← → seek (Shift for bigger steps), J / L back/forward, , . one frame, ↑ ↓ volume, M mute, 0–9 position, [ ] speed, F full screen, wheel/pinch/Z / X zoom (R or double-click to reset), Enter external player'],
+    ['← / → の移動幅', '← / → step'], ['J / L・±ボタンの移動幅', 'J / L and ± button step'], ['音量の刻み（↑ / ↓）', 'Volume step (↑ / ↓)'], ['マウスホイール', 'Mouse wheel'], ['マウスを乗せたらキー操作', 'Keys work on hover'],
+    ['操作バー', 'Control bar'], ['続きから再生', 'Resume playback'], ['長押しの速さ（画面・→ キー）', 'Long-press speed (screen / → key)'], ['見ながら仕分けのバー', 'Sort-while-watching bar'], ['仕分けたら次の動画へ', 'Go to the next video after sorting'],
+    ['全画面のときのメニューの位置', 'Menu position in full screen'], ['ざっと見：何か所に分けるか', 'Skim: number of points'], ['ざっと見：1 か所の長さ', 'Skim: length of each point'],
+    ['オフにすると「8. 販売者ごとに仕分け」を使いません', 'When off, "8. Sort by seller" is not used'], ['短くしすぎると、相手のサイトに断られることがあります', 'If too short, the site may refuse the requests'],
+    ['PikPak で同期する', 'Sync with PikPak'], ['調査結果・判断・設定を PikPak の「Dedupe（設定・同期）」に保存し、ほかのブラウザやアプリと共有します（ログイン情報は含めません）', 'Saves lookups, decisions and settings to the Dedupe settings folder in PikPak and shares them with other browsers and apps (sign-in info is not included)'],
+    ['オフ（このブラウザにだけ保存）', 'Off (saved in this browser only)'], ['解凍パスワードも同期する（合言葉で暗号化）', 'Also sync extraction passwords (encrypted with a passphrase)'], ['今すぐ同期', 'Sync now'], ['同期する', 'Sync'],
+    ['販売者の調査結果と手入力・作品の情報', 'Seller lookups, manual entries and work info'], ['解凍パスワード（合言葉で暗号化）', 'Extraction passwords (encrypted with a passphrase)'], ['再生の記録（再生した履歴・続きの位置・飛ばす区間）', 'Playback records (history, resume positions, skip ranges)'],
+    // リンクを追加・解凍
+    ['リンクを貼り付けて「中身を確認」を押すと、ここに中身が出ます', 'Paste links and press "Check contents" to see what is inside'], ['（.torrent ファイルはここにドロップ）', '(drop .torrent files here)'],
+    ['選んだ圧縮ファイルを PikPak の上で解凍', 'Extract the selected archives on PikPak'], ['解凍', 'Extract'],
+    // プレーヤー・比べる・コマ一覧
+    ['🔍 ピンチ・ホイールで拡大縮小（ダブルクリック・R で元に戻す）', '🔍 Pinch or scroll to zoom (double-click or R to reset)'],
+    ['戻る（J）', 'Back (J)'], ['進む（L）', 'Forward (L)'], ['消音・解除（M）', 'Mute / unmute (M)'], ['消音', 'Mute'], ['音量', 'Volume'],
+    ['再生速度（[ ] で 0.25 ずつ、\\ で 1 倍）', 'Playback speed ([ ] by 0.25, \\ for 1×)'],
+    ['ざっと見（V）：何か所かを少しずつ順に流して、中身をすぐ確かめる', 'Skim (V): plays short bits from several points to check the content quickly'], ['⏩ ざっと見', '⏩ Skim'],
+    ['シーン（G）', 'Scenes (G)'], ['▦ シーン', '▦ Scenes'], ['飛ばす区間（A で始め・B で終わり）', 'Skip range (A to start, B to end)'], ['この動画の飛ばす区間の一覧（消すのもここから）', 'Skip ranges of this video (delete them here too)'],
+    ['ズーム（ホイール・ピンチ・Z / X、押すと 100% に戻す）', 'Zoom (wheel, pinch, Z / X; click to reset to 100%)'], ['簡易プレーヤーの設定・飛ばす区間の一覧', 'Quick player settings and skip ranges'],
+    ['見ながら仕分け', 'Sort while watching'], ['残す（Y）。もう一度押すと外す', 'Keep (Y). Press again to unmark'], ['消す候補（D）。すぐには消さず、左メニューの「消す候補」にまとめます', 'To delete (D). Not deleted right away; collected in "To delete" in the left menu'],
+    ['スター（S）。PikPak のスターを付ける・外す', 'Star (S). Adds or removes the PikPak star'], ['☆ スター', '☆ Star'], ['★ スター', '★ Starred'],
+    ['押すとキー操作の一覧（? キーでも）', 'Click for the list of keys (or press ?)'], ['⌨ キー操作 ON ・ ?', '⌨ Keys ON · ?'], ['⌨ キー操作 OFF ・ ?', '⌨ Keys OFF · ?'], ['画質', 'Quality'],
+    ['作品名・販売者・出演者などを見る（I）', 'Show title, seller, performers, etc. (I)'], ['動画の中身をコマで見る', 'View the video as frames'], ['この動画のあるフォルダを、フォルダ一覧で開く', 'Open the folder of this video in the folder list'],
+    ['外部プレーヤーで開く（オリジナル画質）', 'Open in the external player (original quality)'],
+    ['見比べ', 'Compare'], ['2 本をいっしょに再生', 'Play both together'], ['2 本とも 再生／一時停止（Space）', 'Play / pause both (Space)'], ['2 本とも', 'Both'],
+    ['右を左と同じ位置にそろえる', 'Align the right to the left position'], ['⇆ 位置をそろえる', '⇆ Align'], ['シーク・再生／停止・速度を 2 本で連動する（押すと切り替え）', 'Link seeking, play/pause and speed of both (click to toggle)'], ['🔗 連動', '🔗 Linked'],
+    ['音を出す方を切り替える', 'Switch which side plays sound'], ['音：左', 'Sound: left'], ['音：右', 'Sound: right'], ['閉じる（Esc）', 'Close (Esc)'], ['閉じる', 'Close'], ['左', 'Left'], ['右', 'Right'],
+    ['再生・一時停止（Space / K）', 'Play / pause (Space / K)'], ['再生・一時停止', 'Play / pause'], ['設定', 'Settings'], ['全画面（F）', 'Full screen (F)'], ['全画面', 'Full screen'],
+    ['こちらを残して、もう片方を「削除する」にする（重複の判断に記録）', 'Keep this one and mark the other "Delete" (saved as a duplicate decision)'], ['こちらを残す', 'Keep this one'],
+    ['コマ一覧', 'Frames'], ['▶ 選んだコマから再生', '▶ Play from the selected frame'], ['画像で保存', 'Save as image'],
+    ['コマは動画を読み込みながら順に出ます（1 本 10〜30 秒ほど）。コマを押して選び、「選んだコマから再生」（またはコマをダブルクリック）でその位置から再生します。', 'Frames appear as the video loads (about 10–30 seconds per video). Click a frame to select it, then "Play from the selected frame" (or double-click the frame) to play from there.'],
+  ];
+  // 数や名前が入る言い回し（k：前後の空白を除いた文。全体に合うときだけ使う）
+  const EN_RE = [
+    [/^前回の読み込み：(.+?)（フォルダ ([\d,]+) ／ ファイル ([\d,]+)）$/, (m, a, f, n) => `Last loaded: ${a} (folders ${f} / files ${n})`],
+    [/^(.+?)：(.+?)（([\d,]+) (件|作品|組)）。(.+)$/, (m, a, b, n, u, c) => `${tr(a)}: ${tr(b)} (${enN(n, u)}). ${tr(c)}`],
+    [/^・(.+?)：([\d,]+) (件|作品|組)$/, (m, a, n, u) => `· ${tr(a)}: ${enN(n, u)}`],
+    [/^チェックした ([\d,]+) (件|作品)を(削除|変更|移動)します$/, (m, n, u, v) => `${enN(n, u)} checked will be ${{ 削除: 'deleted', 変更: 'renamed', 移動: 'moved' }[v]}`],
+    [/^チェックした ([\d,]+) (件|作品)を(削除|変更|移動|実行)$/, (m, n, u, v) => `${{ 削除: 'Delete', 変更: 'Rename', 移動: 'Move', 実行: 'Run' }[v]} ${enN(n, u)} checked`],
+    [/^削除するものにチェックを入れて、下の「チェックした ([\d,]+) 件を削除」を押してください（PikPak のゴミ箱へ移します）。$/, (m, n) => `Check what to delete, then press "Delete ${enN(n, '件')} checked" below (moved to the PikPak trash).`],
+    [/^実行するものはありません。要確認が ([\d,]+) 件あります（「要確認」タブで確かめられます）$/, (m, n) => `Nothing to run. ${enN(n, '件')} to check (see the "Check" tab)`],
+    [/^情報がまだない作品が ([\d,]+) 件あります$/, (m, n) => `${enN(n, '作品')} without info yet`],
+    [/^情報がない作品だけ調べる（([\d,]+)）$/, (m, n) => `Look up only works without info (${n})`],
+    [/^販売者名の違い（([\d,]+)）$/, (m, n) => `Seller name differences (${n})`],
+    [/^(スターを外す|一覧から外す|候補から外す|ゴミ箱へ|元に戻す|完全に削除)（([\d,]+)）$/, (m, a, n) => `${{ スターを外す: 'Unstar', 一覧から外す: 'Remove from list', 候補から外す: 'Unmark', ゴミ箱へ: 'To trash', 元に戻す: 'Restore', 完全に削除: 'Delete permanently' }[a]} (${n})`],
+    [/^追加日の新しい順（読み込んだ範囲：(.+?)）。(.+)$/, (m, a, b) => `Newest first (loaded area: ${a === 'ホーム' ? 'Home' : a}). ${tr(b)}`],
+    [/^この ([\d,]+) 日間に追加したものはありません$/, (m, n) => `Nothing added in the last ${n} days`],
+    [/^直近 ([\d,]+) 日$/, (m, n) => `Last ${n} days`],
+    [/^(クラウドダウンロード|一部だけ保存|すべて保存)・(.+)$/, (m, a, b) => `${{ クラウドダウンロード: 'Cloud download', 一部だけ保存: 'Saved selected', すべて保存: 'Saved all' }[a]} · ${b}`],
+    [/^ゴミ箱の中身（(.+?)）。「完全に削除」「空にする」は元に戻せません。$/, (m, a) => `Trash contents (${a}). "Delete permanently" and "Empty" cannot be undone.`],
+    [/^解凍できたパスワード ([\d,]+) 件（次から自動で順に試します）。このブラウザにだけ暗号化して保存$/, (m, n) => `${enN(n, '件')} working extraction passwords (tried automatically next time). Encrypted and saved in this browser only`],
+    [/^([\d,]+) 件（手入力 ([\d,]+) 件を含む）。このブラウザにだけ保存$/, (m, n, k) => `${enN(n, '件')} (including ${k} entered manually). Saved in this browser only`],
+    [/^([\d,]+) コマ$/, (m, n) => `${n} frames`],
+    [/^(.+)（([\d,]+) 作品）$/, (m, a, n) => `${tr(a)} (${enN(n, '作品')})`],
+  ];
   // ---------- 表示言語（日本語／英語） ----------
   // 画面はすべて日本語で組み立て、英語のときは表示の直前に置き換える（ファイル名・フォルダ名は置き換えない）
   const LS_LANG = 'ppdup:lang:v1';
@@ -3218,11 +3358,13 @@
   EN.push(...[["おまかせで全部整理", "Organize everything for me"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます（人が確かめるものはあとに残します）", "Loads, organizes, looks up sellers and tidies up, in order (items that need your check are left for later)"], ["読み込み・整理・販売者を調べる・片付けまで、順に進めます", "Loads, organizes, looks up sellers and tidies up, in order"], ["は、手を付けずにあとに残します", " are left untouched for later"], ["消すものはすべて PikPak のゴミ箱へ移します（戻せます）。", "Everything deleted goes to the PikPak trash (restorable). "], ["販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。", "To look up sellers, one small window opens behind this screen. It comes to the front only when a confirmation page (such as an age check) appears; please complete it yourself. "], ["途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。", "You can use other screens meanwhile. Press \"Stop\" at the bottom at any time."], ["次から聞かない", "Don't ask again"], ["やめる", "Cancel"], ["始める", "Start"], ["読み込み直しています", "Reloading"], ["自動で済むものを実行しています", "Running the automatic items"], ["販売者を調べています", "Looking up sellers"], ["販売者ごとに仕分け・片付けをしています", "Sorting by seller and tidying up"], ["読み込み直して確かめています", "Reloading to check"], ["おまかせが終わりました", "\"Organize everything\" finished"], ["おまかせを途中で止めました", "\"Organize everything\" was stopped"], ["実行したものはありません", "nothing was run"], ["が残っています", " remain"], ["販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）", "Couldn't open the lookup window, so sellers were not looked up (allow pop-ups to look them up next time)"], ["おまかせ ", "Auto "]]);
   EN.push(...[["追加したら調べて仕分け", "Look up & sort after adding"], ["追加したものだけを、作品の情報を調べて作品ごと・販売者ごとに仕分けます。クラウドダウンロードは、終わったらホームで知らせます", "Looks up only what you added and sorts it by work and by seller. For cloud downloads, you'll be notified on Home when they finish"], ["追加した作品 ", "Added works: "], ["のダウンロードが終わりました", " finished downloading"], [" 件のダウンロードが終わりました", " finished downloading"], ["作品の情報を調べて、作品ごと・販売者ごとに仕分けます（ほかの作品には手を付けません）", "Looks up the works and sorts them by work and by seller (other works are not touched)"], ["今回はしない", "Not this time"], ["調べて仕分け", "Look up & sort"], ["追加した作品を調べて仕分けました", "Looked up and sorted the added works"], ["追加した作品の仕分けを途中で止めました", "Stopped sorting the added works"], ["仕分けるものはありませんでした", "Nothing to sort"], ["追加した作品を、作品ごとのフォルダに分けています", "Putting the added works into folders by work"], ["追加した作品を、販売者ごとに分けています", "Sorting the added works by seller"], ["追加した作品を確かめています", "Checking the added works"], ["追加した作品の仕分け", "Sorting the added works"], ["追加したものが読み込んだ範囲の外にあるため、調べて仕分けるのは飛ばしました（読み込み直すと、おまかせで仕分けられます）", "What you added is outside the loaded area, so it was not sorted (reload, then use \"Organize everything\")"], ["追加した作品の仕分けは、今回はしません（おまかせ・各ステップからいつでも仕分けられます）", "The added works won't be sorted this time (you can sort them anytime from \"Organize everything\" or each step)"]]);
   EN.push(...[[".torrent の形式ではありません", "This is not a valid .torrent file"], [".torrent の中に info がありません", "The .torrent has no info section"], ["（名前なし）", "(no name)"], ["リンクが見つかりません。マグネット・http(s) のリンクを 1 行に 1 つずつ貼り付けてください", "No links found. Paste magnet or http(s) links, one per line"], ["キャッシュがないファイルがあるため、すべて保存します（不要と判定したファイルは、ダウンロードが終わったら自動でゴミ箱へ移します）", "Some files have no cache, so everything will be saved (files judged unnecessary are moved to the trash after the download finishes)"], ["（チェックを入れ直すと、もう一度追加します）", " (check it again to add it again)"], [" に同じ品番", " already has the same ID"], ["（すべて保存として追加はできます）", " (you can still add it as \"save all\")"], ["クラウドダウンロードに追加", "Add to cloud download"], ["追加するものはありませんでした", "Nothing was added"], ["クラウドダウンロードの分は、完了すると保存先に出ます。", "Cloud downloads appear in the save location when they finish."], ["1 行に 1 つ。マグネット・http(s)・40 桁のハッシュ・.torrent（ドロップ）に対応。同じリンクと文中のほかの文字は取り除きます。", "One per line. Magnet, http(s), 40-character hashes and .torrent (drop) are supported. Duplicate links and other text are removed."], ["読み込んだライブラリと照らして、もうある作品を知らせます。", " Works you already have in the loaded library are flagged."], ["確認中…", "Checking…"], ["中身を確認しています", "Checking contents"], ["追加しています", "Adding"], ["いま：", "Now: "], ["1 件ごとに PikPak へ中身を問い合わせています（1 件数秒）。", "Asking PikPak for the contents of each link (a few seconds each)."], ["保存先を確かめてから 1 件ずつ追加しています。", "Checking the save location, then adding one by one."], ["追加中…", "Adding…"], ["追加中", "Adding"], ["止めています…", "Stopping…"], ["確認を中断", "Stop checking"], ["追加を中断", "Stop adding"], ["中身を確認（", "Check contents ("], ["追加したものを一覧に反映するため、読み込み直しますか？", "Reload to show what you added in the list?"], ["読み込み中は移動・削除などの操作ができません。", "While loading, you can't move or delete items."], ["キャッシュがないファイル", "Files without cache"], ["件は、一部だけの保存では保存できません（すべてにチェックを入れると、すべて保存になります）", " can't be saved with \"save selected only\" (check all to save everything)"], ["保存先のフォルダ「", "The save folder \""], ["」が PikPak に見つかりません（削除・移動された可能性があります）。上の「保存先」を選び直してから、もう一度「追加」を押してください。", "\" was not found in PikPak (it may have been deleted or moved). Choose \"Save to\" again, then press \"Add\"."], ["保存先に同じものがあるため追加しません：", "Not added because the save location already has it: "], ["リンクを追加（", "Add links ("], ["保存先のフォルダが見つかりません（削除・移動された可能性があります。保存先を選び直してください）", "The save folder was not found (it may have been deleted or moved; choose the save location again)"], ["件を追加しました", " added"], ["合言葉（8 文字以上）を入れてください。忘れると、ほかの端末や書き出したファイルからは戻せません。", "Enter a passphrase (8+ characters). If you forget it, it can't be restored from other devices or exported files."], ["合言葉は 8 文字以上にしてください", "Use 8 or more characters for the passphrase"], ["確認のため、もう一度入れてください", "Enter it again to confirm"], ["合言葉が一致しませんでした", "The passphrases didn't match"], ["合言葉が違うため、解凍パスワードを同期できません（設定 → 情報 で合言葉を入れ直してください）", "Wrong passphrase, so extraction passwords can't be synced (re-enter it in Settings → Info)"], ["選んだ中に、解凍できるファイル（.zip・.rar・.7z）がありません", "None of the selected files can be extracted (.zip, .rar, .7z)"], ["解凍中", "Extracting"], ["✓ 解凍しました", "✓ Extracted"], ["（元はゴミ箱へ）", " (original moved to trash)"], ["・解凍後", " · after extraction"], ["解凍後 ", "after extraction "], ["解凍先：それぞれ同じフォルダ", "Extract to: the same folder as each file"], ["解凍（", "Extract ("], ["（解凍後 約", " (about "], ["・PikPak の容量を使います）", " of PikPak storage after extraction)"], ["解凍できるものを選んでください", "Choose what to extract"], ["（パスワードが必要なものは入力して「試す」）", " (for password-protected ones, enter it and press \"Try\")"], ["解凍に失敗しました", "Extraction failed"], ["時間切れ（PikPak 側で続いている可能性があります）", "Timed out (PikPak may still be working on it)"], ["元の圧縮ファイルをゴミ箱へ移せませんでした：", "Couldn't move the original archive to the trash: "], ["解凍できませんでした：", "Couldn't extract: "], ["件を解凍しました", " extracted"], ["。フォルダ一覧は「再読み込み」で最新になります。", ". Reload to update the folder list."], ["作品ごとの仕分けで ", "Sorting by work: "], ["件が失敗しました（「作品ごとに仕分け」の「失敗」タブに理由があります）", " failed (see the \"Failed\" tab of \"Sort by work\")"], ["販売者を調べた ", "Looked up sellers: "], ["件（分かった ", " (found "], ["販売者ごとの仕分けで ", "Sorting by seller: "], ["件が移動できませんでした（ログに理由があります）", " couldn't be moved (see the log)"]]);
+  EN.push(...EN_MORE.filter(([k]) => k.length > 3)); // 4.27.1 で足した訳（短いものは 1 語だけのときに使う：下の EN_ONE）
   EN.sort((a, b) => b[0].length - a[0].length); // 長い言い回しから先に置き換える
   const EN_MAP = new Map(EN);
   const EN_UNIT = EN.filter(([a]) => a.length > 1 && /^(件|項目|組|作品|本)./.test(a));
   // 1 語だけで表示される単位・見出し（文の途中では訳さない）
   const EN_ONE = { 件: 'items', 組: 'groups', 作品: 'works', 本: 'files', 項目: 'Items', 'フォルダ': 'Folders', '例：': 'e.g.: ', 'フォルダ一覧': 'Folders', 'フォルダ​一覧': 'Folders', シンプル: 'Simple', 詳細: 'Advanced', 不要: 'Junk', 仕分け: 'Sort', 販売者: 'Sellers', 名前: 'Names', フォルダ名: 'Folder names', 片付け: 'Tidy', 要確認: 'Check', 広告: 'Ad', 見る: 'View', 比べる: 'Compare', 確かめる: 'Check', 読み込む: 'Load', 調べる: 'Look up', ファイル: 'files' };
+  EN_MORE.filter(([k]) => k.length <= 3).forEach(([k, v]) => { if (!(k in EN_ONE)) EN_ONE[k] = v; });
   // 列ごとの訳し分け（種類の列は単数形）
   const EN_COL = { 'c-kind': { フォルダ: 'Folder', ビデオ: 'Video', イメージ: 'Image', 字幕: 'Subtitles' } };
   const HAS_JA = /[\u3040-\u30ff\u4e00-\u9fff\uff01-\uff5e]/;
@@ -3232,6 +3374,7 @@
     if (trCache.has(t)) return trCache.get(t);
     const k = t.trim();
     const pl = (one, many) => (m, n) => n + ' ' + (n === '1' ? one : many);
+    for (const [re, rep] of EN_RE) if (re.test(k)) { const r = t.replace(k, k.replace(re, rep)); if (trCache.size > 5000) trCache.clear(); trCache.set(t, r); return r; }
     let s = EN_ONE[k] ? t.replace(k, EN_ONE[k]) : EN_MAP.has(k) ? t.replace(k, EN_MAP.get(k)) : t;
     if (s === t) {
       // 単位で始まる言い回し（「件のフォルダ名を変更しました」など）を先に訳し、残った数＋単位を訳す（「3 項目」→「3 items」）
@@ -3247,7 +3390,7 @@
   }
   // ファイル名・フォルダ名など、利用者のデータを表示している場所は訳さない
   const RAW_SEL = '.nm,.pd-name,.pd-path,.hv-n span,.ql-h b,.pl-h b,.mv-r span,.tl-h b,.tl-h .pp,.tr-path [data-tbase]:not([data-root]),.raw,textarea,option[data-raw]';
-  const UI_SEL = '#ppdup,#ppdup-fab,#ppdup-btn,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-hover,#pd-drag,#pd-set,#pd-add,#pd-unzip';
+  const UI_SEL = '#ppdup,#ppdup-fab,#ppdup-btn,#pd-dlg,#pd-ctx,#pd-ql,#pd-player,#pd-hover,#pd-drag,#pd-set,#pd-add,#pd-unzip,#pd-lib,#pd-cmp,#pd-frames,#pd-acct,#pd-ext,#pd-reopen,#pd-tip';
   const ATTRS = ['title', 'placeholder', 'aria-label'];
   function trNode(n) {
     if (n.nodeType === 3) {
@@ -3473,7 +3616,7 @@
     const d = mkEl('pd-dlg');
     d.innerHTML = `<div class="box" style="width:min(820px,94vw)"><h3>ログ（新しい順・最新300件）</h3>
       <div class="note">エラーや主な処理の記録です。このブラウザの中にだけ保存されます（ログイン情報は記録しません）。不具合の報告にはコピーして貼り付けてください。</div>
-      <div class="logs">${logs.map((x) => `<div class="${x.level}">${esc(fmtDate(x.t, 'full'))} [${esc(x.level)}] ${esc(x.msg)}${x.ctx ? ' <span style="opacity:.7">| ' + esc(x.ctx) + '</span>' : ''}</div>`).join('') || '記録はありません'}</div>
+      <div class="logs">${logs.map((x) => `<div class="${x.level} raw">${esc(fmtDate(x.t, 'full'))} [${esc(x.level)}] ${esc(x.msg)}${x.ctx ? ' <span style="opacity:.7">| ' + esc(x.ctx) + '</span>' : ''}</div>`).join('') || '記録はありません'}</div>
       <div class="acts"><button data-clear>消去</button><button data-save>テキスト保存</button><button data-copy>コピー</button><button data-close class="danger" style="background:#306fff;border-color:#306fff">閉じる</button></div></div>`;
     lsSet(LS_LOGSEEN, String(Date.now()));
     updateLogBadge();
@@ -4027,7 +4170,7 @@
     const P = onePlan();
     const sum = P.auto.filter((x) => x[2] && want(x[0])).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
     if (!sum) { if (!o.quiet) status('実行するものはありません'); return { done: [] }; }
-    if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum + tr('\n\nよろしいですか？'))) return null;
+    if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum.split('\n').map(tr).join('\n') + tr('\n\nよろしいですか？'))) return null;
     oneRunning = true; window.__ppdupStop = false;
     const done = [], fails = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
     const step = (t) => status(`まとめて実行：${t}`);
@@ -4423,7 +4566,16 @@
   };
   KIT_EX.dup = '同じファイル名（または同じ品番）のファイルをまとめ、サムネイル・サイズで比べて削除するものを選びます。各組の一番大きいファイルは高画質の候補として最初からチェックなし（残す）。組の 2 本を「コマで比べる」で見比べられます。全部にチェックした組は、確認画面で「強制削除」を選ばない限り削除しません。';
   KIT_EX.seller = '作品フォルダの品番から販売者を調べ（fd2ppv.cc → 見つからなければ fc2cmadb.com、FC2 以外は配信元）、ホーム/販売者別/販売者名（販売者ID）/ へ移動します。調べるだけでは何も動かしません。分からないものは外部サイトで確かめて手で入力できます。仕分け済みの中で販売者違い・販売者が判明・入れ子・未調査のものは、いったん My Pack へ戻し、1 から振り分け直します（重複の確認も通ります）。';
-  const kitExHtml = (v) => `<details class="pd-explain kit-ex"><summary>このステップでできること</summary><div class="note">${KIT_EX[v]}</div></details>`;
+  const KIT_EX_EN = {
+    junk: 'Finds files unrelated to any work (ads such as <code>.url</code> <code>.txt</code> <code>.html</code> <code>.exe</code>, names with only ad words or site addresses and no work ID, images of 10 MB or less, short promo videos) and moves them to the trash. While on, files found here are left out of the other steps. Files that may be part of a work (50 MB or more, with a work ID, subtitles) go to "Check" and start unchecked. Empty folders can be cleaned up in "7. Tidy up".',
+    name: 'Renames files so they start with the work ID and keeps the original title after <code>_</code> (e.g. <code>sample.net@FC2-PPV-2345678_1 Summer memories [HD].mp4</code> → <code>FC2-PPV-2345678-1_Summer memories.mp4</code>, <code>ssis00123.mp4</code> → <code>SSIS-123.mp4</code>). Site names, URLs, ad brackets and quality labels are removed; spaces and characters Windows cannot use become <code>_</code>. Titles are cut at 40 characters. Part numbers such as <code>_1</code>, <code>part2</code>, <code>cd1</code> become <code>-1</code>. If the same name already exists, <code>(1)</code> is added. Files without a readable ID, contents and locations are not changed.',
+    sort: 'In folders that mix several works, creates a folder per work ID (or uses an existing one) and moves the files into it. In holding folders such as My Pack (the loaded location or right under Home), a folder is created even for a single work (files without a readable ID are listed under "Check" with the reason). If a file with the same name exists, <code>(1)</code> is added. Nothing is deleted.',
+    ren: 'Renames folders to match the file name (work ID) inside. Folders with several works or without a clear ID go to "Check" and are not changed. If a folder with the same name exists, a name that does not clash is used.',
+    clean: 'Cleans up what is left after removing duplicates: empty folders go to the trash (checked again just before running), the contents of an "X inside X" folder move up one level, and unneeded <code>(1)</code> suffixes are removed. Anything this step cannot handle is listed under "Check".',
+    dup: 'Groups files with the same name (or the same work ID) and lets you compare thumbnails and sizes to choose what to delete. The largest file in each group is treated as the high-quality one and starts unchecked (kept). Compare the 2 videos of a group with "Compare frames". Groups where every file is checked are not deleted unless you choose "Force delete" in the confirmation.',
+    seller: 'Looks up the seller from the work ID of each work folder (the work info sites, or the distributor for non-FC2 works) and moves it to Home / by seller / seller name (seller ID) /. Looking up alone moves nothing. Unknown sellers can be checked on an outside site and entered by hand. Already sorted works whose seller changed, became known, are nested or were not looked up are moved back to My Pack and sorted again from step 1 (duplicates are checked too).',
+  };
+  const kitExHtml = (v) => `<details class="pd-explain kit-ex"><summary>このステップでできること</summary><div class="note">${(LANG === 'en' && KIT_EX_EN[v]) || KIT_EX[v]}</div></details>`;
   const KIT_VERB = { junk: '削除', name: '変更', sort: '移動', ren: '変更', clean: '実行' };
   const tg = (t, c) => ({ tag: t, tc: c || '' });
   const sortKey = (g) => g.cid + ':' + g.work;
@@ -4454,7 +4606,7 @@
   function renderKit(v) {
     const main = $('[data-r=main]');
     const s = STEPS.find((x) => x.v === v);
-    const ex = `<details class="pd-explain kit-ex"${stepOn(v) ? '' : ' open'}><summary>このステップでできること</summary><div class="note">${KIT_EX[v]}</div></details>`;
+    const ex = `<details class="pd-explain kit-ex"${stepOn(v) ? '' : ' open'}><summary>このステップでできること</summary><div class="note">${(LANG === 'en' && KIT_EX_EN[v]) || KIT_EX[v]}</div></details>`;
     if (!stepOn(v)) { main.innerHTML = ex + `<div class="pd-hero"><h2>このステップはオフになっています</h2><div class="note">「${esc(s.t)}」は行いません。使うときは右上の「このステップを使う」にチェックを入れてください。</div><div class="acts" style="margin-top:16px">${nextHtml(undefined, 'pri big')}</div></div>`; if (!busy) status('このステップはオフです。'); return; }
     const all = kitItems(v);
     const n = (st) => all.filter((it) => (st === 'all' ? true : it.st === st)).length;
@@ -5648,7 +5800,7 @@
         const items = kids.get(pid) || [];
         const a = ix.agg.get(pid) || { n: 0, size: 0 };
         const path = relPath(pid);
-        return `<section class="tl-sec" data-sec="${esc(pid)}"><div class="tl-h" data-tdrop="${esc(pid)}">${pid === baseId ? '' : `<span class="tw open" data-ttw="${esc(pid)}" title="閉じる">▶</span>`}<span class="ic">${ICON_DIR}</span><b>${path.map((n, k) => (k === path.length - 1 ? esc(n) : `<span class="pp">${esc(n)} ›</span> `)).join('')}</b><span class="note">${a.unloaded ? '未スキャン' : `${a.n} 項目・${a.unk ? '—' : fmt(a.size)}`}</span><span class="sp"></span>${pid === baseId ? '' : `<button data-ttop="${esc(pid)}" title="一番上の一覧へ戻る（${KEY.back} キー／マウスの戻るボタン）">⤒ 一覧へ戻る</button><button data-tbase="${esc(pid)}" title="このフォルダを最上位にする">⤓ ここを最上位に</button>`}</div>
+        return `<section class="tl-sec" data-sec="${esc(pid)}"><div class="tl-h" data-tdrop="${esc(pid)}">${pid === baseId ? '' : `<span class="tw open" data-ttw="${esc(pid)}" title="閉じる">▶</span>`}<span class="ic">${ICON_DIR}</span><b>${path.map((n, k) => { const h = k === 0 && n === 'ホーム' ? `<span>${esc(n)}</span>` : esc(n); return k === path.length - 1 ? h : `<span class="pp">${h} ›</span> `; }).join('')}</b><span class="note">${a.unloaded ? '未スキャン' : `${a.n} 項目・${a.unk ? '—' : fmt(a.size)}`}</span><span class="sp"></span>${pid === baseId ? '' : `<button data-ttop="${esc(pid)}" title="一番上の一覧へ戻る（${KEY.back} キー／マウスの戻るボタン）">⤒ 一覧へ戻る</button><button data-tbase="${esc(pid)}" title="このフォルダを最上位にする">⤓ ここを最上位に</button>`}</div>
           <div class="tl-grid">${items.map(tile).join('') || `<div class="note" style="padding:8px">${a.unloaded ? '読み込み中…' : '（空のフォルダ）'}</div>`}</div></section>`;
       }).join('');
       $('[data-r=main]').innerHTML = `<div class="tr has-path tl" tabindex="0" data-r="tree"><div class="tr-body">${rows.length ? body : emptyHtml}</div><button class="tl-top" data-ttop="" title="一番上の一覧へ戻る（${KEY.back} キー／マウスの戻るボタン）">⤒ 一覧へ戻る</button></div>`;
@@ -7842,7 +7994,7 @@
     const list = pplNames(m, S.pq || '');
     return `<div class="pp-side"><div class="pp-mode" role="tablist">${[['act', '出演者'], ['sel', '販売者']].map(([k, l]) => `<button role="tab" aria-selected="${S.pmode === k}" data-lbpm="${k}" class="${S.pmode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
       <label class="pp-q"><span>名前で絞り込む</span><input type="search" data-lbpq value="${esc(S.pq || '')}" placeholder="例：さんぷる"></label>
-      <div class="pp-names">${list.length ? list.slice(0, 400).map(([n, c]) => `<button data-lbpn="${esc(n)}" title="${esc(n)}（${c} 作品）" class="${n === S.pname ? 'on' : ''}${n === NO_ACT || n === NO_SEL ? ' mu' : ''}"><span>${esc(n)}</span><i>${c} 作品</i></button>`).join('') : '<div class="note" style="padding:8px">見つかりません</div>'}</div>
+      <div class="pp-names">${list.length ? list.slice(0, 400).map(([n, c]) => `<button data-lbpn="${esc(n)}"${n === NO_ACT || n === NO_SEL ? ` title="${esc(n)}（${c} 作品）"` : ` data-raw title="${esc(n)} (${c})"`} class="${n === S.pname ? 'on' : ''}${n === NO_ACT || n === NO_SEL ? ' mu' : ''}"><span${n === NO_ACT || n === NO_SEL ? '' : ' class="raw"'}>${esc(n)}</span><i>${c} 作品</i></button>`).join('') : '<div class="note" style="padding:8px">見つかりません</div>'}</div>
       <div class="note pp-hint">作品の情報（「作品の情報をまとめて調べる」・プレーヤーの ⓘ）から作ります。フォルダは動かしません。</div></div>`;
   }
   function openPeople(mode, name) {
@@ -8195,7 +8347,7 @@
       const th = it.thumb ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(it.thumb)}" alt="">` : `<span class="ph">${it.folder ? ICON_DIR : ICON_FILE(r)}</span>`;
       const mm = !it.folder && mediaGet(it.id);
       const info = [it.size && !it.folder ? fmt(it.size) : '', tab === 'cont' && mm && mm.pos ? `途中 ${fmtClock(mm.pos)} / ${fmtClock(mm.dur || 0)}` : when(it.at)].filter(Boolean).join('・');
-      return `<div class="lb-card${S.cur === it.id ? ' cur' : ''}" data-lbc="${esc(it.id)}" tabindex="0" title="${esc(it.name)}${tab === 'recent' && it.path ? '\n' + esc(it.path) : ''}"><div class="lb-th">${th}${libIsVid(it) ? '<span class="lb-play">▶</span>' : ''}${prog(it)}${triTag(it)}${selectable ? cb(it) : ''}</div><div class="lb-ct"><b>${esc(it.name)}</b><small>${esc(info)}</small></div></div>`;
+      return `<div class="lb-card${S.cur === it.id ? ' cur' : ''}" data-lbc="${esc(it.id)}" data-raw tabindex="0" title="${esc(it.name)}${tab === 'recent' && it.path ? '\n' + esc(it.path) : ''}"><div class="lb-th">${th}${libIsVid(it) ? '<span class="lb-play">▶</span>' : ''}${prog(it)}${triTag(it)}${selectable ? cb(it) : ''}</div><div class="lb-ct"><b class="raw">${esc(it.name)}</b><small>${esc(info)}</small></div></div>`;
     };
     const row = (it) => {
       let tag = '', info = [it.size ? fmt(it.size) : '', when(it.at)];
@@ -8224,7 +8376,7 @@
       // リスト（フォルダごとにまとめる）・サムネイル（大きめの画像つきの行）
       const li = (it) => {
         const th = it.thumb ? `<img loading="lazy" referrerpolicy="no-referrer" src="${esc(it.thumb)}" alt="">` : `<span class="ph">${it.folder ? ICON_DIR : ICON_FILE({ name: it.name, ext: extOf(it.name) })}</span>`;
-        return `<div class="lb-li ${lv}${S.cur === it.id ? ' cur' : ''}" data-lbc="${esc(it.id)}" tabindex="0" title="${esc(it.name)}">${tab === 'star' ? cb(it) : ''}<span class="th">${th}${libIsVid(it) ? '<span class="lb-play">▶</span>' : ''}${prog(it)}</span><span class="nm"><b>${esc(it.name)}</b>${lv === 'thumb' && it.path ? `<small>${esc(it.path)}</small>` : ''}</span><span class="sz">${it.size && !it.folder ? fmt(it.size) : ''}</span><span class="dt">${esc(when(it.at))}</span></div>`;
+        return `<div class="lb-li ${lv}${S.cur === it.id ? ' cur' : ''}" data-lbc="${esc(it.id)}" data-raw tabindex="0" title="${esc(it.name)}">${tab === 'star' ? cb(it) : ''}<span class="th">${th}${libIsVid(it) ? '<span class="lb-play">▶</span>' : ''}${prog(it)}</span><span class="nm"><b class="raw">${esc(it.name)}</b>${lv === 'thumb' && it.path ? `<small class="raw">${esc(it.path)}</small>` : ''}</span><span class="sz">${it.size && !it.folder ? fmt(it.size) : ''}</span><span class="dt">${esc(when(it.at))}</span></div>`;
       };
       if (lv === 'list' && tab === 'recent') {
         // 最近追加したものだけのツリー：追加したファイルのあるフォルダだけを、階層ごとに開いたり閉じたりできる
@@ -8253,8 +8405,8 @@
       const ks = P ? ((S.pmode === 'sel' ? P.sel : P.act).get(S.pname) || []) : [];
       // 出演者を見ているときは販売者の内訳、販売者のときは出演者の内訳
       const cnt = new Map(); ks.forEach((k) => { const o = P.works.get(k); (S.pmode === 'sel' ? (o.actors.length ? o.actors : [NO_ACT]) : [o.seller || NO_SEL]).forEach((n) => cnt.set(n, (cnt.get(n) || 0) + 1)); });
-      const sub = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n2, c]) => `<button class="pp-chip" data-lbpj="${S.pmode === 'sel' ? 'act' : 'sel'}" data-n="${esc(n2)}">${esc(n2)} ${c}</button>`).join('');
-      body = `<div class="pp-wrap">${pplSideHtml()}<div class="pp-main">${S.pname ? `<div class="pp-hd"><b>${esc(S.pname)}</b><span class="note">${S.items.length} 作品</span><span class="pp-sub"><span class="note">${S.pmode === 'sel' ? '出演者：' : '販売者：'}</span>${sub}</span></div>` : ''}${body}</div></div>`;
+      const sub = [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([n2, c]) => `<button class="pp-chip" data-lbpj="${S.pmode === 'sel' ? 'act' : 'sel'}" data-n="${esc(n2)}"><span${n2 === NO_ACT || n2 === NO_SEL ? '' : ' class="raw"'}>${esc(n2)}</span> ${c}</button>`).join('');
+      body = `<div class="pp-wrap">${pplSideHtml()}<div class="pp-main">${S.pname ? `<div class="pp-hd"><b class="raw">${esc(S.pname)}</b><span class="note">${S.items.length} 作品</span><span class="pp-sub"><span class="note">${S.pmode === 'sel' ? '出演者：' : '販売者：'}</span>${sub}</span></div>` : ''}${body}</div></div>`;
     }
     const n = S.sel.size, dis = S.busy || S.loading ? ' disabled' : '';
     const pvTip = `スペースでプレビュー（止まった状態で開きます。画質はプレビューの中で選べます）、ダブルクリック・Enter は設定の「再生のしかた」（${esc(prefLabel())}）で開きます。本編は「↗ 外部プレーヤー」（オリジナル画質）がおすすめ。`;
@@ -8903,7 +9055,7 @@
     const doneCard = dn ? `<div class="lk-done"><div class="ic">${dn.ng && !dn.ok ? '!' : '✓'}</div><b>${dn.ok ? `${dn.ok} 件を追加しました` : '追加するものはありませんでした'}</b><small>${dn.nfile ? `すぐ保存したファイル ${dn.nfile}。` : ''}${dn.dupl ? `PikPak に同じタスクがあった ${dn.dupl} 件。` : ''}${dn.already ? `保存先に同じものがあった ${dn.already} 件は追加しませんでした。` : ''}${dn.skipped ? `保存先にすでにあったファイル ${dn.skipped} 個は入れていません。` : ''}${dn.ng ? `失敗 ${dn.ng} 件（下の一覧に残しています）。` : ''}クラウドダウンロードの分は、完了すると保存先に出ます。</small>${dn.names.length ? `<ul>${dn.names.slice(0, 8).map((n) => `<li>${esc(n)}</li>`).join('')}${dn.names.length > 8 ? `<li>ほか ${dn.names.length - 8} 件</li>` : ''}</ul>` : ''}</div>` : '';
     d.innerHTML = `<div class="lk-box" role="dialog" aria-label="リンク・マグネットを追加">
       <div class="lk-hd"><b>リンク・マグネットを追加</b><span class="sp"></span><span class="note">保存先</span><select data-adpid>${addDestOptions().map(([id, l]) => `<option value="${esc(id)}"${(addSt.pid || 'DL') === id ? ' selected' : ''}${id !== 'DL' && !isHomeId(id) ? ' data-raw' : ''}>${esc(l)}</option>`).join('')}</select><button class="x" data-adclose title="閉じる（Esc）" aria-label="閉じる">${IC.x}</button></div>
-      <div class="lk-in"><textarea rows="4" placeholder="magnet:?xt=urn:btih:…&#10;https://…&#10;（.torrent ファイルはここにドロップ）" spellcheck="false">${esc(addSt.text)}</textarea>
+      <div class="lk-in"><textarea rows="4" placeholder="magnet:?xt=urn:btih:…&#10;https://…&#10;${LANG === 'en' ? '(drop .torrent files here)' : '（.torrent ファイルはここにドロップ）'}" spellcheck="false">${esc(addSt.text)}</textarea>
         <div class="lk-row"><span class="note">1 行に 1 つ。マグネット・http(s)・40 桁のハッシュ・.torrent（ドロップ）に対応。同じリンクと文中のほかの文字は取り除きます。${hasScan() ? '読み込んだライブラリと照らして、もうある作品を知らせます。' : '<b>まだ読み込んでいないため、もうあるかは確かめられません</b>（先に「Dedupe スキャン」で読み込むと確かめられます）。'}</span><span class="sp"></span><button class="${checked ? '' : 'pri'}" data-adcheck${addSt.busy || !nLinks ? ' disabled' : ''}>${addSt.busy ? '確認中…' : `中身を確認（${nLinks} 件）`}</button></div>
         ${pg ? `<div class="lk-prog"><div class="hd"><span class="spin"></span><b>${pg.phase === 'check' ? '中身を確認しています' : '追加しています'}　${pg.done} / ${pg.total}</b><span class="sp"></span><span class="eta">${esc(etaTx)}</span></div><div class="bar"><i style="width:${pctV}%"></i></div><small>${pg.cur ? `いま：${esc(pg.cur)}　` : ''}${pg.phase === 'check' ? '1 件ごとに PikPak へ中身を問い合わせています（1 件数秒）。' : '保存先を確かめてから 1 件ずつ追加しています。'}この画面を閉じずにお待ちください。</small></div>` : addSt.msg ? `<div class="lk-msg">${esc(addSt.msg)}</div>` : ''}</div>
       <div class="lk-list">${addSt.items.map(item).join('') || (dn ? doneCard : '<div class="empty">リンクを貼り付けて「中身を確認」を押すと、ここに中身が出ます</div>')}</div>
@@ -9405,5 +9557,5 @@
   resumeAfterReload();
   ddStart();
 
-  window.PPDup = { visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
+  window.PPDup = { openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
 })();

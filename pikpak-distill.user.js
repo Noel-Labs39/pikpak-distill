@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.27.2
+// @version      4.28.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.27.2'; // @version と合わせて更新する
+  const VER = '4.28.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -1355,12 +1355,17 @@
   window.addEventListener('pagehide', () => { bigKV.flush(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden) bigKV.flush(); });
 
-  // ---------- エラーログ（このブラウザ内に最新300件まで保存） ----------
+  // ---------- エラーログ（このブラウザ内に最新 1000 件まで保存。同じ記録が続いたら 1 行にまとめる） ----------
+  const LOG_MAX = 1000;
   function log(level, msg, ctx) {
     try {
       const a = JSON.parse(lsGet(LS_LOG) || '[]');
-      a.push({ t: Date.now(), level, msg: String(msg || '').slice(0, 500), ctx: ctx ? String(ctx).slice(0, 300) : '', v: VER });
-      while (a.length > 300) a.shift();
+      const m = String(msg || '').slice(0, 500), c = ctx ? String(ctx).slice(0, 300) : '';
+      const last = a[a.length - 1];
+      // 同じ記録が続いたら 1 行にまとめて回数を数える（同じ警告でほかの記録が押し出されないように）
+      if (last && last.level === level && last.msg === m && last.ctx === c) { last.n = (last.n || 1) + 1; last.t2 = Date.now(); }
+      else a.push({ t: Date.now(), level, msg: m, ctx: c, v: VER });
+      while (a.length > LOG_MAX) a.shift();
       lsSet(LS_LOG, JSON.stringify(a));
     } catch (e) { /* 保存できなくても処理は続ける */ }
   }
@@ -1379,6 +1384,49 @@
   const currentFolderId = () => { if (isPem()) return (crumbs().pop() || {}).id || 'root'; const last = location.pathname.split('/').filter(Boolean).pop(); return !last || !/^[A-Za-z0-9_-]{16,}$/.test(last) ? 'root' : last; };  // recent・starred・trash など、フォルダ以外のページはホーム
   const currentTrail = () => (isPem() && crumbs().length ? crumbs().map((c) => c.id) : [currentFolderId()]);
 
+  // ---------- 操作の記録 ----------
+  // 時間のかかる操作（リンク追加・読み込み・各ステップの実行など）に番号を付け、
+  // 開始・中断を押した・止まった・ログイン切れ・読み込み直したあと・完了・失敗を、同じ番号でログに残す。
+  // ログだけで「何を押して、どこで止めて、続けたか・終わったか」が分かるようにするため。
+  const LS_OPSEQ = 'ppdup:opseq:v1';
+  const SS_OPS = 'ppdup:ops:v1';
+  const opsLive = new Map();
+  const opLine = (o, what, d) => `操作 #${o.id} ${o.kind}：${what}${d ? '（' + d + '）' : ''}`;
+  function opStart(kind, detail) {
+    let id; try { id = (+localStorage.getItem(LS_OPSEQ) || 0) + 1; localStorage.setItem(LS_OPSEQ, String(id)); } catch (e) { id = Date.now() % 100000; }
+    const o = { id, kind, at: Date.now(), stop: false, fin: false, prog: '' };
+    opsLive.set(id, o);
+    log('info', opLine(o, '開始', detail));
+    const fin = (lv, what, d) => { if (o.fin) return; o.fin = true; opsLive.delete(id); log(lv, opLine(o, what, d)); };
+    return {
+      id,
+      // 途中の出来事（1 件ごとの結果など）
+      note: (what, d, lv) => log(lv || 'info', opLine(o, what, d)),
+      // いまどこまで進んだか（ログイン切れで止まったときに書く）
+      progress: (d) => { o.prog = String(d || ''); },
+      // 終わった：中断を押していれば「中断で止まった」、そうでなければ「完了」
+      end: (d) => fin('info', o.stop ? '中断で止まった' : '完了', d),
+      fail: (d) => fin('error', '失敗', d),
+      get done() { return o.fin; },
+      get prog() { return o.prog; },
+    };
+  }
+  // 「中断」を押した（kind を渡すとその操作だけ）
+  function opStopAsked(kind) {
+    opsLive.forEach((o) => { if ((!kind || o.kind === kind) && !o.stop && !o.fin) { o.stop = true; log('info', opLine(o, '中断を押した', 'いまの 1 件が終わったら止まります')); } });
+  }
+  // ログイン切れで画面を読み込み直す直前：動いている操作を「ログイン切れで止まった」として残し、読み込み直したあとに続きを書く
+  function opSessionLost() {
+    const arr = [];
+    opsLive.forEach((o) => { if (o.fin) return; o.fin = true; log('warn', opLine(o, 'ログイン切れで止まった', o.prog)); arr.push({ id: o.id, kind: o.kind }); });
+    opsLive.clear();
+    if (arr.length) { try { const old = JSON.parse(sessionStorage.getItem(SS_OPS) || '[]'); sessionStorage.setItem(SS_OPS, JSON.stringify(old.concat(arr))); } catch (e) { /* 無視 */ } }
+  }
+  // 読み込み直したあと：止まった操作がどうなったか（fn(o) が { what, level } を返す）
+  function opAfterReload(fn) {
+    let arr = []; try { arr = JSON.parse(sessionStorage.getItem(SS_OPS) || '[]'); sessionStorage.removeItem(SS_OPS); } catch (e) { arr = []; }
+    arr.forEach((o) => { const r = fn(o) || {}; log(r.level || 'info', `操作 #${o.id} ${o.kind}：${r.what || '読み込み直したあと、再開していません'}`); });
+  }
   // ---------- PikPak API を直接呼ぶ（画面操作なし・バックグラウンド処理） ----------
   // ログイン中のPikPak画面が保存している認証情報を、このブラウザ内でだけ使います（外部へは送りません）。
   // 通信そのもの（ログイン情報・確認用トークン・やり直しの決まり）は src/core/pikpak-api.mjs。ここではページ上の fetch と保存領域を渡す
@@ -1627,15 +1675,18 @@
     return true;
   }
   // 削除：フォルダ（置き場所）ごとに試し、失敗した分は理由を残して最後まで続ける（ログインが切れたときだけ止める）
-  async function deleteEach(list, hard, onProgress) {
+  async function deleteEach(list, hard, onProgress, kind) {
     const byP = new Map(); list.forEach((f) => { if (!byP.has(f.parentId)) byP.set(f.parentId, []); byP.get(f.parentId).push(f); });
     let n = 0, d = 0; const fails = new Map(); const t0 = Date.now();
+    const op = opStart(kind || 'ファイルの削除', `${list.length} 件・${hard ? '完全に削除' : 'ゴミ箱へ移す'}`);
     for (const items of byP.values()) {
       if (window.__ppdupStop) break;
+      op.progress(`${d}/${list.length} 件まで処理（削除 ${n}・失敗 ${fails.size}）`);
       try { n += await deleteApi(items, hard); }
       catch (err) { if (err.session) throw err; items.forEach((f) => fails.set(f.id, err.message || String(err))); log('warn', '削除できませんでした：' + (err.message || err), items[0].path); }
       d += items.length; if (onProgress) onProgress(d, list.length, d ? `あと約 ${fmtDur((Date.now() - t0) / d * (list.length - d))}` : '');
     }
+    op.end(`削除 ${n}・失敗 ${fails.size}${window.__ppdupStop && d < list.length ? `・止めたため未実行 ${list.length - d}` : ''}`);
     refreshQuota(true);
     return { n, fails };
   }
@@ -3314,6 +3365,7 @@
     ['整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。', 'Everything is organized. After making changes in PikPak, press "Reload" to update.'],
     ['PikPak の画面などで追加', 'Added in PikPak'], ['保存済み', 'Saved'], ['まだ同期していません', 'Not synced yet'],
     ['オフ（このブラウザにだけ保存）', 'Off (saved in this browser only)'], ['前回は失敗：', 'Last attempt failed: '],
+    ['ログ（新しい順・最新1000件）', 'Log (newest first, last 1000)'],
     ['すぐ保存', 'Saved instantly'], ['クラウドダウンロード', 'Cloud download'], ['順番待ち', 'Queued'], ['失敗', 'Failed'],
     ['追加できませんでした', "Couldn't add"], ['見つかりません', 'Not found'], ['もう一度追加', 'Add again'],
     ['保存先に見当たりません（削除・移動した可能性があります）', 'Not in the save folder (it may have been deleted or moved)'],
@@ -3567,7 +3619,9 @@
     const recent = g && Date.now() - g.at < 10 * 60 * 1000 ? g.n : 0;
     const count = Math.max(prev && Date.now() - prev.at < 5 * 60 * 1000 ? (prev.count || 0) + 1 : 1, recent + 1);
     try { localStorage.setItem('ppdup:reloadguard:v1', JSON.stringify({ at: Date.now(), n: count })); } catch (e) { /* 無視 */ }
+    opSessionLost(); // 動いている操作を「ログイン切れで止まった」として残す
     if (count > 2) { // 再読み込みしても直らない場合はループさせない（10 分の間に 2 回まで）
+      opAfterReload(() => ({ level: 'error', what: '再読み込みしてもログイン情報が更新されないため、止まったままです（PikPak にログインし直してから、もう一度ボタンを押してください）' }));
       log('error', '再読み込み後もログイン情報が更新されません', JSON.stringify(resume));
       status('PikPakへの再ログインが必要な可能性があります。PikPakの画面で一度ログインし直してから、もう一度お試しください。');
       try { sessionStorage.removeItem(SS_RESUME); } catch (e) { /* 無視 */ }
@@ -3610,7 +3664,16 @@
     if (!sessionValid() && !readCred()) { reloadForSession(r); return; }
     try { sessionStorage.removeItem(SS_RESUME); } catch (e) { /* 無視 */ } // 再読み込みの回数は 10 分たつまで数え続ける（ここで 0 に戻すと、繰り返しを止められない）
     log('info', 'ログイン情報を更新して再開', JSON.stringify(r));
+    opAfterReload((o) => {
+      if (r.action === 'scan' && o.kind === '読み込み') return { what: '読み込み直したあと、続きから自動で再開します' };
+      if (o.kind === 'リンク追加' || o.kind === 'リンクの中身の確認') {
+        let n = 0; try { n = parseLinks(sessionStorage.getItem(SS_ADDTEXT) || '').length; } catch (e) { n = 0; }
+        return { what: n ? `読み込み直したあと、まだ追加していない ${n} 件をリンク追加の入力欄に戻しました（もう一度押すと続きから）` : '読み込み直したあと、再開していません（残りはありません）' };
+      }
+      return { what: '読み込み直したあと、再開していません（もう一度ボタンを押すと続きから実行します）' };
+    });
     if (r.action === 'scan') { runScan(); return; } // 読み込みは読み取りだけなので自動で再開
+    if (r.action === 'add') { setView(r.view || 'scan'); let has = false; try { has = !!sessionStorage.getItem(SS_ADDTEXT); } catch (e) { has = false; } if (has) openAdd('DL'); status('ログイン情報を更新しました。まだ追加していないリンクを入力欄に戻しました。もう一度「追加」を押すと続きから追加します。'); return; }
     setView(r.view || 'scan');
     status(r.action ? 'ログイン情報を更新しました。途中まで完了した分は保存済みです。もう一度ボタンを押すと続きから実行します。' : 'ログイン情報を更新しました。');
   }
@@ -3623,13 +3686,15 @@
     const n = readLog().filter((x) => x.level === 'error' && x.t > seen).length;
     $('[data-r=logbadge]').textContent = n ? String(n) : '';
   }
+  // 同じ記録が続いたときの回数（「×20・最後は 18:09:43」）
+  const logRep = (x) => (x.n > 1 ? ` ×${x.n}・最後は ${fmtDate(x.t2 || x.t, 'full')}` : '');
   function showLog() {
     const logs = readLog().slice().reverse();
-    const text = () => `PikPak Distill ${VER} / ${navigator.userAgent}\n` + readLog().map((x) => `${fmtDate(x.t, 'full')} [${x.level}] ${x.msg}${x.ctx ? ' | ' + x.ctx : ''}${x.v ? ' (v' + x.v + ')' : ''}`).join('\n');
+    const text = () => `PikPak Distill ${VER} / ${navigator.userAgent}\n` + readLog().map((x) => `${fmtDate(x.t, 'full')} [${x.level}] ${x.msg}${x.ctx ? ' | ' + x.ctx : ''}${logRep(x)}${x.v ? ' (v' + x.v + ')' : ''}`).join('\n');
     const d = mkEl('pd-dlg');
-    d.innerHTML = `<div class="box" style="width:min(820px,94vw)"><h3>ログ（新しい順・最新300件）</h3>
+    d.innerHTML = `<div class="box" style="width:min(820px,94vw)"><h3>ログ（新しい順・最新1000件）</h3>
       <div class="note">エラーや主な処理の記録です。このブラウザの中にだけ保存されます（ログイン情報は記録しません）。不具合の報告にはコピーして貼り付けてください。</div>
-      <div class="logs">${logs.map((x) => `<div class="${x.level} raw">${esc(fmtDate(x.t, 'full'))} [${esc(x.level)}] ${esc(x.msg)}${x.ctx ? ' <span style="opacity:.7">| ' + esc(x.ctx) + '</span>' : ''}</div>`).join('') || '記録はありません'}</div>
+      <div class="logs">${logs.map((x) => `<div class="${x.level} raw">${esc(fmtDate(x.t, 'full'))} [${esc(x.level)}] ${esc(x.msg)}${x.ctx ? ' <span style="opacity:.7">| ' + esc(x.ctx) + '</span>' : ''}${x.n > 1 ? ' <b class="raw">' + esc(logRep(x)) + '</b>' : ''}</div>`).join('') || '記録はありません'}</div>
       <div class="acts"><button data-clear>消去</button><button data-save>テキスト保存</button><button data-copy>コピー</button><button data-close class="danger" style="background:#306fff;border-color:#306fff">閉じる</button></div></div>`;
     lsSet(LS_LOGSEEN, String(Date.now()));
     updateLogBadge();
@@ -4186,13 +4251,14 @@
     if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum.split('\n').map(tr).join('\n') + tr('\n\nよろしいですか？'))) return null;
     oneRunning = true; window.__ppdupStop = false;
     const done = [], fails = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
-    const step = (t) => status(`まとめて実行：${t}`);
+    const step = (t) => { status(`まとめて実行：${t}`); op.progress(`「${t}」の途中・終わったもの：${done.join('・') || 'なし'}`); };
+    const op = opStart(o.quiet ? 'まとめて実行（おまかせの中）' : 'まとめて実行', sum.replace(/\n/g, ' ').replace(/^・/, ''));
     try {
       // 1. 不要ファイル
       if (junkEnabled() && want('junk')) {
         jplan = buildJunkPlan(files, folders);
         const list = jplan.filter((x) => x.level === 'del' && junkChecked(x)).map((x) => files.find((f) => f.id === x.id)).filter(Boolean);
-        if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e)); busy = false; if (r.n) done.push(`不要ファイル ${r.n} 件`); if (r.fails.size) fails.push(`不要ファイル ${r.fails.size} 件`); }
+        if (list.length) { step('不要ファイルをゴミ箱へ'); busy = true; renderNav(); const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：不要ファイル ${d} / ${t}`, d / t, e), '不要ファイルの削除（まとめて実行）'); busy = false; if (r.n) done.push(`不要ファイル ${r.n} 件`); if (r.fails.size) fails.push(`不要ファイル ${r.fails.size} 件`); }
       }
       // 2. 重複（自動で決まったものだけ）
       if (!window.__ppdupStop && want('dup')) {
@@ -4200,7 +4266,7 @@
         if (list.length) {
           step('重複をゴミ箱へ'); busy = true; renderNav();
           sd.auto.forEach((x) => { decision[x.keep.id] = 'keep'; decision[x.del.id] = 'del'; }); saveDecision();
-          const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：重複 ${d} / ${t}`, d / t, e)); busy = false; if (r.n) done.push(`重複 ${r.n} 件`); if (r.fails.size) fails.push(`重複 ${r.fails.size} 件`);
+          const r = await deleteEach(list, false, (d, t, e) => status(`まとめて実行：重複 ${d} / ${t}`, d / t, e), '重複の削除（まとめて実行）'); busy = false; if (r.n) done.push(`重複 ${r.n} 件`); if (r.fails.size) fails.push(`重複 ${r.fails.size} 件`);
           log('info', 'まとめて実行：重複の内訳', sd.auto.map((x) => `${x.del.name}（${x.why}）`).slice(0, 50).join(' ／ '));
         }
       }
@@ -4216,8 +4282,9 @@
         const n = kitTargets(v).length; if (!n) continue;
         step(STEPS.find((x) => x.v === v).t); const rk = await runKit(v, false); if (rk && rk.ok) done.push(`${STEPS.find((x) => x.v === v).t} ${rk.ok} ${UNIT_OF[v] || '件'}`); if (rk && rk.ng) fails.push(`${STEPS.find((x) => x.v === v).t} ${rk.ng} 件`);
       }
-    } catch (err) { busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return { done, error: true }; }
+    } catch (err) { if (!err.session) op.fail(err.message || String(err)); busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return { done, error: true }; }
     busy = false; oneRunning = false;
+    op.end(`${done.join('・') || '実行したものなし'}${fails.length ? '・失敗：' + fails.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
     if (o.quiet) return { done, fails, reflow };
     const msg = `${window.__ppdupStop ? '途中で止めました' : 'まとめて実行しました'}（${fmtDur(Date.now() - t0)}）：${done.join(' ・ ') || '実行したものはありません'}${fails.length ? `。失敗：${fails.join(' ・ ')}` : ''}`;
     log('info', msg);
@@ -4293,8 +4360,8 @@
     omkRunning = true; window.__ppdupStop = false;
     const t0 = Date.now(), done = [], notes = [];
     const stopped = () => !!window.__ppdupStop;
-    const phase = (i, t) => { omk = { i, n: OMK_N }; status(t, 0); renderNav(); };
-    log('info', 'おまかせを始めました');
+    const op = opStart('おまかせ', [S.stale ? '読み込み直す' : '', '自動で済むもの', S.pend ? '販売者を調べる' : '', '販売者ごとに仕分け・片付け'].filter(Boolean).join(' → '));
+    const phase = (i, t) => { omk = { i, n: OMK_N }; status(t, 0); renderNav(); op.progress(`${i}/${OMK_N}「${t}」の途中・終わったもの：${done.join('・') || 'なし'}`); };
     try {
       // 1. 読み込み直す（前回から 1 時間以上たっているときだけ）
       if (S.stale && !stopped()) { phase(1, '読み込み直しています'); await runScan(); if (!hasScan()) throw new Error('読み込みができませんでした'); done.push('読み込み'); }
@@ -4329,13 +4396,13 @@
       if (!stopped() && done.some((x) => x !== '読み込み')) { phase(5, '読み込み直して確かめています'); await runScan(); }
     } catch (err) {
       notes.push(String(err && err.message || err));
-      log('error', 'おまかせを止めました', String(err && err.message || err));
+      op.note('エラーで止まった', String(err && err.message || err), 'error');
     }
     if (win) { try { win.close(); } catch (e) { /* 無視 */ } }
     omk = null; omkRunning = false; busy = false;
     const left = hasScan() ? omkPlan().review : 0;
     const msg = `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）：${done.join('・') || '実行したものはありません'}${left ? `。確かめてほしいもの ${left} 件が残っています` : ''}${notes.length ? '。' + notes.join('。') : ''}`;
-    log('info', msg);
+    op.end(`${done.join('・') || '実行したものなし'}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
     // 終わったことが分かるよう、ホームのいちばん上に結果を残す（閉じるまで出したまま）
     lastResult.scan = { omk: true, at: Date.now(), stop: stopped(), warn: stopped() || notes.length > 0, title: `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）`, done: done.join('・') || '実行したものはありません', left, notes };
     if (!libSt) setView('scan'); else renderNav();
@@ -4494,7 +4561,7 @@
     goneIds.clear(); // 読み込み直したら、削除済みと覚えた id を忘れる
     busy = true; scanning = true; renderNav(); renderScan();
     status('読み込み中…', 0);
-    let trail = currentTrail(), where = '';
+    let trail = currentTrail(), where = '', op = null;
     try {
       const here = trail[trail.length - 1];
       if (here === 'root' || scopeHome() || o.home) { trail = ['root']; where = 'ホーム'; }
@@ -4514,16 +4581,17 @@
       try { sessionStorage.removeItem(SS_SCANCP); } catch (e) { /* 無視 */ }
       const resume = cp && cp.key === key && Date.now() - cp.at < 15 * 60e3 ? cp.st : null;
       if (resume) log('info', `ログイン切れの前に読んだ続きから読み込みます（フォルダ ${resume.done} まで読み済み）`, where);
+      op = opStart('読み込み', `場所：${where}${resume ? `・ログイン切れの前の続きから（フォルダ ${resume.done} まで読み済み）` : ''}`);
       const eta = scanEta(trail);
       let r;
-      try { r = await scanApi(trail, { resume, rootName: where.split(' › ').pop(), onProgress: (d, total, n) => { const e = eta.tick(d, total); status(`読み込み中（${where}）… フォルダ ${d} / ${e.expectedLabel} ／ ファイル ${n} 件`, e.frac, e.text); } }); }
+      try { r = await scanApi(trail, { resume, rootName: where.split(' › ').pop(), onProgress: (d, total, n) => { op.progress(`フォルダ ${d} まで読んだ`); const e = eta.tick(d, total); status(`読み込み中（${where}）… フォルダ ${d} / ${e.expectedLabel} ／ ファイル ${n} 件`, e.frac, e.text); } }); }
       catch (e) {
         if (e.session && e.resumeState) { try { sessionStorage.setItem(SS_SCANCP, JSON.stringify({ key, at: Date.now(), st: e.resumeState })); } catch (e2) { log('warn', '途中までの読み込み結果を保存できませんでした（再読み込み後は最初から読みます）', 'scan'); } }
         throw e;
       }
       busy = false; scanning = false;
       // 中断したときは、途中までの結果で前回の結果を上書きしない
-      if (r.stopped) { renderNav(); setView('scan'); status(meta ? '読み込みを中断しました。前回の読み込み結果をそのまま使います。' : '読み込みを中断しました。'); log('info', '読み込みを中断（前回の結果はそのまま）', where); return; }
+      if (r.stopped) { op.end('途中までの結果は使わず、前回の読み込み結果のまま'); renderNav(); setView('scan'); status(meta ? '読み込みを中断しました。前回の読み込み結果をそのまま使います。' : '読み込みを中断しました。'); log('info', '読み込みを中断（前回の結果はそのまま）', where); return; }
       eta.done(r.folders.length, r.files.length);
       const prev = meta;
       files = r.files; folders = r.folders;
@@ -4537,8 +4605,9 @@
       const head = `読み込み完了（${where}）：フォルダ ${folders.length} ／ ファイル ${files.length} 件${skip}`;
       if (afterScan) { const v = afterScan; afterScan = null; setView(v); status(head + drop); }
       else { setView('scan'); status(head + (drop || '。次のステップを選んでください。')); }
+      op.end(`フォルダ ${folders.length} ／ ファイル ${files.length}${skip}`);
       log(drop ? 'warn' : 'info', `読み込み完了：フォルダ ${folders.length} ／ ファイル ${files.length}${skip}${drop ? `（前回 ${prev.nfi} 件から大きく減少）` : ''}`, where);
-    } catch (err) { busy = false; scanning = false; renderNav(); renderScan(); handleErr(err, 'scan', '読み込みに失敗しました：' + err.message); }
+    } catch (err) { if (op && !err.session) op.fail(err.message); busy = false; scanning = false; renderNav(); renderScan(); handleErr(err, 'scan', '読み込みに失敗しました：' + err.message); }
   }
 
   // ---------- 2. 不要ファイルを削除 ----------
@@ -4551,7 +4620,7 @@
     if (!ans) return;
     busy = true; renderNav(); renderActs(); window.__ppdupStop = false;
     try {
-      const { n, fails } = await deleteEach(list, ans.hard, (d, t, e) => status(`削除しています… ${d} / ${t}`, d / t, e));
+      const { n, fails } = await deleteEach(list, ans.hard, (d, t, e) => status(`削除しています… ${d} / ${t}`, d / t, e), '不要ファイルの削除');
       list.forEach((f) => { if (!fails.has(f.id)) { junkSel.delete(f.id); kitFail.junk.delete(f.id); } });
       fails.forEach((m, id) => kitFail.junk.set(id, m));
       kitTab.junk = fails.size ? 'fail' : 'todo';
@@ -4649,9 +4718,11 @@
     if (!targets.length || !ensureSession(v)) return;
     busy = true; renderNav(); renderActs(); window.__ppdupStop = false;
     let ok = 0, skipped = 0, ng = 0; const t0 = Date.now();
+    const op = opStart(STEPS.find((x) => x.v === v).t, `${targets.length} 件${onlyFirst ? '・先頭 1 件だけ試す' : ''}`);
     for (const it of targets) {
       if (window.__ppdupStop) break;
       const d = ok + skipped + ng;
+      op.progress(`${d}/${targets.length} 件まで完了（成功 ${ok}・対象外 ${skipped}・失敗 ${ng}）`);
       status(`${KIT_VERB[v]}しています… ${d + 1} / ${targets.length}：${it.before}`, d / targets.length, d ? `あと約 ${fmtDur((Date.now() - t0) / d * (targets.length - d))}` : '残り時間を計算中…');
       const p = kitRaw(v, it.id);
       try {
@@ -4661,7 +4732,7 @@
         kitFail[v].delete(it.id);
       } catch (err) {
         if (err.session) { if (v === 'ren') persistFolders(); else saveAll(); busy = false; setView(v); handleErr(err, v, `ログインが切れたため止めました（${ok} 件完了）`); return; }
-        ng++; kitFail[v].set(it.id, err.message || String(err)); log('warn', `${STEPS.find((x) => x.v === v).t}：失敗：${it.before}：${err.message || err}`);
+        ng++; kitFail[v].set(it.id, err.message || String(err)); op.note('失敗', `${it.before}：${err.message || err}`, 'warn');
       }
       if (v === 'ren') persistFolders(); else saveAll();
       await sleep(v === 'sort' ? 100 : 130);
@@ -4671,7 +4742,7 @@
     setView(v);
     const unit = UNIT_OF[v] || '件';
     status(`${ok} ${unit}を${KIT_VERB[v]}しました${skipped ? `（${skipped} 件は実行直前の確認で対象外になりました）` : ''}${ng ? `・失敗 ${ng} 件（「失敗」タブに理由があります。チェックしたまま実行すると、もう一度試します）` : ''}${window.__ppdupStop ? '・中断しました' : ''}。`);
-    log('info', `${STEPS.find((x) => x.v === v).t}：${ok} 件・対象外 ${skipped}・失敗 ${ng}`);
+    op.end(`${ok} 件・対象外 ${skipped}・失敗 ${ng}${window.__ppdupStop ? `・止めたため未実行 ${targets.length - ok - skipped - ng}` : ''}`);
     refreshView();
     return { ok, ng, skipped };
   }
@@ -4856,7 +4927,7 @@
     const targets = ans.force ? list.concat(skipped.flatMap((g) => g.items)) : list;
     busy = true; renderNav(); window.__ppdupStop = false;
     try {
-      const { n, fails } = await deleteEach(targets, ans.hard, (d, t, e) => status(`削除しています… ${d} / ${t}`, d / t, e));
+      const { n, fails } = await deleteEach(targets, ans.hard, (d, t, e) => status(`削除しています… ${d} / ${t}`, d / t, e), '重複の削除');
       targets.forEach((f) => dupFail.delete(f.id)); fails.forEach((m, id) => dupFail.set(id, m));
       dupTab = fails.size ? 'fail' : 'todo';
       busy = false; render(); renderNav(); status(`${n} 件を${ans.hard ? '完全に削除' : 'ゴミ箱へ移動'}しました${ans.force ? `（強制削除 ${skipped.length} 組を含む）` : ''}${fails.size ? `・失敗 ${fails.size} 件（「失敗」タブに理由があります）` : ''}。`); log('info', `削除 ${n} 件（${ans.hard ? '完全削除' : 'ゴミ箱'}${ans.force ? '・強制削除 ' + skipped.length + ' 組' : ''}）`); refreshView();
@@ -5342,12 +5413,14 @@
     busy = true; window.__ppdupStop = false; renderNav(); renderToolbar();
     let done = 0, ok = 0, miss = 0, stop = '', parked = false;
     lookupSt = { on: true, total: keys.length, done: 0, ok: 0, miss: 0, cur: '', site: '', paused: false, t0: Date.now(), challenge: '', info };
+    const op = opStart(info ? '作品の情報を調べる' : o.quiet ? '販売者を調べる（おまかせ・追加の中）' : '販売者を調べる', `${keys.length} 作品`);
     refreshSellerChrome();
     for (const k of keys) {
       while (lookupSt.paused && !window.__ppdupStop) await sleep(300);
       if (window.__ppdupStop) { stop = '中断しました'; break; }
       lookupSt.cur = k.label; lookupSt.site = k.kind === 'fanza' ? 'FANZA' : k.kind === 'fc2' ? 'fd2ppv.cc（足りなければ fc2cmadb.com）' : 'fd2ppv.cc'; lookupSt.challenge = '';
       status(`${info ? '作品の情報' : '販売者'}を調べています… ${done + 1}/${keys.length}：${k.label}`, done / keys.length, lookupEta());
+      op.progress(`${done}/${keys.length} 作品まで調べた（分かった ${ok}・分からなかった ${miss}）`);
       refreshSellerChrome();
       const onCh = (origin) => { lookupSt.challenge = origin.replace('https://', ''); showWin(win); parked = false; refreshSellerChrome(); status(`${origin.replace('https://', '')} の確認画面が出ています。開いた小さなウィンドウで確認を済ませてください（済むと自動で続きます）：${k.label}`, done / keys.length);};
       const ref = { win, parked };
@@ -5358,7 +5431,7 @@
       lookupSt.challenge = '';
       if (!parked && r.status !== 'closed' && r.status !== 'challenge') { parkWin(win); parked = true; }
       if (r.status === 'closed') { stop = 'ウィンドウが閉じられたため止めました'; break; }
-      if (r.status === 'challenge' || r.status === 'severed') { stop = `確認画面のあと、続きを読み取れなかったため止めました（もう一度「${info ? '情報がない作品だけ調べる' : '販売者を調べる'}」を押すと、続きから調べます）`; break; }
+      if (r.status === 'challenge' || r.status === 'severed') { op.note('調べる先のサイトの確認画面で止まった', k.label, 'warn'); stop = `確認画面のあと、続きを読み取れなかったため止めました（もう一度「${info ? '情報がない作品だけ調べる' : '販売者を調べる'}」を押すと、続きから調べます）`; break; }
       if (r.status === 'timeout') { log('warn', '販売者の調査が時間切れ', k.label); miss++; }
       else if (info) {
         // 情報を調べるとき：記録済みの販売者は変えない（まだ分かっていない作品だけ埋める）。FANZA のメーカーは作品情報にだけ残す
@@ -5379,6 +5452,7 @@
     }
     try { win.close(); } catch (e) { /* 無視 */ }
     lookupSt.on = false;
+    { const sum = `${done} 件（分かった ${ok}・分からなかった ${miss}）${stop ? '・' + stop : ''}`; if (stop && stop !== '中断しました') op.note('止まった', stop, 'warn'); op.end(sum); }
     if (o.quiet) { busy = false; sellerAck = false; log('info', `販売者を調べた（おまかせ）：${done} 件（判明 ${ok}・不明 ${miss}）${stop ? '・' + stop : ''}`); return { done, ok, miss, stop }; }
     busy = false; sellerAck = false; setView('seller');
     if (info) {
@@ -5401,6 +5475,7 @@
     const homeScan = !!R && (!R.id || R.id === 'root');
     busy = true; renderNav(); window.__ppdupStop = false;
     let ok = 0, skip = 0, back = 0, merged = 0; const failed = [];
+    const op = opStart(quiet ? '販売者ごとに仕分け（おまかせ・追加の中）' : '販売者ごとに仕分け', `${targets.length} 作品${onlyFirst ? '・先頭 1 件だけ試す' : ''}`);
     const lists = new Map(); // フォルダ → 中身（同名の確認用）
     const listOf = async (pid) => { if (!lists.has(pid)) lists.set(pid, await apiList(pid)); return lists.get(pid); };
     // ホーム直下の「販売者別」と、その中のフォルダを用意（無ければ作る）
@@ -5425,6 +5500,7 @@
       for (const p of targets) {
         if (window.__ppdupStop) break;
         status(`移動中… ${ok + skip + 1}/${targets.length}：${p.name}`, (ok + skip) / targets.length);
+        op.progress(`${ok + skip}/${targets.length} 作品まで処理（移動 ${ok}・移動しなかった ${skip}）`);
         if (p.id === rootId) { skip++; continue; }
         try {
         // 同じ品番のフォルダ：ほかのフォルダの中身をまとめ先へ移し、空になったフォルダはゴミ箱へ（同じ名前は (1) を付ける）
@@ -5469,10 +5545,11 @@
         }
         await sleep(100);
       }
-    } catch (err) { saveAll(); busy = false; setView('seller'); handleErr(err, 'seller', `停止：${err.message}（${ok} 作品完了）`); return; }
+    } catch (err) { if (!err.session) op.fail(`${err.message}（${ok} 作品完了）`); saveAll(); busy = false; setView('seller'); handleErr(err, 'seller', `停止：${err.message}（${ok} 作品完了）`); return; }
     if (meta) { meta.nfo = folders.length; meta.nfi = files.length; lsSetJson(LS_META, meta); }
     busy = false; if (failed.length) sellerFilter = 'fail'; setView('seller');
     status(`${ok} 作品を移動しました${back ? `（My Pack へ戻した ${back} 作品は、1 から振り分け直します）` : ''}${skip ? `（移動しなかった ${skip} 件${failed.length ? `・うち失敗 ${failed.length} 件：${failed.slice(0, 3).join('・')}${failed.length > 3 ? ' …' : ''}（ログに詳細）` : '：同じ名前があった・移動先が自分自身など'}）` : ''}。`);
+    op.end(`移動 ${ok}・移動しなかった ${skip}（うち失敗 ${failed.length}）${window.__ppdupStop ? `・止めたため未実行 ${targets.length - ok - skip}` : ''}`);
     log('info', `販売者ごとに仕分け ${ok} 作品${back ? `・My Pack へ戻した ${back}` : ''}${merged ? `・同じ品番をまとめた ${merged}` : ''}${skip ? `（移動しなかった ${skip}）` : ''}`); refreshView();
     if ((back || merged) && !quiet) askReflow(back, merged);
     return { back, merged, ok, failed: failed.length };
@@ -7191,7 +7268,7 @@
     if (a === 'addlink') { if (!busy || view !== 'tree') { const c = view === 'tree' ? treeBase() : currentFolderId(); openAdd(isHomeId(c) ? 'DL' : c); } return; }
     if (a === 'skick') { if (lookupSt.kick) { log('info', '販売者の調査：確認のあとの続きを手動で再開'); lookupSt.kick(); } return; }
     if (a === 'spause') { lookupSt.paused = !lookupSt.paused; refreshSellerChrome(); status(lookupSt.paused ? '販売者の調査を一時停止しています（「再開」で続けます）' : '販売者の調査を再開しました'); return; }
-    if (a === 'stop') { window.__ppdupStop = true; status('中断しています…（いまの処理が終わったら止まります）'); return; }
+    if (a === 'stop') { window.__ppdupStop = true; opStopAsked(); status('中断しています…（いまの処理が終わったら止まります）'); return; }
     if (busy) return;
     if (a === 'ntseen') { lsSetJson(LS_TOPSEEN, { ids: topFolders().map((d) => d.id) }); render(); return; }
     if (a === 'ntclear') { scopeTop = null; render(); return; }
@@ -8853,8 +8930,10 @@
     if (!list.length) return;
     uzSt.busy = true; renderUnzip();
     let ok = 0, ng = 0;
+    const op = opStart('解凍', `${list.length} 件・元の圧縮ファイルをゴミ箱へ：${uzSt.trash ? 'する' : 'しない'}`);
     for (const it of list) {
       it.st = 'running'; it.pct = 0; renderUnzip();
+      op.progress(`${ok + ng}/${list.length} 件まで処理（解凍 ${ok}・できなかった ${ng}）・いまは「${it.name}」`);
       try {
         const r = await api(DEC + '/decompress', { method: 'POST', raw: true, captcha: 'POST:/decompress/v1/decompress', body: JSON.stringify({ gcid: it.gcid, file_id: it.id, password: it.pw || '', files: [], default_parent: true }) });
         const dd = r.data || {};
@@ -8880,13 +8959,14 @@
           const m = it.name.match(/^(.*)\.part0*1\.rar$/i) || it.name.match(/^(.*\.(?:7z|zip))\.0*1$/i);
           const ids = [it.id, ...(m ? [...files, ...outer.files.values()].filter((f) => f.parentId === it.parentId && f.id !== it.id && (f.name.toLowerCase().startsWith(m[1].toLowerCase() + '.part') && /\.rar$/i.test(f.name) || f.name.toLowerCase().startsWith(m[1].toLowerCase() + '.') && /\.\d{2,3}$/.test(f.name))).map((f) => f.id) : [])];
           try { await api('/files:batchTrash', { method: 'POST', body: JSON.stringify({ ids }) }); it.trashed = true; } catch (e) { if (e.session) throw e; log('warn', '元の圧縮ファイルをゴミ箱へ移せませんでした：' + it.name); } }
-        log('info', `解凍：${it.name}${it.trashed ? '（元はゴミ箱へ）' : ''}`);
+        op.note('解凍した', `${it.name}${it.trashed ? '・元はゴミ箱へ' : ''}`);
       } catch (err) {
         if (err.session) { uzSt.busy = false; handleErr(err, view); return; }
-        it.st = 'err'; it.err = err.message; ng++; log('error', `解凍できませんでした：${it.name}（${err.message}）`);
+        it.st = 'err'; it.err = err.message; ng++; op.note('解凍できなかった', `${it.name}：${err.message}`, 'warn');
       }
       renderUnzip();
     }
+    op.end(`解凍 ${ok}・できなかった ${ng}`);
     uzSt.busy = false; renderUnzip();
     status(`${ok} 件を解凍しました${ng ? `・できなかった ${ng} 件` : ''}。フォルダ一覧は「再読み込み」で最新になります。`);
     refreshQuota(); if (view === 'tree') refreshView();
@@ -8896,6 +8976,14 @@
   // ・すべて保存：クラウドダウンロード（UPLOAD_TYPE_URL）に追加
   // ・一部だけ保存：PikPak 側にキャッシュがあるファイル（gcid あり）だけを、選んだものだけすぐ保存
   const SS_ADDTEXT = 'ppdup:addtext';
+  const SS_ADDPID = 'ppdup:addpid';
+  // ログイン切れで止まったとき：まだ追加していないものだけを入力欄に戻す（追加済みのものを二重に追加しない）。保存先も覚える
+  function saveAddLeft() {
+    try {
+      const left = addSt.items.length ? addSt.items.filter((x) => !x.done && !x.dupl).map((x) => x.url).join('\n') : addSt.text;
+      sessionStorage.setItem(SS_ADDTEXT, left); sessionStorage.setItem(SS_ADDPID, addSt.pid || 'DL');
+    } catch (e) { /* 無視 */ }
+  }
   let addSt = null; // { pid, text, items: [...] }
   // 名前から「同じ作品」を見分けるための鍵（FC2 の品番・ABC-123・日付型の品番）
   function libKeys(name) {
@@ -8991,16 +9079,19 @@
     if (ta) addSt.text = ta.value;
     const links = parseLinks(addSt.text);
     if (!links.length) { addSt.msg = 'リンクが見つかりません。マグネット・http(s) のリンクを 1 行に 1 つずつ貼り付けてください'; renderAdd(); return; }
-    if (!sessionValid()) { try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } ensureSession(view); return; }
+    if (!sessionValid()) { saveAddLeft(); ensureSession('add'); return; }
     const old = new Map(addSt.items.map((x) => [x.hash ? 'h:' + x.hash : 'u:' + x.url, x]));
     addSt.items = links.map((l) => old.get(l.hash ? 'h:' + l.hash : 'u:' + l.url) || { ...l, name: linkName(l), st: 'new', on: true });
     addSt.msg = ''; libIdx = null; addSt.done = null; addSt.stop = false;
     const todo = addSt.items.filter((x) => x.st !== 'ok');
     addSt.prog = { phase: 'check', done: 0, total: todo.length, cur: '', t0: Date.now() };
     addSt.busy = true; renderAdd();
+    const op = opStart('リンクの中身の確認', `${todo.length} 件`);
+    let nOk = 0, nErr = 0;
     for (const it of addSt.items) {
       if (it.st === 'ok' || !document.getElementById('pd-add')) continue;
       if (addSt.stop) break;
+      op.progress(`${addSt.prog.done}/${todo.length} 件まで確認`);
       addSt.prog.cur = it.name || it.url;
       const ex = findInLib(it.name);
       if (it.kind !== 'magnet') { it.st = 'ok'; it.exists = ex; it.on = !ex; renderAdd(); continue; }
@@ -9014,9 +9105,10 @@
         it.on = !it.exists;
         // 一部だけにしたいのにキャッシュがないファイルを含むときは、すべて保存に戻す
         if (addMode(it) === 'part' && it.files.some((f) => f.on && !f.gcid)) { it.files.forEach((f) => { f.on = true; }); it.note = 'キャッシュがないファイルがあるため、すべて保存します（不要と判定したファイルは、ダウンロードが終わったら自動でゴミ箱へ移します）'; }
-        it.st = 'ok';
+        it.st = 'ok'; nOk++;
       } catch (err) {
-        if (err.session) { try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } addSt.busy = false; handleErr(err, view); return; }
+        if (err.session) { saveAddLeft(); addSt.busy = false; handleErr(err, 'add'); return; }
+        nErr++; op.note('中身を読めなかった', `${it.name || it.url}：${err.message}`, 'warn');
         it.st = 'err'; it.err = err.message; it.exists = findInLib(it.name); it.on = !it.exists;
       }
       addSt.prog.done++;
@@ -9024,6 +9116,7 @@
       await sleep(300);
     }
     addSt.items.forEach((x) => { if (x.st === 'new' || x.st === 'loading') x.st = 'new'; });
+    op.end(`確認できた ${nOk}・読めなかった ${nErr}・すでにあるもの ${addSt.items.filter((x) => x.exists).length}${addSt.stop ? `・未確認のまま ${addSt.items.filter((x) => x.st === 'new').length}` : ''}`);
     addSt.busy = false; addSt.prog = null; renderAdd();
   }
   function addSummary() {
@@ -9079,7 +9172,7 @@
   }
   function openAdd(pid) {
     closeFab(); closeCtx();
-    let text = ''; try { text = sessionStorage.getItem(SS_ADDTEXT) || ''; sessionStorage.removeItem(SS_ADDTEXT); } catch (e) { /* 無視 */ }
+    let text = ''; try { text = sessionStorage.getItem(SS_ADDTEXT) || ''; sessionStorage.removeItem(SS_ADDTEXT); const sp = sessionStorage.getItem(SS_ADDPID); sessionStorage.removeItem(SS_ADDPID); if (text && sp && (!pid || pid === 'DL')) pid = sp; } catch (e) { /* 無視 */ }
     // 一覧に無い（消した・移した）フォルダが保存先になっていたら、既定の保存先に戻す
     if (pid && pid !== 'DL' && !isHomeId(pid) && !dirById(pid)) pid = 'DL';
     addSt = { pid: pid || 'DL', text, items: [], busy: false, msg: '' };
@@ -9122,7 +9215,7 @@
   function onAddClick(e) {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.adclose !== undefined) { if (!addSt.busy) closeAdd(); return; }
-    if (b.dataset.adstop !== undefined) { addSt.stop = true; renderAdd(); return; }
+    if (b.dataset.adstop !== undefined) { addSt.stop = true; opStopAsked(addSt.prog && addSt.prog.phase === 'check' ? 'リンクの中身の確認' : 'リンク追加'); renderAdd(); return; }
     if (b.dataset.adcheck !== undefined) { addSt.done = null; addSt.msg = ''; previewLinks(); return; }
     if (b.dataset.addl !== undefined) { closeAdd(); if (!root.classList.contains('on')) openFlow(); openLib('dl'); return; }
     if (b.dataset.adgo !== undefined) { runAdd(); }
@@ -9148,18 +9241,23 @@
     // 追加したあと調べて仕分ける：その場で保存されるもの（一部だけ保存）があれば、押した直後にウィンドウを開く（あとからはブラウザに止められるため）
     const sortOn = addSortOn();
     let sortWin = sortOn && sellerEnabled() && hasScan() && list.some((x) => addMode(x) === 'part') ? openLookupWin() : null;
-    if (!sessionValid()) { closeWin(sortWin); try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } ensureSession(view); return; }
+    if (!sessionValid()) { closeWin(sortWin); saveAddLeft(); ensureSession('add'); return; }
     const pid = addSt.pid === 'DL' ? '' : apiPid(addSt.pid);
     // 保存先のフォルダが本当にあるかを先に確かめる（消した・移したフォルダを選んだままだと、全部「存在しない」で失敗するため）
     if (pid) {
-      let okDest = false; try { const g = await apiGet(pid); okDest = !!g && !g.trashed && g.kind === 'drive#folder'; } catch (e) { if (e.session) { handleErr(e, view); return; } okDest = false; }
+      let okDest = false; try { const g = await apiGet(pid); okDest = !!g && !g.trashed && g.kind === 'drive#folder'; } catch (e) { if (e.session) { closeWin(sortWin); saveAddLeft(); handleErr(e, 'add'); return; } okDest = false; }
       if (!okDest) { addSt.msg = `保存先のフォルダ「${addSt.pid === 'root' ? 'ホーム' : fullPath(addSt.pid)}」が PikPak に見つかりません（削除・移動された可能性があります）。上の「保存先」を選び直してから、もう一度「追加」を押してください。`; renderAdd(); closeWin(sortWin); return; }
     }
     addSt.busy = true; addSt.stop = false; addSt.prog = { phase: 'add', done: 0, total: list.length, cur: '', t0: Date.now() }; renderAdd();
     let ok = 0, ng = 0, dupl = 0, nfile = 0, skipped = 0, already = 0;
     const errs = [], addedTops = [];
+    const nPart = list.filter((x) => addMode(x) === 'part').length;
+    const destNm = addSt.pid === 'DL' ? '既定の保存先（My Pack）' : addSt.pid === 'root' ? 'ホーム' : fullPath(addSt.pid);
+    const op = opStart('リンク追加', `${list.length} 件・すぐ保存 ${nPart}・クラウドダウンロード ${list.length - nPart}・保存先：${destNm}・追加したら調べて仕分け：${sortOn ? 'オン' : 'オフ'}`);
+    let seen = 0;
     for (const it of list) {
       if (addSt.stop) break;
+      seen++; op.progress(`${seen}/${list.length} 件目「${it.name || it.rootName || it.url}」を追加中`);
       addSt.prog.cur = it.name || it.rootName || it.url; addSt.prog.done = ok + ng + dupl + already; renderAdd();
       try {
         if (addMode(it) === 'part') {
@@ -9182,9 +9280,11 @@
           const want = it.files.filter((x) => x.on);
           const todo = want.filter((f) => !have.has(((f.dir ? f.dir + '/' : '') + f.name).toLowerCase() + '|' + f.size));
           skipped += want.length - todo.length;
-          if (same && !todo.length) { it.on = false; it.done = true; it.already = true; already++; log('info', `保存先に同じものがあるため追加しません：${nm}`); continue; }
+          if (same && !todo.length) { it.on = false; it.done = true; it.already = true; already++; op.note('保存先に同じものがあるため追加しない', nm); continue; }
           addLogPush({ mode: 'part', name: nm, top, url: it.url, size: todo.reduce((a, f) => a + (+f.size || 0), 0), n: todo.length });
+          let fk = 0;
           for (const f of todo) {
+            fk++; op.progress(`${seen}/${list.length} 件目「${nm}」：すぐ保存のファイル ${fk}/${todo.length} 件目を保存中（${fk - 1} 件は保存済み）`);
             let cur = '', p = top;
             for (const part of (f.dir ? f.dir.split('/') : [])) {
               cur = cur ? cur + '/' + part : part;
@@ -9203,16 +9303,18 @@
           addLogPush({ mode: 'all', sort: sortOn ? 1 : 0, name: it.name || it.rootName || it.url, task: (res && res.task && res.task.id) || '', fid: (res && res.file && res.file.id) || '', url: it.url, size: it.files ? it.files.reduce((a, f) => a + (+f.size || 0), 0) : 0, ...(junk.length ? { junk } : {}) });
         }
         ok++; it.on = false; it.done = true;
-        log('info', `リンクを追加（${addMode(it) === 'part' ? '一部だけ保存' : 'クラウドダウンロード'}）：${it.name || it.url}`);
+        op.note(addMode(it) === 'part' ? '追加した（すぐ保存）' : '追加した（クラウドダウンロード）', `${it.name || it.url}${addMode(it) === 'part' ? `・ファイル ${it.files.filter((f) => f.on).length} 件` : ''}`);
       } catch (err) {
-        if (err.session) { closeWin(sortWin); try { sessionStorage.setItem(SS_ADDTEXT, addSt.text); } catch (e) { /* 無視 */ } addSt.busy = false; handleErr(err, view); return; }
-        if (/exist|already|重複|已存在/i.test(err.message)) { dupl++; it.on = false; continue; }
+        if (err.session) { closeWin(sortWin); saveAddLeft(); addSt.busy = false; handleErr(err, 'add'); return; }
+        if (/exist|already|重複|已存在/i.test(err.message)) { dupl++; it.on = false; it.dupl = true; op.note('PikPak に同じタスクがあったため追加しない', it.name || it.url); continue; }
+        op.note('追加できなかった', `${it.name || it.url}：${err.message}${addMode(it) === 'part' && op.prog ? `・${op.prog.replace(/^.*?：/, '')}` : ''}`, 'warn');
         ng++; errs.push(`${it.name || it.url}：${err.message}`); addLogPush({ mode: addMode(it) === 'part' ? 'part' : 'all', name: it.name || it.rootName || it.url, url: it.url, fail: err.message || String(err) });
         // 失敗したものはチェックを外して「失敗」と理由を出す（そのままもう一度押せる状態にしない。直してからチェックを入れ直す）
         it.failed = /存在しない|not.?found|not exist/i.test(err.message) ? '保存先のフォルダが見つかりません（削除・移動された可能性があります。保存先を選び直してください）' : err.message; it.on = false;
       }
       await sleep(400);
     }
+    op.end(`追加 ${ok}・すぐ保存したファイル ${nfile}・同じものがあった ${already + dupl}・失敗 ${ng}${addSt.stop ? `・止めたため追加していない ${list.length - seen}` : ''}`);
     addSt.busy = false; addSt.prog = null;
     addSt.msg = `${ok} 件を追加しました${nfile ? `（すぐ保存したファイル ${nfile}）` : ''}${dupl ? `・PikPak に同じタスクがあった ${dupl} 件` : ''}${ng ? `・失敗 ${ng} 件：${errs.slice(0, 3).join(' ／ ')}` : ''}。クラウドダウンロードの分は、完了すると保存先に出ます。`;
     // 追加できたものは一覧と入力欄から外し、終わった画面（結果と次の操作）を出す
@@ -9260,7 +9362,7 @@
     }
     addSorting = true; window.__ppdupStop = false;
     const inDs = (path) => ds.some((d) => path === d.path || String(path).startsWith(d.path + '/'));
-    log('info', `追加した作品を調べて仕分けます：${items.map((x) => x.name).slice(0, 5).join('、')}`);
+    const op = opStart('追加した作品の調べて仕分け', `${items.length} 件：${items.map((x) => x.name).slice(0, 5).join('、')}${items.length > 5 ? ' ほか' : ''}`);
     try {
       // 1. 作品ごとに仕分け（追加したフォルダの中・追加したファイルだけ）
       kitPlan('sort');
@@ -9290,13 +9392,14 @@
           if (n) { status('追加した作品を、販売者ごとに分けています'); const r = await runSeller(false, true); if (r && r.ok) done.push(`販売者ごとに仕分け ${r.ok} 作品`); if (r && r.failed) notes.push(`販売者ごとの仕分けで ${r.failed} 件が移動できませんでした（ログに理由があります）`); }
         }
       }
-    } catch (err) { notes.push(String((err && err.message) || err)); log('error', '追加した作品の仕分けを止めました', String((err && err.message) || err)); }
+    } catch (err) { notes.push(String((err && err.message) || err)); op.note('エラーで止まった', String((err && err.message) || err), 'error'); }
     closeWin(win);
     busy = false; addSorting = false;
     const stopped = !!window.__ppdupStop;
     const title = `${stopped ? '追加した作品の仕分けを途中で止めました' : '追加した作品を調べて仕分けました'}（${fmtDur(Date.now() - t0)}）`;
     lastResult.scan = { omk: true, at: Date.now(), warn: stopped || notes.length > 0, title, done: done.join('・') || '仕分けるものはありませんでした', left: 0, notes };
-    log('info', `${title}：${done.join('・') || 'なし'}${notes.length ? '・' + notes.join('・') : ''}`);
+    if (stopped) opStopAsked('追加した作品の調べて仕分け');
+    op.end(`${done.join('・') || '仕分けたものなし'}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
     if (root.classList.contains('on') && !libSt) setView(back === 'sort' || back === 'seller' ? 'scan' : back);
     status(`${title}：${done.join('・') || '仕分けるものはありませんでした'}${notes.length ? '。' + notes.join('。') : ''}`);
   }
@@ -9570,5 +9673,5 @@
   resumeAfterReload();
   ddStart();
 
-  window.PPDup = { openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
+  window.PPDup = { log, openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
 })();

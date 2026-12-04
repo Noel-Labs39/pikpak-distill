@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.28.1
+// @version      4.28.2
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -177,7 +177,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.28.1'; // @version と合わせて更新する
+  const VER = '4.28.2'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3414,6 +3414,107 @@
     ['整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。', 'Everything is organized. After making changes in PikPak, press "Reload" to update.'],
     ['PikPak の画面などで追加', 'Added in PikPak'], ['保存済み', 'Saved'], ['まだ同期していません', 'Not synced yet'],
     ['オフ（このブラウザにだけ保存）', 'Off (saved in this browser only)'], ['前回は失敗：', 'Last attempt failed: '],
+    // 4.28.2：部分訳で崩れていた、画面によく出る文
+    ["見つかりません（削除・移動された可能性）", "Not found (may have been deleted or moved)"],
+    ["PikPak Distill – Dedupe（クリックでメニュー・ドラッグで移動・右クリックで置き場所）", "PikPak Distill – Dedupe (click for the menu, drag to move, right-click to choose its place)"],
+    ["表示言語を切り替える", "Switch the display language"],
+    ["Dedupe を閉じる", "Close Dedupe"],
+    ["ログイン情報を更新しました。まだ追加していないリンクを入力欄に戻しました。もう一度「追加」を押すと続きから追加します。", "Login refreshed. The links not added yet are back in the box. Press \"Add\" again to continue."],
+    ["PikPak の中身を読み込み直しますか？", "Reload the contents of PikPak?"],
+    ["PikPak で追加・削除・移動したものを反映します。", "Brings in what you added, deleted or moved in PikPak."],
+    ["読み込み中は、移動・削除・名前の変更などの操作ができません", "While loading, you can't move, delete or rename"],
+    ["一覧で動画を選ぶと再生できます", "Pick a video in the list to play it"],
+    ["▶ 再生（動画を選ぶ）", "▶ Play (pick a video)"],
+    ["今の画面の操作をすべて出す", "Show all actions for this screen"],
+    ["同期オン", "Sync on"],
+    ["同期オフ", "Sync off"],
+    ["ログインが必要です", "Please sign in"],
+    ["Dedupe は PikPak のログインをそのまま使います（パスワードは扱いません）", "Dedupe uses your PikPak sign-in as is (it never handles your password)"],
+    ["PikPak の画面でログインしてから、もう一度開いてください", "Sign in on the PikPak screen, then open this again"],
+    ["前回の同期", "Last sync"],
+    ["同期の設定", "Sync settings"],
+    ["PikPak と同期しました", "Synced with PikPak"],
+    ["同期できませんでした（「ログ」で理由を確認できます）", "Couldn't sync (see \"Log\" for the reason)"],
+    ["メニューを開く・閉じる", "Open or close the menu"],
+    ["左のメニューを引き出す（右へドラッグ・押す）", "Pull out the left menu (drag right or press)"],
+    ["表示中", "Showing"],
+    ["削除するファイルにチェックを入れてください", "Check the files to delete"],
+    ["実行するものにチェックを入れてください", "Check what you want to run"],
+    ["容量・解像度・長さがほぼ同じ（大きい方を残す）", "Size, resolution and length are almost the same (keeps the larger one)"],
+    ["不要か分からないファイル", "Files that may or may not be junk"],
+    ["中身が違うかもしれないフォルダ", "Folders whose contents may differ"],
+    ["販売者が分からない作品", "Works with unknown seller"],
+    ["すべて見る", "See all"],
+    ["実行するものはありません", "Nothing to run"],
+    ["不要ファイルをゴミ箱へ", "Move junk files to the trash"],
+    ["重複をゴミ箱へ", "Move duplicates to the trash"],
+    ["仕分け・片付けで止まりました", "Stopped while sorting and tidying up"],
+    ["重複を確認", "Check duplicates"],
+    ["仕分け・移動を確認", "Check sorting and moves"],
+    ["確認済みにする", "Mark as checked"],
+    ["すべてに戻す", "Back to all"],
+    ["この 30 日に追加したものはありません", "Nothing added in the last 30 days"],
+    ["（フォルダが多いほど長くなります）", "(takes longer with more folders)"],
+    ["ホーム全体", "The whole home"],
+    ["削除しています…", "Deleting…"],
+    ["既存のフォルダへ", "To an existing folder"],
+    ["空のフォルダをゴミ箱へ", "Move empty folders to the trash"],
+    ["要確認（このステップでは処理できません）", "Needs checking (this step can't handle it)"],
+    ["このステップはオフです。", "This step is off."],
+    ["フォルダ名を変更", "Rename folder"],
+    ["残すだけ", "Keep only"],
+    ["見た目が近い組は見つかりませんでした。", "No visually similar groups were found."],
+    ["重複の削除", "Delete duplicates"],
+    ["情報はそろっています", "All information is in place"],
+    ["移動するもの", "To move"],
+    ["販売者ごとの仕分けはオフです。", "Sorting by seller is off."],
+    ["表示する作品はありません", "No works to show"],
+    ["確認画面のまま", "Still on the check screen"],
+    ["販売者名の違い", "Seller name differences"],
+    ["いまのフォルダ", "Current folder"],
+    ["違いのある作品はありません", "No works with differences"],
+    ["調べる作品はありません（情報はそろっています）。", "No works to look up (all information is in place)."],
+    ["未調査の作品はありません。", "No works left to look up."],
+    ["出す列（名前はいつも出ます）", "Columns to show (the name is always shown)"],
+    ["幅を元に戻す", "Reset width"],
+    ["関連する作品", "Related works"],
+    ["▶ 2 本を見比べる", "▶ Compare the 2 videos"],
+    ["ダウンロード用リンクがありません", "No download link"],
+    ["次に PikPak を開いたときから、Dedupe を全画面で開きます", "From the next time you open PikPak, Dedupe opens full screen"],
+    ["⏵ 前回の続き", "⏵ Continue from last time"],
+    ["2 本を連動します", "Control the 2 videos together"],
+    ["2 本を別々に操作します", "Control the 2 videos separately"],
+    ["端でスクロールをオフにしました", "Edge scrolling turned off"],
+    ["販売者の調査を一時停止しています（「再開」で続けます）", "Seller lookup is paused (press \"Resume\" to continue)"],
+    ["販売者の調査を再開しました", "Seller lookup resumed"],
+    ["オフ（押したとき）", "Off (when pressed)"],
+    ["常に表示", "Always show"],
+    ["オフ（いつも最初から）", "Off (always from the start)"],
+    ["戻る・進む（→ 長押しで速く再生）", "Back / forward (hold → for fast play)"],
+    ["1 コマ戻る・進む", "One frame back / forward"],
+    ["拡大・縮小・元に戻す（ピンチ・ホイールでも）", "Zoom in / out / reset (pinch or wheel too)"],
+    ["残す・消す候補・スター", "Keep / to delete / star"],
+    ["この一覧を出す・閉じる", "Show or hide this list"],
+    ["簡易プレーヤーの設定", "Quick player settings"],
+    ["★ スターを付けました", "★ Starred"],
+    ["☆ スターを外しました", "☆ Unstarred"],
+    ["🗑 消す候補に入れました", "🗑 Added to the delete candidates"],
+    ["▶ ここから再生", "▶ Play from here"],
+    ["ダウンロード中", "Downloading"],
+    ["▶ 簡易プレーヤーで再生", "▶ Play in the quick player"],
+    ["格納しているフォルダを開く", "Open the containing folder"],
+    ["ゴミ箱を空にしました", "Trash emptied"],
+    ["続けて再生", "Play continuously"],
+    ["変更点", "What's new"],
+    ["解凍パスワードは書き出しませんでした", "Extraction passwords were not exported"],
+    ["読み込める項目がありませんでした", "Nothing could be imported"],
+    ["調査結果と設定を PikPak で同期しますか？", "Sync lookup results and settings through PikPak?"],
+    ["小さいファイル", "Small files"],
+    ["追加したものを見る", "See added items"],
+    ["既定の保存先（My Pack）", "Default save folder (My Pack)"],
+    ["追加した作品の調べて仕分け", "Look up & sort added works"],
+    ["追加した作品", "Added works"],
+    ["ボタンはドラッグでも動かせます", "You can also drag the button to move it"],
     ['ログ（新しい順・最新1000件）', 'Log (newest first, last 1000)'],
     ['すぐ保存', 'Saved instantly'], ['クラウドダウンロード', 'Cloud download'], ['順番待ち', 'Queued'], ['失敗', 'Failed'],
     ['追加できませんでした', "Couldn't add"], ['見つかりません', 'Not found'], ['もう一度追加', 'Add again'],
@@ -3434,6 +3535,10 @@
     [/^販売者名の違い（([\d,]+)）$/, (m, n) => `Seller name differences (${n})`],
     [/^(スターを外す|一覧から外す|候補から外す|ゴミ箱へ|元に戻す|完全に削除)（([\d,]+)）$/, (m, a, n) => `${{ スターを外す: 'Unstar', 一覧から外す: 'Remove from list', 候補から外す: 'Unmark', ゴミ箱へ: 'To trash', 元に戻す: 'Restore', 完全に削除: 'Delete permanently' }[a]} (${n})`],
     [/^追加日の新しい順（読み込んだ範囲：(.+?)）。(.+)$/, (m, a, b) => `Newest first (loaded area: ${a === 'ホーム' ? 'Home' : a}). ${tr(b)}`],
+    [/^「(.+)」が既にあります$/, (m, a) => `"${a}" already exists`],
+    [/^「(.+)」は再生できませんでした(.*)$/s, (m, a, r) => `Couldn't play "${a}"${r ? ' ' + tr(r) : ''}`],
+    [/^「(.+)」の中を中心に確認しています$/, (m, a) => `Checking mainly inside "${a}"`],
+    [/^この ([\d,]+) 日に追加したものはありません$/, (m, n) => `Nothing added in the last ${n} days`],
     [/^この ([\d,]+) 日間に追加したものはありません$/, (m, n) => `Nothing added in the last ${n} days`],
     [/^直近 ([\d,]+) 日$/, (m, n) => `Last ${n} days`],
     [/^(クラウドダウンロード|一部だけ保存|すべて保存)・(.+)$/, (m, a, b) => `${{ クラウドダウンロード: 'Cloud download', 一部だけ保存: 'Saved selected', すべて保存: 'Saved all' }[a]} · ${b}`],
@@ -3483,6 +3588,8 @@
   const EN_COL = { 'c-kind': { フォルダ: 'Folder', ビデオ: 'Video', イメージ: 'Image', 字幕: 'Subtitles' } };
   const HAS_JA = /[\u3040-\u30ff\u4e00-\u9fff\uff01-\uff5e]/;
   const trCache = new Map();
+  // 日本語の言葉（ひらがな・カタカナ・漢字）。記号（・（）「」：など）は含めない
+  const JA_WORD = /[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30fe\u3400-\u9fff]/;
   function tr(t) {
     if (LANG !== 'en' || !t || !HAS_JA.test(t)) return t;
     if (trCache.has(t)) return trCache.get(t);
@@ -3495,6 +3602,9 @@
       for (const [a, b] of EN_UNIT) if (s.includes(a)) s = s.split(a).join(b);
       s = s.replace(/(\d[\d,]*)\s*(?:件|項目)/g, pl('item', 'items')).replace(/(\d[\d,]*)\s*組/g, pl('group', 'groups')).replace(/(\d[\d,]*)\s*作品/g, pl('work', 'works')).replace(/(\d[\d,]*)\s*本/g, pl('file', 'files')).replace(/(\d[\d,]*)\s*秒/g, '$1 s');
       for (const [a, b] of EN) if (s.includes(a)) s = s.split(a).join(b);
+      // 言葉の一部だけを置き換えた結果、まだ日本語が残る（日本語と英語が混ざる）なら、崩れた文を出さずに元の日本語のまま出す
+      // （「」で囲んだ名前は利用者のデータなので、判定に入れない）
+      if (JA_WORD.test(s.replace(/「[^」]*」|『[^』]*』/g, ''))) { if (trCache.size > 5000) trCache.clear(); trCache.set(t, t); return t; }
     }
     s = s.replace(/（/g, ' (').replace(/）/g, ')').replace(/：/g, ': ').replace(/。/g, '. ').replace(/、/g, ', ').replace(/・/g, ' · ').replace(/／/g, ' / ').replace(/[「」]/g, '"').replace(/？/g, '?').replace(/＝/g, ' = ')
       .replace(/ {2,}/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').replace(/(^|[^\d.,])1 (item|file|group|work)s\b/g, '$11 $2');
@@ -9724,5 +9834,5 @@
   resumeAfterReload();
   ddStart();
 
-  window.PPDup = { log, openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
+  window.PPDup = { log, tr, openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
 })();

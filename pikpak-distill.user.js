@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.29.0
+// @version      4.30.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -178,7 +178,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.29.0'; // @version と合わせて更新する
+  const VER = '4.30.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3617,6 +3617,13 @@
     ['追加できませんでした', "Couldn't add"], ['見つかりません', 'Not found'], ['もう一度追加', 'Add again'],
     ['保存先に見当たりません（削除・移動した可能性があります）', 'Not in the save folder (it may have been deleted or moved)'],
     ['このリンクを、リンク追加の画面にもう一度入れます', 'Put this link into the add-links screen again'],
+    // おまかせの周回・iPhone／iPad・実行の前の確認（4.30）
+    ['販売者を調べるのはパソコンで（同期でこの端末にも反映されます）', 'Look up sellers on a computer (the results sync to this device)'],
+    ['別の端末などで PikPak が変わっていたため、先に読み込み直します', 'PikPak was changed elsewhere (another device, etc.), so reloading first'],
+    ['PikPak の今の状態を確かめています…', 'Checking the current state in PikPak…'],
+    ['My Pack に戻したものは、もう一周して仕分けます。', 'Anything moved back to My Pack is sorted again in another round. '],
+    ['My Pack に戻したものはもう一周', 'another round for what went back to My Pack'],
+    ['品番が複数', 'Several work IDs'], ['中に別の作品', 'Other works inside'], ['販売者が見つからない', 'Seller not found'],
   ];
   // 数や名前が入る言い回し（k：前後の空白を除いた文。全体に合うときだけ使う）
   const EN_RE = [
@@ -3649,6 +3656,11 @@
     [/^最後に同期：(.+)$/, (m, a) => `Last synced: ${tr(a)}`],
     [/^ダウンロード中 (\d+)%$/, (m, n) => `Downloading ${n}%`],
     [/^([\d,]+) 項目・空$/, (m, n) => `${enN(n, '項目')} · empty`],
+    // おまかせの周回（4.30）
+    [/^My Pack に残ったもの ([\d,]+) 件（次の整理でもう一度仕分けます）：(.+)$/, (m, n, b) => `Left in My Pack: ${enN(n, '件')} (sorted again next time): ${b.split('・').map((x) => { const r = x.match(/^(.+) ([\d,]+)$/); return r ? `${tr(r[1])} ${r[2]}` : tr(x); }).join(' · ')}`],
+    [/^My Pack に戻して仕分け直した ([\d,]+) 作品$/, (m, n) => `Moved back to My Pack and sorted again: ${enN(n, '作品')}`],
+    [/^([\d]+) 周目：(.+)$/, (m, n, t) => `Round ${n}: ${tr(t)}`],
+    [/^(.+?)（([\d]+) 周・(.+)）$/, (m, a, n, d) => `${tr(a)} (${n} rounds, ${d.replace(/([\d]+) 時間/g, '$1 h').replace(/([\d]+) 分/g, '$1 min').replace(/([\d]+) 秒/g, '$1 s')})`],
   ];
   // ---------- 表示言語（日本語／英語） ----------
   // 画面はすべて日本語で組み立て、英語のときは表示の直前に置き換える（ファイル名・フォルダ名は置き換えない）
@@ -4466,6 +4478,7 @@
   // 次にやること（上から順に最初のもの）
   function opNext(P, nrv, total, staleH) {
     if (staleH >= 24) return { cls: 'warn', ic: OI_SCAN, t: `前回の読み込みから ${staleH >= 48 ? Math.floor(staleH / 24) + ' 日' : staleH + ' 時間'}たっています`, d: 'PikPak で追加・削除したものを反映します。読むだけで、ファイルは何も変更しません。', b: '<button class="pri" data-a="rescan">読み込み直す</button>' };
+    if (P.pend && IS_IOS) return { ic: OP_TILE.seller[1], t: `販売者がまだ分からない作品が ${P.pend} 件あります`, d: LOOKUP_PC, b: '' };
     if (P.pend) return { ic: OP_TILE.seller[1], t: `販売者がまだ分からない作品が ${P.pend} 件あります`, d: '調べるだけで、フォルダは動かしません。調べた結果は記録するので、次からは待ちません。', b: `<button class="pri" data-a="oplookup">販売者を調べる（${P.pend} 件）</button>` };
     if (nrv) return { cls: 'warn', ic: OI_ALERT, t: `確かめてほしいものが ${nrv} 件あります`, d: '中身が違うかもしれないものです。自動では消さず、名前も変えません。', b: '<button class="pri" data-a="opreview">確かめる</button>' };
     if (total) return { ic: OI_GO, t: `整理できるものが ${total} 件あります`, d: '下の絵で、入れるもの・外すものを選べます。消すものは PikPak のゴミ箱へ移します（戻せます）。', b: `<button class="pri" data-a="onepass"${busy ? ' disabled' : ''}>まとめて実行（${total}）</button>` };
@@ -4499,16 +4512,55 @@
     return { top, bar };
   }
   let oneRunning = false;
+  // 別の端末（iPad など）で PikPak を変えたあと、古い読み込み結果のまま動かさないよう、実行の前に数件だけ PikPak に今の状態を聞く（4.29.1）
+  //   ・これから動かす・消すものを中心に最大 8 件。消えた・ゴミ箱にある・別の場所に移った・名前が変わったものが 1 件でもあれば、変わったと返す
+  //   ・通信の失敗は「変わっていない」として扱う（ログイン切れだけは投げる）
+  const FRESH_N = 8, FRESH_PLAN = 5;
+  async function scanChanged() {
+    if (!hasScan()) return '';
+    const pick = (arr, n) => { const a = [...new Set(arr)]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, n); };
+    const plan = [];
+    if (junkEnabled()) plan.push(...buildJunkPlan(files, folders).filter((x) => x.level === 'del').map((x) => x.id));
+    plan.push(...smartDup().auto.map((x) => x.del.id));
+    if (sellerEnabled()) plan.push(...buildSellerPlan(folders).filter((x) => x.kind !== 'pending').map((x) => x.id));
+    const ids = pick(plan, FRESH_PLAN);
+    const rest = pick([...workFiles().map((f) => f.id), ...folders.filter((d) => !d.isRoot).map((d) => d.id)].filter((id) => !ids.includes(id)), FRESH_N - ids.length);
+    const pn = (x) => (!x || x === 'root' ? '' : String(x));
+    const one = async (id) => {
+      const it = files.find((f) => f.id === id) || folders.find((d) => d.id === id); if (!it) return '';
+      try {
+        const g = await apiGet(id);
+        if (!g || g.trashed) return `ゴミ箱にある：${it.name}`;
+        if (g.parent_id !== undefined && pn(g.parent_id) !== pn(it.parentId)) return `別の場所に移った：${it.name}`;
+        if (g.name && g.name !== it.name) return `名前が変わった：${it.name}`;
+        return '';
+      } catch (e) { if (e && e.session) throw e; return e && e.gone ? `見つからない：${it.name}` : ''; }
+    };
+    const r = await Promise.all([...ids, ...rest].map(one));
+    return r.filter(Boolean).join(' ／ ');
+  }
+  // 実行の前に確かめて、変わっていれば読み込み直す。読み込めなかったときは null
+  async function freshBefore(kind) {
+    status('PikPak の今の状態を確かめています…');
+    let why = '';
+    try { why = await scanChanged(); } catch (e) { handleErr(e, view); return null; }
+    if (!why) return '';
+    log('info', `${kind}：別の端末などで PikPak が変わっていたため、先に読み込み直します`, why);
+    status('別の端末などで PikPak が変わっていたため、先に読み込み直します');
+    await runScan();
+    return hasScan() ? why : null;
+  }
   // o.quiet：確認を出さず、終わっても画面を切り替えない（おまかせから使う）。o.only：この中のものだけ実行する
   async function runOnePass(o = {}) {
     if (busy || oneRunning || !ensureSession(view)) return null;
     const want = (k) => !opOff.has(k) && (!o.only || o.only.includes(k));
+    if (!o.quiet) { oneRunning = true; const fr = await freshBefore('まとめて実行'); oneRunning = false; if (fr === null) return null; }
     const P = onePlan();
     const sum = P.auto.filter((x) => x[2] && want(x[0])).map(([, t, n, u]) => `・${t}：${n} ${u}`).join('\n');
     if (!sum) { if (!o.quiet) status('実行するものはありません'); return { done: [] }; }
     if (!o.quiet && !confirm(tr('次の順番でまとめて実行します。消すものは PikPak のゴミ箱へ移します（戻せます）。\n\n') + sum.split('\n').map(tr).join('\n') + tr('\n\nよろしいですか？'))) return null;
     oneRunning = true; window.__ppdupStop = false;
-    const done = [], fails = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 };
+    const done = [], fails = []; const t0 = Date.now(); const reflow = { back: 0, merged: 0 }; let kept = 0;
     const step = (t) => { status(`まとめて実行：${t}`); op.progress(`「${t}」の途中・終わったもの：${done.join('・') || 'なし'}`); };
     const op = opStart(o.quiet ? 'まとめて実行（おまかせの中）' : 'まとめて実行', sum.replace(/\n/g, ' ').replace(/^・/, ''));
     try {
@@ -4534,7 +4586,7 @@
       for (const v of ['sort', 'seller', 'name', 'ren', 'clean']) {
         if (window.__ppdupStop) break;
         if (!want(v)) continue;
-        if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } if (rr && rr.ok) done.push(`販売者ごとに仕分け ${rr.ok} 作品`); if (rr && rr.failed) fails.push(`販売者ごとに仕分け ${rr.failed} 件`); continue; }
+        if (v === 'seller') { if (!sellerEnabled()) continue; selPlan = buildSellerPlan(folders); if (o.keepPend) { kept = pendKept(); if (kept) log('info', `販売者ごとに仕分け：未調査の ${kept} 作品は動かさずに残しました`, '調べてから仕分けます'); } const n = selPlan.filter((x) => (x.kind !== 'pending' || (toMyPack(x) && !o.keepPend)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length; if (!n) continue; step('販売者ごとに仕分け'); const rr = await runSeller(false, true, { keepPend: o.keepPend }); if (rr) { reflow.back += rr.back; reflow.merged += rr.merged; } if (rr && rr.ok) done.push(`販売者ごとに仕分け ${rr.ok} 作品`); if (rr && rr.failed) fails.push(`販売者ごとに仕分け ${rr.failed} 件`); continue; }
         if (!stepOn(v)) continue;
         kitPlan(v); if (v === 'name') hold.forEach((id) => kitSetOff('name', id, true));
         const n = kitTargets(v).length; if (!n) continue;
@@ -4543,7 +4595,7 @@
     } catch (err) { if (!err.session) op.fail(err.message || String(err)); busy = false; oneRunning = false; handleErr(err, view, 'まとめて実行を止めました：' + (err.message || err)); return { done, error: true }; }
     busy = false; oneRunning = false;
     op.end(`${done.join('・') || '実行したものなし'}${fails.length ? '・失敗：' + fails.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
-    if (o.quiet) return { done, fails, reflow };
+    if (o.quiet) return { done, fails, reflow, kept };
     const msg = `${window.__ppdupStop ? '途中で止めました' : 'まとめて実行しました'}（${fmtDur(Date.now() - t0)}）：${done.join(' ・ ') || '実行したものはありません'}${fails.length ? `。失敗：${fails.join(' ・ ')}` : ''}`;
     log('info', msg);
     view = 'scan'; mode = 'flow'; setView('scan'); renderNav(); status(msg + '。失敗があれば各ステップの「失敗」タブに理由があります');
@@ -4558,6 +4610,7 @@
   const LS_OMKASK = 'ppdup:omkask:v1';
   const OMK_STALE = 3600e3;
   const OMK_N = 5;
+  const OMK_ROUNDS = 2; // My Pack へ戻したものがあるときの周回の上限
   let omkRunning = false;
   const OI_SEARCH = OI('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>');
   function omkPlan() {
@@ -4567,9 +4620,12 @@
     return {
       P, pre,
       stale: !meta || Date.now() - meta.at >= OMK_STALE,
-      pend: sellerEnabled() && want('seller') ? P.pend : 0,
+      pend: sellerEnabled() && want('seller') && !IS_IOS ? P.pend : 0,
+      // My Pack へ戻すもの（2 周目で調べるためにウィンドウを開いておく）
+      back: sellerEnabled() && want('seller') && !IS_IOS ? (buildSellerPlan(folders).filter((x) => toMyPack(x) && sellerChecked(x)).length) : 0,
+      iosPend: sellerEnabled() && want('seller') && IS_IOS ? P.pend : 0,
       seller: want('seller'), clean: want('clean'),
-      review: P.sd.review.length + P.junkReview + P.unknown,
+      review: P.sd.review.length + P.junkReview,
     };
   }
   function omkButtonHtml() {
@@ -4577,7 +4633,7 @@
   }
   function omkResHtml() {
     const r = lastResult.scan; if (!r || !r.omk) return '';
-    return `<div class="st-res omk-res${r.warn ? ' warn' : ''}" role="status" data-r="omkres"><span class="ic">${r.warn ? OI_ALERT : OI_OK}</span><span class="tx"><b>${esc(r.title)}</b><small>${esc(r.done)}</small>${r.notes.map((x) => `<small>${esc(x)}</small>`).join('')}${r.left ? `<small class="lf">確かめてほしいもの ${r.left} 件が残っています</small>` : ''}</span>${r.left ? '<button class="omk-go" data-a="opreview">確かめる</button>' : ''}<button data-a="resclose" title="閉じる" aria-label="閉じる">${IC.x}</button></div>`;
+    return `<div class="st-res omk-res${r.warn ? ' warn' : ''}" role="status" data-r="omkres"><span class="ic">${r.warn ? OI_ALERT : OI_OK}</span><span class="tx"><b>${esc(r.title)}</b><small>${esc(r.done)}</small>${r.notes.map((x) => `<small>${esc(x)}</small>`).join('')}${r.rest ? `<small class="lf">${esc(r.rest)}</small>` : ''}${r.left ? `<small class="lf">確かめてほしいもの ${r.left} 件が残っています</small>` : ''}</span>${r.left ? '<button class="omk-go" data-a="opreview">確かめる</button>' : ''}<button data-a="resclose" title="閉じる" aria-label="閉じる">${IC.x}</button></div>`;
   }
   function askOmakase() {
     if (busy || omkRunning || document.getElementById('pd-dlg')) return;
@@ -4596,7 +4652,7 @@
     d.innerHTML = `<div class="box omk-box" role="dialog" aria-label="おまかせで全部整理" style="width:min(640px,94vw)"><h3>おまかせで全部整理</h3>
       <div class="omk-flow">${flow}</div>
       ${S.review ? `<div class="omk-rv">${OI_ALERT}<span>確かめてほしいもの ${S.review} 件は、手を付けずにあとに残します</span></div>` : ''}
-      <div class="note omk-note">消すものはすべて PikPak のゴミ箱へ移します（戻せます）。${S.pend ? '販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。' : ''}途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。</div>
+      <div class="note omk-note">消すものはすべて PikPak のゴミ箱へ移します（戻せます）。${S.pend ? '販売者を調べるときは小さなウィンドウを 1 つ開き、画面の後ろで進めます。年齢確認などの確認画面が出たときだけ前に出すので、ご自身で済ませてください。' : ''}${S.iosPend ? LOOKUP_PC + '。' : ''}My Pack に戻したものは、もう一周して仕分けます。途中でほかの画面を見ていても大丈夫です。下の「中断」でいつでも止められます。</div>
       <label class="omk-ask"><input type="checkbox" data-omkask> 次から聞かない</label>
       <div class="acts"><button data-no>やめる</button><button data-go style="background:#306fff;border-color:#306fff;color:#fff;font-weight:700">始める</button></div></div>`;
     const close = () => { d.remove(); document.removeEventListener('keydown', onKey, true); };
@@ -4612,57 +4668,83 @@
   }
   async function runOmakase(S) {
     if (busy || omkRunning || !ensureSession(view)) return;
-    // ボタンを押した直後にだけ、ウィンドウを開ける
+    // ボタンを押した直後にだけ、ウィンドウを開ける（2 周目でも使い回すので、My Pack へ戻すものがあるときも開く）
     let win = null;
-    if (S.pend) { win = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); if (win) parkWin(win); }
+    if (S.pend || S.back) { win = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); if (win) parkWin(win); }
     omkRunning = true; window.__ppdupStop = false;
     const t0 = Date.now(), done = [], notes = [];
     const stopped = () => !!window.__ppdupStop;
-    const op = opStart('おまかせ', [S.stale ? '読み込み直す' : '', '自動で済むもの', S.pend ? '販売者を調べる' : '', '販売者ごとに仕分け・片付け'].filter(Boolean).join(' → '));
-    const phase = (i, t) => { omk = { i, n: OMK_N }; status(t, 0); renderNav(); op.progress(`${i}/${OMK_N}「${t}」の途中・終わったもの：${done.join('・') || 'なし'}`); };
+    const op = opStart('おまかせ', [S.stale ? '読み込み直す' : '', '自動で済むもの', S.pend ? '販売者を調べる' : '', '販売者ごとに仕分け・片付け', 'My Pack に戻したものはもう一周'].filter(Boolean).join(' → '));
+    let round = 1, backAll = 0, moved = false;
+    const phase = (i, t) => { omk = { i, n: OMK_N, round }; status(round > 1 ? `${round} 周目：${t}` : t, 0); renderNav(); op.progress(`${round} 周目 ${i}/${OMK_N}「${t}」の途中・終わったもの：${done.join('・') || 'なし'}`); };
+    const addDone = (r) => { if (r && r.done.length) { done.push(...r.done); moved = true; } if (r && r.fails && r.fails.length) notes.push('失敗：' + r.fails.join('・') + '（各ステップの「失敗」タブに理由があります）'); };
     try {
-      // 1. 読み込み直す（前回から 1 時間以上たっているときだけ）
-      if (S.stale && !stopped()) { phase(1, '読み込み直しています'); await runScan(); if (!hasScan()) throw new Error('読み込みができませんでした'); done.push('読み込み'); }
-      // 2. 自動で済むもの（販売者ごと・片付けは、販売者を調べてから）
-      if (!stopped()) {
-        phase(2, '自動で済むものを実行しています');
-        const r = await runOnePass({ quiet: true, only: ['junk', 'dup', 'sort', 'name', 'ren'] });
-        if (r && r.error) throw new Error('まとめて実行で止まりました');
-        if (r && r.done.length) done.push(...r.done); if (r && r.fails && r.fails.length) notes.push('失敗：' + r.fails.join('・') + '（各ステップの「失敗」タブに理由があります）');
+      // 0. 別の端末で PikPak が変わっていないか、数件だけ確かめる（変わっていれば読み込み直す）
+      if (!S.stale && !stopped()) {
+        status('PikPak の今の状態を確かめています…');
+        const why = await scanChanged();
+        if (why) { S.stale = true; log('info', 'おまかせ：別の端末などで PikPak が変わっていたため、先に読み込み直します', why); }
       }
-      // 3. 販売者を調べる
-      if (!stopped() && sellerEnabled() && !opOff.has('seller')) {
-        phase(3, '販売者を調べています');
-        selPlan = buildSellerPlan(folders);
-        const need = selPlan.some((p) => p.kind === 'pending');
-        if (need && !win) notes.push('販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）');
-        else if (need) {
-          const r = await runSellerLookup(undefined, { win, quiet: true }); win = null;
-          if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`);
-          if (r && r.stop) notes.push(r.stop);
+      for (; round <= OMK_ROUNDS; round++) {
+        // 1. 読み込み直す（1 周目は 1 時間以上たっているとき・変わっていたときだけ。2 周目は必ず）
+        if ((round > 1 || S.stale) && !stopped()) { phase(1, '読み込み直しています'); await runScan(); if (!hasScan()) throw new Error('読み込みができませんでした'); if (round === 1) done.push('読み込み'); }
+        // 2. 自動で済むもの（販売者ごと・片付けは、販売者を調べてから）
+        if (!stopped()) {
+          phase(2, '自動で済むものを実行しています');
+          const r = await runOnePass({ quiet: true, only: ['junk', 'dup', 'sort', 'name', 'ren'] });
+          if (r && r.error) throw new Error('まとめて実行で止まりました');
+          addDone(r);
         }
+        // 3. 販売者を調べる（iPhone・iPad では飛ばす）
+        if (!stopped() && sellerEnabled() && !opOff.has('seller')) {
+          phase(3, '販売者を調べています');
+          selPlan = buildSellerPlan(folders);
+          const need = selPlan.some((p) => p.kind === 'pending');
+          if (need && IS_IOS) { const t = lookupPcNote('販売者を調べる（おまかせ）'); if (!notes.includes(t)) notes.push(t); }
+          else if (need && !win) { const t = '販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）'; if (!notes.includes(t)) notes.push(t); }
+          else if (need) {
+            const r = await runSellerLookup(undefined, { win, quiet: true, keepWin: true }); win = r && r.win || null;
+            if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`);
+            if (r && r.stop) notes.push(r.stop);
+          }
+        }
+        // 4. 販売者ごとに仕分け・片付け（調べていない作品は動かさない）
+        let back = 0;
+        if (!stopped()) {
+          phase(4, '販売者ごとに仕分け・片付けをしています');
+          const r = await runOnePass({ quiet: true, only: ['seller', 'clean'], keepPend: true });
+          if (r && r.error) throw new Error('仕分け・片付けで止まりました');
+          addDone(r);
+          back = r && r.reflow ? r.reflow.back + r.reflow.merged : 0;
+        }
+        // My Pack へ戻したもの・まとめたものがあれば、もう一周して仕分け直す
+        if (!back || stopped()) break;
+        backAll += back;
+        if (round >= OMK_ROUNDS) { op.note('周回の上限', `${OMK_ROUNDS} 周したため、残りは次の整理で仕分けます`); break; }
+        log('info', `おまかせ：My Pack に戻した ${back} 作品を、もう一度仕分けます（${round + 1} 周目）`);
+        op.note(`${round} 周目で My Pack に戻した`, `${back} 作品 → ${round + 1} 周目へ`);
       }
+      if (round > OMK_ROUNDS) round = OMK_ROUNDS;
       if (win) { try { win.close(); } catch (e) { /* 無視 */ } win = null; }
-      // 4. 販売者ごとに仕分け・片付け
-      if (!stopped()) {
-        phase(4, '販売者ごとに仕分け・片付けをしています');
-        const r = await runOnePass({ quiet: true, only: ['seller', 'clean'] });
-        if (r && r.error) throw new Error('仕分け・片付けで止まりました');
-        if (r && r.done.length) done.push(...r.done); if (r && r.fails && r.fails.length) notes.push('失敗：' + r.fails.join('・') + '（各ステップの「失敗」タブに理由があります）');
-      }
       // 5. 読み込み直して確かめる（何か動かしたときだけ）
-      if (!stopped() && done.some((x) => x !== '読み込み')) { phase(5, '読み込み直して確かめています'); await runScan(); }
+      if (!stopped() && moved) { phase(5, '読み込み直して確かめています'); await runScan(); }
     } catch (err) {
       notes.push(String(err && err.message || err));
       op.note('エラーで止まった', String(err && err.message || err), 'error');
     }
     if (win) { try { win.close(); } catch (e) { /* 無視 */ } }
     omk = null; omkRunning = false; busy = false;
+    if (backAll) done.push(`My Pack に戻して仕分け直した ${backAll} 作品`);
+    { const d = sumDone(done); done.length = 0; done.push(...d); }
     const left = hasScan() ? omkPlan().review : 0;
-    const msg = `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）：${done.join('・') || '実行したものはありません'}${left ? `。確かめてほしいもの ${left} 件が残っています` : ''}${notes.length ? '。' + notes.join('。') : ''}`;
-    op.end(`${done.join('・') || '実行したものなし'}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
+    const rest = hasScan() ? sellerRest() : null;
+    const rt = restText(rest);
+    if (rt) log('info', `おまかせ：${rt}`);
+    const title = `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${round > 1 ? `${round} 周・` : ''}${fmtDur(Date.now() - t0)}）`;
+    const msg = `${title}：${done.join('・') || '実行したものはありません'}${rt ? '。' + rt : ''}${left ? `。確かめてほしいもの ${left} 件が残っています` : ''}${notes.length ? '。' + notes.join('。') : ''}`;
+    op.end(`${round} 周・${done.join('・') || '実行したものなし'}${rt ? '・' + rt : ''}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
     // 終わったことが分かるよう、ホームのいちばん上に結果を残す（閉じるまで出したまま）
-    lastResult.scan = { omk: true, at: Date.now(), stop: stopped(), warn: stopped() || notes.length > 0, title: `${stopped() ? 'おまかせを途中で止めました' : 'おまかせが終わりました'}（${fmtDur(Date.now() - t0)}）`, done: done.join('・') || '実行したものはありません', left, notes };
+    lastResult.scan = { omk: true, at: Date.now(), stop: stopped(), warn: stopped() || notes.length > 0 || !!rt, title, done: done.join('・') || '実行したものはありません', left, rest: rt, notes };
     if (!libSt) setView('scan'); else renderNav();
     status(msg);
   }
@@ -5274,6 +5356,25 @@
   const sellerSel = new Map(); // 作品フォルダ → チェック（未記録は seller だけチェックあり）
   // 再調査の対象（入れ子・販売者違い・販売者が判明・仕分け済みの中の未調査）は、いったん My Pack へ戻して 1 から振り分け直す
   const toMyPack = (p) => ['nest', 'wrong', 'found', 'pend'].includes(p.fix);
+  // iPhone・iPad では調べる先のサイトが別のタブで開き、PikPak の画面に戻るまで止まってしまうため、調べるのはパソコンに任せる（4.29.1）
+  //   iPadOS は「Mac」と名乗るため、指で触れる画面かどうかも見る
+  const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const LOOKUP_PC = '販売者を調べるのはパソコンで（同期でこの端末にも反映されます）';
+  // 未調査で、調べるために My Pack へ戻すことになっている作品の数
+  const pendKept = () => selPlan.filter((p) => p.kind === 'pending' && toMyPack(p) && sellerChecked(p)).length;
+  // 仕分けられずに残っている作品（販売者別の外）を、理由ごとに数える（おまかせ・追加の結果に出す）
+  const REST_LABEL = { multi: '品番が複数', inner: '中に別の作品', notfound: '販売者が見つからない', pending: '未調査' };
+  function sellerRest(keep) {
+    if (!sellerEnabled() || !hasScan()) return null;
+    const ps = buildSellerPlan(folders).filter((x) => !x.fix && ['pending', 'unknown', 'review'].includes(x.kind) && (!keep || keep(x)));
+    const by = { multi: 0, inner: 0, notfound: 0, pending: 0 };
+    ps.forEach((x) => { if (x.kind === 'pending') by.pending++; else if (x.kind === 'review') by[x.why === 'inner' ? 'inner' : 'multi']++; else by.notfound++; });
+    return { n: ps.length, by };
+  }
+  const restText = (r) => (r && r.n ? `My Pack に残ったもの ${r.n} 件（次の整理でもう一度仕分けます）：${Object.keys(REST_LABEL).filter((k) => r.by[k]).map((k) => `${REST_LABEL[k]} ${r.by[k]}`).join('・')}` : '');
+  // 周回で同じ名前が並ばないよう、「仕分け 1 作品」「仕分け 2 作品」を「仕分け 3 作品」にまとめる
+  const sumDone = (a) => { const m = new Map(), out = []; a.forEach((x) => { const r = String(x).match(/^(.+?) (\d+) ([^\s（]+)$/); if (!r) { out.push(x); return; } const k = r[1] + '|' + r[3]; if (m.has(k)) m.get(k).n += +r[2]; else { const o = { l: r[1], n: +r[2], u: r[3] }; m.set(k, o); out.push(o); } }); return out.map((o) => (typeof o === 'string' ? o : `${o.l} ${o.n} ${o.u}`)); };
+  const lookupPcNote = (what) => { log('info', `${what}：iPhone・iPad のため調べるのは飛ばしました`, LOOKUP_PC); return LOOKUP_PC; };
   const sellerChecked = (p) => ((p.kind === 'pending' && !toMyPack(p)) || (p.kind === 'dupw' && !p.merge) ? false : sellerSel.has(p.id) ? sellerSel.get(p.id) : (p.fix === 'nest' || p.kind === 'dupw' || (p.kind === 'seller' && !p.fix)));
   const SELLER_KIND = { seller: '決まった', unknown: '販売者不明', review: '要確認', pending: '未調査' };
   let sellerFilter = 'all'; // 絞り込みのタブ
@@ -5668,12 +5769,18 @@
   }
   // o.win：先に開いておいた小さなウィンドウ（おまかせ）。o.quiet：終わっても画面を切り替えず、結果を返す
   async function runSellerLookup(mode, o = {}) {
+    if (IS_IOS) {
+      if (o.win) try { o.win.close(); } catch (e) { /* 無視 */ }
+      const why = lookupPcNote(mode === 'missing' || mode === 'all' ? '作品の情報を調べる' : o.quiet ? '販売者を調べる（おまかせ・追加の中）' : '販売者を調べる');
+      if (!o.quiet) { status(why); return null; }
+      return { done: 0, ok: 0, miss: 0, stop: why, skip: true };
+    }
     if (busy) { if (o.win) try { o.win.close(); } catch (e) { /* 無視 */ } return null; }
     const info = mode === 'missing' || mode === 'all';
     const keys = []; const seen = new Set();
     if (info) keys.push(...infoTargets(mode));
     else selPlan.filter((p) => p.kind === 'pending').forEach((p) => p.keys.forEach((k) => { if (k.kind !== 'brand' && !sellerDb[k.key] && !seen.has(k.key)) { seen.add(k.key); keys.push(k); } }));
-    if (!keys.length) { if (o.win) try { o.win.close(); } catch (e) { /* 無視 */ } if (!o.quiet) status(info ? '調べる作品はありません（情報はそろっています）。' : '未調査の作品はありません。'); return { done: 0, ok: 0, miss: 0, stop: '' }; }
+    if (!keys.length) { if (o.win && !o.keepWin) try { o.win.close(); } catch (e) { /* 無視 */ } if (!o.quiet) status(info ? '調べる作品はありません（情報はそろっています）。' : '未調査の作品はありません。'); return { done: 0, ok: 0, miss: 0, stop: '', win: o.keepWin ? o.win : null }; }
     if (info && !window.confirm(`作品の情報（出演者・タイトル・タグ・配信日・収録時間・サイトごとの販売者名）を ${keys.length} 作品分調べます。\n\n・FC2 は fd2ppv.cc を開き、足りない情報があるときだけ fc2cmadb.com も開きます。ABC-123 の形は FANZA を開きます\n・目安：約 ${Math.max(1, Math.round(keys.length * (sellerCfg().interval + 6) * 1.6 / 60))} 分（確認画面が出るとさらにかかります）。途中で一時停止・中断できます\n・記録済みの販売者は変えません（違いは「販売者名の違い」で確かめられます）。手入力した出演者名も上書きしません\n\n始めますか？`)) return;
     // ポップアップを止められないよう、押した直後に開く
     let win = o.win || window.open('about:blank', 'ppdup-lookup', 'width=560,height=720');
@@ -5719,10 +5826,10 @@
       else refreshSellerChrome();
       await sleep(cfg.interval * 1000);
     }
-    try { win.close(); } catch (e) { /* 無視 */ }
+    if (!o.keepWin || stop) { try { win.close(); } catch (e) { /* 無視 */ } }
     lookupSt.on = false;
     { const sum = `${done} 件（分かった ${ok}・分からなかった ${miss}）${stop ? '・' + stop : ''}`; if (stop && stop !== '中断しました') op.note('止まった', stop, 'warn'); op.end(sum); }
-    if (o.quiet) { busy = false; sellerAck = false; log('info', `販売者を調べた（おまかせ）：${done} 件（判明 ${ok}・不明 ${miss}）${stop ? '・' + stop : ''}`); return { done, ok, miss, stop }; }
+    if (o.quiet) { busy = false; sellerAck = false; log('info', `販売者を調べた（おまかせ）：${done} 件（判明 ${ok}・不明 ${miss}）${stop ? '・' + stop : ''}`); return { done, ok, miss, stop, win: o.keepWin && !stop ? win : null }; }
     busy = false; sellerAck = false; setView('seller');
     if (info) {
       const nd = sellerDiffs().length;
@@ -5734,9 +5841,10 @@
     log('info', `販売者を調べた：${done} 件（判明 ${ok}・不明 ${miss}）${stop ? '・' + stop : ''}`);
   }
   // ---- 移動 ----
-  async function runSeller(onlyFirst, quiet) {
+  // o.keepPend：未調査の作品（調べるために My Pack へ戻すもの）は動かさない（おまかせ・追加の中で、調べられなかったとき）
+  async function runSeller(onlyFirst, quiet, o = {}) {
     // 深いフォルダから先に動かす（入れ子の作品を外へ出してから外側を動かすため）
-    const targets = selPlan.filter((p) => (p.kind !== 'pending' || toMyPack(p)) && (p.kind !== 'dupw' || p.merge) && sellerChecked(p)).sort((a, b) => (b.depth || 0) - (a.depth || 0)).slice(0, onlyFirst ? 1 : undefined);
+    const targets = selPlan.filter((p) => (p.kind !== 'pending' || (toMyPack(p) && !o.keepPend)) && (p.kind !== 'dupw' || p.merge) && sellerChecked(p)).sort((a, b) => (b.depth || 0) - (a.depth || 0)).slice(0, onlyFirst ? 1 : undefined);
     if (!targets.length) { status('チェックの入った作品がありません'); return; }
     if (!ensureSession('seller')) return;
     const cfg = sellerCfg();
@@ -6298,6 +6406,7 @@
   // 1 作品だけ調べる（作品情報の「調べる」）。ポップアップを止められないよう、押した直後にウィンドウを開く
   function lookupOne(k, onDone) {
     if (lookupSt.on) { status('いま販売者を一括で調べています。終わってからもう一度押してください。'); return; }
+    if (IS_IOS) { status(lookupPcNote(`作品の情報を調べる：${k.label}`)); return; }
     const w0 = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720');
     if (!w0) { status('小さなウィンドウを開けませんでした。ブラウザのアドレスバーで、このサイトのポップアップを許可してから、もう一度押してください。'); return; }
     (async () => {
@@ -9642,9 +9751,10 @@
   //   ・仕分けるのは追加したものだけ（作品ごと → 販売者を調べる → 販売者ごと）。ほかの作品には手を付けない
   const LS_ADDSORT = 'ppdup:addsort:v1';
   const addSortOn = () => lsGet(LS_ADDSORT) !== '0';
-  const openLookupWin = () => { let w = null; try { w = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); } catch (e) { w = null; } if (w) parkWin(w); return w; };
+  const openLookupWin = () => { let w = null; if (IS_IOS) return null; try { w = window.open('about:blank', 'ppdup-lookup', 'width=560,height=720'); } catch (e) { w = null; } if (w) parkWin(w); return w; };
   const closeWin = (w) => { if (w) try { w.close(); } catch (e) { /* 無視 */ } };
   let addSorting = false;
+  const ADD_ROUNDS = 2; // My Pack へ戻したものがあるときの周回の上限
   // items：[{ id, kind: 'folder' | 'file', name }]（読み込んだ一覧に入っているもの）
   async function sortAdded(items, win) {
     if (addSorting || busy) { closeWin(win); return; }
@@ -9659,46 +9769,69 @@
     }
     addSorting = true; window.__ppdupStop = false;
     const inDs = (path) => ds.some((d) => path === d.path || String(path).startsWith(d.path + '/'));
+    // 追加したものの範囲（id で覚える。My Pack へ戻して場所が変わっても追える）
+    const scopeIds = new Set([...ds.map((d) => d.id), ...folders.filter((d) => inDs(d.path)).map((d) => d.id)]);
+    const grow = () => {
+      fids.forEach((id) => { const f = files.find((x) => x.id === id); if (f && f.parentId && f.parentId !== 'root' && f.parentId !== ((folders.find((d) => d.isRoot) || {}).id)) scopeIds.add(f.parentId); });
+      folders.forEach((d) => { if (!d.isRoot && (d.trail || []).slice(0, -1).some((id) => scopeIds.has(id)) && !scopeIds.has(d.id)) scopeIds.add(d.id); });
+    };
+    const mineP = (p) => scopeIds.has(p.id);
+    let round = 1, backAll = 0;
     const op = opStart('追加した作品の調べて仕分け', `${items.length} 件：${items.map((x) => x.name).slice(0, 5).join('、')}${items.length > 5 ? ' ほか' : ''}`);
     try {
-      // 1. 作品ごとに仕分け（追加したフォルダの中・追加したファイルだけ）
-      kitPlan('sort');
-      const offNow = [];
-      kitTargets('sort').forEach((it) => {
-        const g = kitRaw('sort', it.id);
-        const mine = g && (inDs(g.cpath) || (g.items || []).some((x) => fids.has(x.id)));
-        if (!mine) { kitSetOff('sort', it.id, true); offNow.push(it.id); }
-      });
-      const nSort = kitTargets('sort').length;
-      if (nSort && stepOn('sort')) { status('追加した作品を、作品ごとのフォルダに分けています'); const r = await runKit('sort', false); if (r && r.ok) done.push(`作品ごとに仕分け ${r.ok} 作品`); if (r && r.ng) notes.push(`作品ごとの仕分けで ${r.ng} 件が失敗しました（「作品ごとに仕分け」の「失敗」タブに理由があります）`); }
-      offNow.forEach((id) => kitSetOff('sort', id, false));
-      // 仕分けで作品のフォルダに入ったファイルは、そのフォルダを対象にする
-      const scope = new Set(ds.map((d) => d.id));
-      fids.forEach((id) => { const f = files.find((x) => x.id === id); if (f && f.parentId) scope.add(f.parentId); });
-      const mineP = (p) => scope.has(p.id) || inDs(p.path);
-      // 2. 販売者を調べる → 3. 販売者ごとに仕分け
-      if (!window.__ppdupStop && sellerEnabled()) {
-        selPlan = buildSellerPlan(folders).filter(mineP);
-        if (selPlan.some((p) => p.kind === 'pending')) {
-          if (!win) notes.push('販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）');
-          else { const r = await runSellerLookup(undefined, { win, quiet: true }); win = null; if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`); if (r && r.stop) notes.push(r.stop); }
-        }
-        if (!window.__ppdupStop) {
+      for (; round <= ADD_ROUNDS; round++) {
+        const pre = round > 1 ? `${round} 周目：` : '';
+        if (round > 1) { status(`${pre}読み込み直しています`); await runScan(); if (!hasScan()) throw new Error('読み込みができませんでした'); }
+        // 1. 作品ごとに仕分け（追加したフォルダの中・追加したファイルだけ）
+        kitPlan('sort');
+        const offNow = [];
+        kitTargets('sort').forEach((it) => {
+          const g = kitRaw('sort', it.id);
+          const mine = g && ((round === 1 && inDs(g.cpath)) || scopeIds.has(g.cid) || (g.items || []).some((x) => fids.has(x.id)));
+          if (!mine) { kitSetOff('sort', it.id, true); offNow.push(it.id); }
+        });
+        const nSort = kitTargets('sort').length;
+        if (nSort && stepOn('sort')) { status(`${pre}追加した作品を、作品ごとのフォルダに分けています`); const r = await runKit('sort', false); if (r && r.ok) done.push(`作品ごとに仕分け ${r.ok} 作品`); if (r && r.ng) notes.push(`作品ごとの仕分けで ${r.ng} 件が失敗しました（「作品ごとに仕分け」の「失敗」タブに理由があります）`); }
+        offNow.forEach((id) => kitSetOff('sort', id, false));
+        // 仕分けで作品のフォルダに入ったファイルは、そのフォルダを対象にする
+        grow();
+        // 2. 販売者を調べる → 3. 販売者ごとに仕分け（調べていない作品は動かさない）
+        let back = 0;
+        if (!window.__ppdupStop && sellerEnabled()) {
           selPlan = buildSellerPlan(folders).filter(mineP);
-          const n = selPlan.filter((x) => (x.kind !== 'pending' || toMyPack(x)) && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length;
-          if (n) { status('追加した作品を、販売者ごとに分けています'); const r = await runSeller(false, true); if (r && r.ok) done.push(`販売者ごとに仕分け ${r.ok} 作品`); if (r && r.failed) notes.push(`販売者ごとの仕分けで ${r.failed} 件が移動できませんでした（ログに理由があります）`); }
+          if (selPlan.some((p) => p.kind === 'pending')) {
+            if (IS_IOS) { const t = lookupPcNote('販売者を調べる（追加の中）'); if (!notes.includes(t)) notes.push(t); }
+            else if (!win) { const t = '販売者を調べるウィンドウを開けなかったため、調べるのは飛ばしました（ポップアップを許可すると次から調べられます）'; if (!notes.includes(t)) notes.push(t); }
+            else { const r = await runSellerLookup(undefined, { win, quiet: true, keepWin: true }); win = (r && r.win) || null; if (r && r.done) done.push(`販売者を調べた ${r.done} 件（分かった ${r.ok}）`); if (r && r.stop) notes.push(r.stop); }
+          }
+          if (!window.__ppdupStop) {
+            selPlan = buildSellerPlan(folders).filter(mineP);
+            const kept = pendKept(); if (kept) log('info', `追加した作品の仕分け：未調査の ${kept} 作品は動かさずに残しました`, '調べてから仕分けます');
+            const n = selPlan.filter((x) => x.kind !== 'pending' && (x.kind !== 'dupw' || x.merge) && sellerChecked(x)).length;
+            if (n) { status(`${pre}追加した作品を、販売者ごとに分けています`); const r = await runSeller(false, true, { keepPend: true }); if (r && r.ok) done.push(`販売者ごとに仕分け ${r.ok} 作品`); if (r && r.failed) notes.push(`販売者ごとの仕分けで ${r.failed} 件が移動できませんでした（ログに理由があります）`); back = r ? r.back + r.merged : 0; }
+          }
         }
+        if (!back || window.__ppdupStop) break;
+        backAll += back;
+        if (round >= ADD_ROUNDS) { op.note('周回の上限', `${ADD_ROUNDS} 周したため、残りは次の整理で仕分けます`); break; }
+        log('info', `追加した作品の仕分け：My Pack に戻した ${back} 作品を、もう一度仕分けます（${round + 1} 周目）`);
+        op.note(`${round} 周目で My Pack に戻した`, `${back} 作品 → ${round + 1} 周目へ`);
       }
+      if (round > ADD_ROUNDS) round = ADD_ROUNDS;
+      if (backAll) { done.push(`My Pack に戻して仕分け直した ${backAll} 作品`); status('読み込み直して確かめています'); await runScan(); }
     } catch (err) { notes.push(String((err && err.message) || err)); op.note('エラーで止まった', String((err && err.message) || err), 'error'); }
     closeWin(win);
+    { const d = sumDone(done); done.length = 0; done.push(...d); }
     busy = false; addSorting = false;
     const stopped = !!window.__ppdupStop;
-    const title = `${stopped ? '追加した作品の仕分けを途中で止めました' : '追加した作品を調べて仕分けました'}（${fmtDur(Date.now() - t0)}）`;
-    lastResult.scan = { omk: true, at: Date.now(), warn: stopped || notes.length > 0, title, done: done.join('・') || '仕分けるものはありませんでした', left: 0, notes };
+    const title = `${stopped ? '追加した作品の仕分けを途中で止めました' : '追加した作品を調べて仕分けました'}（${round > 1 ? `${round} 周・` : ''}${fmtDur(Date.now() - t0)}）`;
+    const rt = hasScan() ? restText(sellerRest(mineP)) : '';
+    if (rt) log('info', `追加した作品の仕分け：${rt}`);
+    lastResult.scan = { omk: true, at: Date.now(), warn: stopped || notes.length > 0 || !!rt, title, done: done.join('・') || '仕分けるものはありませんでした', left: 0, rest: rt, notes };
     if (stopped) opStopAsked('追加した作品の調べて仕分け');
-    op.end(`${done.join('・') || '仕分けたものなし'}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
+    op.end(`${round} 周・${done.join('・') || '仕分けたものなし'}${rt ? '・' + rt : ''}${notes.length ? '・' + notes.join('・') : ''}・${fmtDur(Date.now() - t0)}`);
     if (root.classList.contains('on') && !libSt) setView(back === 'sort' || back === 'seller' ? 'scan' : back);
-    status(`${title}：${done.join('・') || '仕分けるものはありませんでした'}${notes.length ? '。' + notes.join('。') : ''}`);
+    status(`${title}：${done.join('・') || '仕分けるものはありませんでした'}${rt ? '。' + rt : ''}${notes.length ? '。' + notes.join('。') : ''}`);
   }
   // ---- クラウドダウンロードが終わったかを見る（開いたとき・2 分おき・追加したものの一覧を見たとき） ----
   let addSortChecking = false;

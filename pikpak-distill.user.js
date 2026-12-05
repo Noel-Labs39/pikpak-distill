@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.28.3
+// @version      4.29.0
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -178,7 +178,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.28.3'; // @version と合わせて更新する
+  const VER = '4.29.0'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -2276,6 +2276,11 @@
   .qp-hold[hidden]{display:none}
   .qp-ctl button[data-qp=ab].on{background:#f5a624!important;color:#111!important}
   .qp-ctl button[data-qp=scene].on,.qp-ctl button[data-qp=skim].on{background:#306fff!important}
+  .qp-ctl button[data-qp=pip].on{background:#306fff!important;color:#fff!important}
+  @media (pointer:coarse){.qp-ctl button[data-qp=pip]{min-width:44px;min-height:44px}}
+  .qp-pipmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 24px;text-align:center;background:#0b0d11;color:#e8eaf0;z-index:3;pointer-events:none}
+  .qp-pipmsg svg{width:40px;height:40px;color:#9aa1ad}
+  .qp-pipmsg span{font-size:13px;color:#9aa1ad;line-height:1.6;max-width:420px}
   .qp-tri{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#14171d;border-top:1px solid #ffffff14;font:12px system-ui,sans-serif;color:#aab;flex-wrap:wrap}
   .qp-tri[hidden]{display:none}
   .qp-tri b{color:#8b91a1;font-weight:700;margin-right:4px}
@@ -3320,6 +3325,7 @@
     vol: SVG('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>'),
     mute: SVG('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
     full: SVG('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'),
+    pip: SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/>'),
     search: SVG('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
     up: SVG('<path d="M12 19V5M5 12l7-7 7 7"/>'),
     folder: SVG('<path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/>'),
@@ -3499,6 +3505,12 @@
     ['整理はすべて完了しています。PikPak で操作したら「読み込み直す」で最新にできます。', 'Everything is organized. After making changes in PikPak, press "Reload" to update.'],
     ['PikPak の画面などで追加', 'Added in PikPak'], ['保存済み', 'Saved'], ['まだ同期していません', 'Not synced yet'],
     ['オフ（このブラウザにだけ保存）', 'Off (saved in this browser only)'], ['前回は失敗：', 'Last attempt failed: '],
+    // 4.29.0：小窓で再生
+    ['小窓で再生（ピクチャ・イン・ピクチャ）。ほかのアプリを開いても再生を続けます', 'Picture-in-picture: keeps playing while you use other apps'],
+    ['小窓をやめてここで再生', 'Leave picture-in-picture and play here'],
+    ['小窓で再生しています', 'Playing in picture-in-picture'],
+    ['ほかのアプリを開いても続きます。ここに戻すには、もう一度ボタンを押すか、小窓の「戻す」を押してください', 'It keeps playing in other apps. To bring it back, press the button again or use the return button on the small window'],
+    ['小窓にできませんでした', "Couldn't switch to picture-in-picture"],
     // 4.28.2：部分訳で崩れていた、画面によく出る文
     ["見つかりません（削除・移動された可能性）", "Not found (may have been deleted or moved)"],
     ["PikPak Distill – Dedupe（クリックでメニュー・ドラッグで移動・右クリックで置き場所）", "PikPak Distill – Dedupe (click for the menu, drag to move, right-click to choose its place)"],
@@ -6741,6 +6753,7 @@
     const oldBar = box.nextElementSibling && (box.nextElementSibling.classList.contains('pd-sk') || box.nextElementSibling.classList.contains('qp-ui')) ? box.nextElementSibling : null;
     if (oldBar) { oldBar.querySelectorAll('.pd-sk').forEach((b) => { if (b._grab) { b._grab.close(); b._grab = null; } }); if (oldBar._grab) oldBar._grab.close(); oldBar.remove(); }
     // ブラウザ標準のコントロールは使わず、下の操作バーに一本化する
+    { const ov = box.querySelector('video'); if (ov) pipExit(ov).catch(() => {}); } // 小窓のままの前の動画は閉じる（次の動画は小窓にしない）
     box.innerHTML = `<div class="qp-stage"><video ${opt.armed ? '' : 'autoplay '}playsinline preload="${opt.armed ? 'metadata' : 'auto'}"></video></div>`;
     const v = box.querySelector('video');
     // 開くだけで再生しないとき：サムネイルと大きな ▶ を出し、押す（スペース）と再生する
@@ -7012,7 +7025,7 @@
   function playerCore(box, id, o = {}) {
     if (o.slot) plStop(o.slot);
     const P = { id, S: null, x: null, k: -1, v: null, hls: null, dead: false };
-    P.stop = () => { if (P.v && !P.dead) savePos(P, P.v, true); P.dead = true; killHls(P.hls); P.hls = null; };
+    P.stop = () => { if (P.v && !P.dead) savePos(P, P.v, true); if (P.v) pipExit(P.v).catch(() => {}); P.dead = true; killHls(P.hls); P.hls = null; };
     const msg = (t) => { if (o.msg) o.msg(t); else box.innerHTML = `<div class="pl-msg">${esc(t)}</div>`; };
     const fail = (x, why) => { if (o.fail) o.fail(x, why); else if (!box.querySelector('.pl-err')) box.insertAdjacentHTML('beforeend', `<div class="pl-msg pl-err">再生できませんでした${why ? `（${esc(why)}）` : ''}</div>`); };
     P.load = (k, t) => {
@@ -7104,7 +7117,7 @@
       P[i] = playerCore(box, f.id, {
         slot: i ? 'cmpB' : 'cmpA', name: f.name, pick: 'light',
         alive: () => run === cmpRun && document.body.contains(d),
-        qp: { ext: () => openExternal(f.id, '', f.name) },
+        qp: { ext: () => openExternal(f.id, '', f.name), pip: false }, // 2 本を見比べる画面では小窓にしない
         onMeta: (v) => { const e = d.querySelector(`[data-cminf="${i}"]`); if (e) e.textContent = v.videoWidth ? ` ・ ${v.videoWidth}×${v.videoHeight} ・ ${fmtClock(v.duration || 0)}` : ''; link(v); applyAudio(); },
         fail: (x, why) => { if (!box.querySelector('.pl-err')) box.insertAdjacentHTML('beforeend', `<div class="pl-msg pl-err">再生できませんでした${why ? `（${esc(why)}）` : ''}</div>`); },
       });
@@ -7763,6 +7776,11 @@
     qpActive = P; if (P) P.root.forEach((el) => el.classList.add('qp-on'));
   }
   // video を包んだ枠（stage）と、下の操作バー（ui）を作る
+  // 小窓（ピクチャ・イン・ピクチャ）：標準の命令を先に、無ければ Safari の命令を使う
+  const pipSupported = (v) => !!((document.pictureInPictureEnabled && typeof v.requestPictureInPicture === 'function' && !v.disablePictureInPicture) || (typeof v.webkitSupportsPresentationMode === 'function' && v.webkitSupportsPresentationMode('picture-in-picture')));
+  const pipActive = (v) => !!v && (document.pictureInPictureElement === v || v.webkitPresentationMode === 'picture-in-picture');
+  const pipEnter = (v) => (typeof v.requestPictureInPicture === 'function' && document.pictureInPictureEnabled ? v.requestPictureInPicture() : Promise.resolve(v.webkitSetPresentationMode('picture-in-picture')));
+  const pipExit = (v) => { if (!pipActive(v)) return Promise.resolve(); return document.pictureInPictureElement === v && document.exitPictureInPicture ? document.exitPictureInPicture() : Promise.resolve(v.webkitSetPresentationMode && v.webkitSetPresentationMode('inline')); };
   function qpAttach(box, v, ui, opt) {
     const stage = box.querySelector('.qp-stage');
     stage.insertAdjacentHTML('beforeend', '<div class="qp-osd" hidden></div><div class="qp-mini" hidden><i></i></div><div class="qp-keys" hidden></div><div class="qp-notes"></div><div class="qp-hold" hidden></div>');
@@ -7983,10 +8001,27 @@
       if (opt.full) { opt.full(); return; }
       goFullEl(box.parentElement || box, v).catch(() => {});
     };
+    // ---- 小窓で再生（ピクチャ・イン・ピクチャ）：iPhone・iPad で別のアプリを使いながら見る ----
+    //   対応していない環境・2 本を見比べる画面（opt.pip === false）ではボタンを出さない
+    const pipOk = opt.pip !== false && pipSupported(v);
+    const PIP_ON_T = '小窓で再生（ピクチャ・イン・ピクチャ）。ほかのアプリを開いても再生を続けます', PIP_OFF_T = '小窓をやめてここで再生';
+    const pipSync = () => {
+      const on = pipActive(v), b = ui.querySelector('[data-qp=pip]'), st = box.querySelector('.qp-stage') || box;
+      if (b) { b.classList.toggle('on', on); b.title = on ? PIP_OFF_T : PIP_ON_T; b.setAttribute('aria-label', on ? PIP_OFF_T : PIP_ON_T); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+      let m = st.querySelector('.qp-pipmsg');
+      if (on && !m) { st.insertAdjacentHTML('beforeend', `<div class="qp-pipmsg" role="status">${IC.pip}<b>小窓で再生しています</b><span>ほかのアプリを開いても続きます。ここに戻すには、もう一度ボタンを押すか、小窓の「戻す」を押してください</span></div>`); }
+      else if (!on && m) m.remove();
+    };
+    if (pipOk) ['enterpictureinpicture', 'leavepictureinpicture', 'webkitpresentationmodechanged'].forEach((ev) => v.addEventListener(ev, pipSync));
+    P.pip = async () => {
+      try { if (pipActive(v)) await pipExit(v); else await pipEnter(v); }
+      catch (e) { flash('小窓にできませんでした' + (e && e.message ? '（' + e.message + '）' : ''), 2500); log('warn', '小窓で再生できませんでした', String((e && e.message) || e)); }
+      pipSync();
+    };
     // ---- 操作バー ----
     const jl = qpCfg().jl;
     const ctl = document.createElement('div'); ctl.className = 'qp-ctl';
-    ctl.innerHTML = `${opt.prev ? `<button data-qp="prev" title="前の動画（P）" aria-label="前の動画">${IC.prev}</button>` : ''}<button data-qp="play" title="再生・一時停止（Space / K）" aria-label="再生・一時停止">${IC.pause}</button>${opt.next ? `<button data-qp="next" title="次の動画（N）" aria-label="次の動画">${IC.next}</button>` : ''}<button data-qp="back" title="戻る（J）">-${jl}</button><button data-qp="fwd" title="進む（L）">+${jl}</button><span class="qp-t" data-qp="time">00:00 / 00:00</span><span class="qp-sp"></span><button data-qp="mute" title="消音・解除（M）" aria-label="消音">${IC.vol}</button><input type="range" data-qp="vol" min="0" max="100" value="${Math.round(v.volume * 100)}" aria-label="音量">${rateSelect()}<button data-qp="skim" title="ざっと見（V）：何か所かを少しずつ順に流して、中身をすぐ確かめる">⏩ ざっと見</button>${opt.src ? '<button data-qp="scene" title="シーン（G）">▦ シーン</button>' : ''}${opt.media ? '<button data-qp="ab" title="飛ばす区間（A で始め・B で終わり）">✂ A–B</button><button data-qp="sklist" title="この動画の飛ばす区間の一覧（消すのもここから）" hidden></button>' : ''}<button data-qp="zoom" title="ズーム（ホイール・ピンチ・Z / X、押すと 100% に戻す）">🔍 100%</button><button data-qp="gear" title="簡易プレーヤーの設定・飛ばす区間の一覧" aria-label="設定">${QP_IC.gear}</button><button data-qp="full" title="全画面（F）" aria-label="全画面">${IC.full}</button><div class="qp-set" hidden></div>`;
+    ctl.innerHTML = `${opt.prev ? `<button data-qp="prev" title="前の動画（P）" aria-label="前の動画">${IC.prev}</button>` : ''}<button data-qp="play" title="再生・一時停止（Space / K）" aria-label="再生・一時停止">${IC.pause}</button>${opt.next ? `<button data-qp="next" title="次の動画（N）" aria-label="次の動画">${IC.next}</button>` : ''}<button data-qp="back" title="戻る（J）">-${jl}</button><button data-qp="fwd" title="進む（L）">+${jl}</button><span class="qp-t" data-qp="time">00:00 / 00:00</span><span class="qp-sp"></span><button data-qp="mute" title="消音・解除（M）" aria-label="消音">${IC.vol}</button><input type="range" data-qp="vol" min="0" max="100" value="${Math.round(v.volume * 100)}" aria-label="音量">${rateSelect()}<button data-qp="skim" title="ざっと見（V）：何か所かを少しずつ順に流して、中身をすぐ確かめる">⏩ ざっと見</button>${opt.src ? '<button data-qp="scene" title="シーン（G）">▦ シーン</button>' : ''}${opt.media ? '<button data-qp="ab" title="飛ばす区間（A で始め・B で終わり）">✂ A–B</button><button data-qp="sklist" title="この動画の飛ばす区間の一覧（消すのもここから）" hidden></button>' : ''}<button data-qp="zoom" title="ズーム（ホイール・ピンチ・Z / X、押すと 100% に戻す）">🔍 100%</button><button data-qp="gear" title="簡易プレーヤーの設定・飛ばす区間の一覧" aria-label="設定">${QP_IC.gear}</button>${pipOk ? `<button data-qp="pip" title="${PIP_ON_T}" aria-label="${PIP_ON_T}">${IC.pip}</button>` : ''}<button data-qp="full" title="全画面（F）" aria-label="全画面">${IC.full}</button><div class="qp-set" hidden></div>`;
     ui.insertBefore(ctl, ui.querySelector('.qp-hint')); // 並び：シークバー → 操作バー → 見ながら仕分け → キー操作
     const q = (k) => ctl.querySelector(`[data-qp=${k}]`), setPanel = ctl.querySelector('.qp-set');
     const syncUi = () => {
@@ -8007,7 +8042,7 @@
       if (k === 'play') P.toggle(); else if (k === 'back') P.seek(-c.jl); else if (k === 'fwd') P.seek(c.jl);
       else if (k === 'prev' && opt.prev) opt.prev(); else if (k === 'next' && opt.next) opt.next();
       else if (k === 'mute') { v.muted = !v.muted; flash(v.muted ? '🔇 消音' : '🔊 ' + Math.round(v.volume * 100) + '%'); }
-      else if (k === 'zoom') P.zoomReset(); else if (k === 'full') P.full();
+      else if (k === 'zoom') P.zoomReset(); else if (k === 'full') P.full(); else if (k === 'pip') P.pip();
       else if (k === 'ab') P.mark();
       else if (k === 'scene') P.scenes();
       else if (k === 'skim') P.skim();
@@ -8089,6 +8124,8 @@
     if (!P.v.isConnected) { qpActive = null; return; }
     const t = e.target; if (t && (t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
     if (e.metaKey || e.ctrlKey || e.altKey || document.getElementById('pd-dlg')) return;
+    // Tab で選んだボタンは Enter で押せるようにする（Enter の「外部プレーヤー」より優先）
+    if (e.key === 'Enter' && t && t.tagName === 'BUTTON') return;
     const c = qpCfg(), k = e.key, v = P.v;
     const done = () => { e.preventDefault(); e.stopImmediatePropagation(); };
     if (k === 'Escape') {

@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.28.2
+// @version      4.28.3
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -151,7 +151,8 @@
   // 大きい記録（読み込み結果・作品の情報・販売者・再生の記録・ログ）は IndexedDB（bigKV）に置く。用意は 20-core/016-store.js
   let bigKV = null;
   const lsGet = (k) => { if (bigKV && bigKV.has(k)) return bigKV.get(k); try { return localStorage.getItem(k); } catch (e) { return null; } };
-  const lsSet = (k, v) => { if (bigKV && bigKV.has(k)) return bigKV.set(k, v); try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  let lsMerge = null; // IndexedDB が使えないとき：キー → 書く前に今の中身と合わせる関数（タブを 2 つ開いても消えないように。016-store.js が入れる）
+  const lsSet = (k, v) => { if (bigKV && bigKV.has(k)) return bigKV.set(k, v); try { if (lsMerge && lsMerge[k]) v = lsMerge[k](localStorage.getItem(k), v); localStorage.setItem(k, v); return true; } catch (e) { return false; } };
   const lsDel = (k) => { if (bigKV && bigKV.has(k)) return bigKV.del(k); try { localStorage.removeItem(k); } catch (e) { /* 無視 */ } };
   const lsJson = (k, d) => { try { const v = JSON.parse(lsGet(k)); return v == null ? d : v; } catch (e) { return d; } };
   const lsSetJson = (k, v) => lsSet(k, JSON.stringify(v));
@@ -177,7 +178,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.28.2'; // @version と合わせて更新する
+  const VER = '4.28.3'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -256,11 +257,14 @@
       mediaList: () => mediaList,
       mergeHistory: () => mergeHistory,
       mergeLog: () => mergeLog,
+      mergeRec: () => mergeRec,
+      mergeRecObj: () => mergeRecObj,
       parseWork: () => parseWork,
       partOf: () => partOf,
       peopleWorks: () => peopleWorks,
       pplNames: () => pplNames,
       prepJunk: () => prepJunk,
+      recTime: () => recTime,
       recentFiles: () => recentFiles,
       relatedWorks: () => relatedWorks,
       resolveKeys: () => resolveKeys,
@@ -1214,7 +1218,7 @@
     // src/core/store.mjs
     var DB = "ppdup-store";
     var ST = "kv";
-    function createBigStore({ keys, merge = {}, idb = globalThis.indexedDB, ls = globalThis.localStorage, log = () => {
+    function createBigStore({ keys, merge = {}, onMerged, idb = globalThis.indexedDB, ls = globalThis.localStorage, log = () => {
     }, delay = 300, setTimer = (f, ms2) => setTimeout(f, ms2) }) {
       const BIG = new Set(keys);
       const cache = /* @__PURE__ */ new Map(), dirty = /* @__PURE__ */ new Set();
@@ -1306,16 +1310,31 @@
             await Promise.all(mk.map(async (k) => {
               const cur = await req(os.get(k));
               if (!cache.has(k)) {
-                if (typeof cur === "string") cache.set(k, cur);
+                if (typeof cur === "string") {
+                  cache.set(k, cur);
+                  if (onMerged) {
+                    try {
+                      onMerged(k, cur);
+                    } catch (e) {
+                    }
+                  }
+                }
                 return;
               }
               let v = cache.get(k);
+              const mineV = v;
               try {
                 v = String(merge[k](typeof cur === "string" ? cur : null, v));
               } catch (e) {
               }
               cache.set(k, v);
               os.put(v, k);
+              if (onMerged && v !== mineV) {
+                try {
+                  onMerged(k, v);
+                } catch (e) {
+                }
+              }
             }));
             await fin;
           } catch (e) {
@@ -1380,6 +1399,40 @@
       const out = [...byKey.values()].sort((a, b) => a.t - b.t);
       return JSON.stringify(out.length > max ? out.slice(out.length - max) : out);
     }
+    var recTime = (r) => {
+      if (!r || typeof r !== "object") return 0;
+      const a = typeof r.at === "number" ? r.at : Date.parse(r.at) || 0;
+      return Math.max(a, +r.mt || 0);
+    };
+    function mergeRecObj(stored, mine, tomb = {}, prune) {
+      const out = {};
+      const all = tomb["*"] || 0;
+      const dead = (id, r) => {
+        const t = Math.max(all, tomb[id] || 0);
+        return t > 0 && recTime(r) <= t;
+      };
+      for (const o of [stored || {}, mine || {}]) {
+        const isMine = o === mine;
+        for (const [id, r] of Object.entries(o)) {
+          if (!r || dead(id, r)) continue;
+          const cur = out[id];
+          if (!cur || recTime(r) > recTime(cur) || isMine && recTime(r) === recTime(cur)) out[id] = r;
+        }
+      }
+      if (prune) prune(out);
+      return out;
+    }
+    function mergeRec(stored, mine, tomb, prune) {
+      const parse = (s) => {
+        try {
+          const o = JSON.parse(s || "{}");
+          return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+        } catch (e) {
+          return {};
+        }
+      };
+      return JSON.stringify(mergeRecObj(parse(stored), parse(mine), tomb, prune));
+    }
     return __toCommonJS(index_exports);
   })();
   // ↑ ここまで
@@ -1393,16 +1446,48 @@
   // 読み込み結果・作品の情報・販売者の記録・再生の記録・ログを IndexedDB に置く。起動のはじめに全部を読み、そのあとはすぐに読み書きできる
   // （ここで待つので、この先の部品はすべて読み終えてから動く。使えないときは今までどおり localStorage）
   const LS_LOGCLEAR = 'ppdup:logclear:v1'; // ログを消去した時刻（これより前の行は、ほかのタブから戻さない）
+  // 作品（ファイル）ごとの記録：タブを 2 つ開いても消えないよう、書くときに合わせる
+  const REC_KEYS = ['ppdup:seller:v1', 'ppdup:winfo:v1', 'ppdup:media:v1'];
+  const LS_TOMB = 'ppdup:tomb:v1'; // { キー: { id: 消した時刻, '*': 全部消した時刻 } }（30 日で捨てる）
+  const TOMB_KEEP = 30 * 864e5;
+  const tombAll = () => { try { return JSON.parse(lsGet(LS_TOMB) || '{}') || {}; } catch (e) { return {}; } };
+  const tombOf = (k) => tombAll()[k] || {};
+  // 消したことを記録する（ids を省くと全部）
+  function tombAdd(k, ids) {
+    const all = tombAll(), now = Date.now(), lim = now - TOMB_KEEP;
+    Object.keys(all).forEach((kk) => Object.keys(all[kk]).forEach((id) => { if (all[kk][id] < lim) delete all[kk][id]; }));
+    const t = (all[k] = all[k] || {});
+    (ids === undefined ? ['*'] : ids).forEach((id) => { t[id] = now; });
+    lsSet(LS_TOMB, JSON.stringify(all));
+  }
+  // 再生の記録の決まり（1 年以上前は消す・3000 件まで）。合わせたあとにも通す
+  const REC_PRUNE = {
+    'ppdup:media:v1': (db) => {
+      const lim = Date.now() - 365 * 864e5;
+      Object.keys(db).forEach((k) => { if (!(Date.parse(db[k].at) >= lim)) delete db[k]; });
+      const rest = Object.keys(db); if (rest.length > 3000) rest.sort((x, y) => Date.parse(db[x].at) - Date.parse(db[y].at)).slice(0, rest.length - 3000).forEach((k) => delete db[k]);
+    },
+  };
+  const recOnMerged = new Map(); // キー → 合わさった中身を受け取る関数（各部品が登録する）
   bigKV = PPCore.createBigStore({
     keys: [LS_SCAN, LS_FOLD, LS_LOG, 'ppdup:winfo:v1', 'ppdup:seller:v1', 'ppdup:media:v1'],
     // ログは、書くたびに保存されている最新のログと合わせる（タブを 2 つ開いても、ほかのタブの記録を消さない）
-    merge: { [LS_LOG]: (stored, mine) => PPCore.mergeLog(stored, mine, +(lsGet(LS_LOGCLEAR) || 0), LOG_MAX) },
+    // 販売者・作品の情報・再生の記録も、作品（ファイル）ごとに新しい方を残して合わせる。消したものは「消した記録」で戻さない
+    merge: {
+      [LS_LOG]: (stored, mine) => PPCore.mergeLog(stored, mine, +(lsGet(LS_LOGCLEAR) || 0), LOG_MAX),
+      ...Object.fromEntries(REC_KEYS.map((k) => [k, (stored, mine) => PPCore.mergeRec(stored, mine, tombOf(k), REC_PRUNE[k])])),
+    },
+    // ほかのタブの分が合わさったら、このタブの中身（sellerDb・wInfo・再生の記録）にも反映する
+    onMerged: (k, v) => { const f = recOnMerged.get(k); if (f) setTimeout(() => { try { f(v); } catch (e) { /* 無視 */ } }, 0); },
     log: (lv, m) => setTimeout(() => { try { log(lv, m); } catch (e) { /* 無視 */ } }, 0),
   });
   await bigKV.ready();
+  // IndexedDB が使えないとき（localStorage）も、販売者・作品の情報・再生の記録は書く前に合わせる
+  if (bigKV.mode() !== 'idb') lsMerge = Object.fromEntries(REC_KEYS.map((k) => [k, (stored, mine) => PPCore.mergeRec(stored, mine, tombOf(k), REC_PRUNE[k])]));
   // 閉じる・隠れるときは、まとめて待っている書き込みをすぐ送る
   window.addEventListener('pagehide', () => { bigKV.flush(); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) bigKV.flush(); });
+  // 前に出したとき：ほかのタブの変更（販売者・作品の情報・再生の記録・ログ）を読み込む
+  document.addEventListener('visibilitychange', () => { if (document.hidden) bigKV.flush(); else if (bigKV.mode() === 'idb') REC_KEYS.concat(LS_LOG).forEach((k) => { bigKV.sync(k); }); else REC_KEYS.forEach((k) => { const f = recOnMerged.get(k); if (f) { try { f(lsGet(k)); } catch (e) { /* 無視 */ } } }); });
 
   // ---------- エラーログ（このブラウザ内に最新 1000 件まで保存。同じ記録が続いたら 1 行にまとめる） ----------
   const LOG_MAX = 1000;
@@ -5125,12 +5210,23 @@
   let wInfo = lsJson(LS_WINFO, {});
   // 4.18.x の不具合の後始末：fc2cmadb.com の上のメニューの「販売者」リンクを販売者として読んでいた記録を直す（判定は src/core/seller-plan.mjs）
   //   同期でも同じ判定で取り除くので、PikPak 側の古い記録から戻ってくることはない
-  (() => {
+  // 読み違いを直す（消した販売者の記録は「消した記録」にも残し、ほかのタブの古い中身から戻らないようにする）
+  function fixMisread() {
+    const before = Object.keys(sellerDb);
     const n = PPCore.fixMisreadSellers(sellerDb, wInfo);
+    if (n) tombAdd(LS_SELLER, before.filter((k) => !sellerDb[k]));
+    return n;
+  }
+  (() => {
+    const n = fixMisread();
     if (!n) return;
     saveSellerDb(); lsSetJson(LS_WINFO, wInfo);
     setTimeout(() => { try { log('info', `販売者名の読み違い（メニューの「販売者」）を ${n} 件直しました。ほかのサイトで分かっているものはその名前に、分からないものは未調査に戻しました（「販売者を調べる」で調べ直せます）`); } catch (e) { /* 無視 */ } }, 0);
   })();
+  // ほかのタブの分が合わさったとき：このタブの販売者・作品の情報に反映する（まだ保存していない手元の分は残す）。読み違いの直しも通す
+  const recObj = (v) => { try { const o = JSON.parse(v || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  recOnMerged.set(LS_SELLER, (v) => { sellerDb = PPCore.mergeRecObj(recObj(v), sellerDb, tombOf(LS_SELLER)); if (fixMisread()) { saveSellerDb(); lsSetJson(LS_WINFO, wInfo); } });
+  recOnMerged.set(LS_WINFO, (v) => { wInfo = PPCore.mergeRecObj(recObj(v), wInfo, tombOf(LS_WINFO)); if (fixMisread()) { saveSellerDb(); lsSetJson(LS_WINFO, wInfo); } });
   // 4.24.1：作品の情報から「モザイク」の記録を外す（読み取らない・表示しない）
   (() => { let n = 0; Object.values(wInfo).forEach((o) => { if (o && 'mosaic' in o) { delete o.mosaic; n++; } }); if (n) lsSetJson(LS_WINFO, wInfo); })();
   function saveWorkInfo(k, r) {
@@ -5358,7 +5454,7 @@
   async function editSeller(id) {
     const p = selPlan.find((x) => x.id === id); if (!p) return;
     const v = await askSeller(p); if (!v) return;
-    if (v.clear) p.keys.forEach((k) => { if (sellerDb[k.key] && sellerDb[k.key].src === 'manual') delete sellerDb[k.key]; });
+    if (v.clear) { const gone = p.keys.filter((k) => sellerDb[k.key] && sellerDb[k.key].src === 'manual').map((k) => k.key); gone.forEach((k) => delete sellerDb[k]); tombAdd(LS_SELLER, gone); }
     else p.keys.forEach((k) => { sellerDb[k.key] = { name: v.name, sid: v.sid, src: 'manual', status: 'ok', at: Date.now() }; });
     saveSellerDb(); sellerSel.delete(id); log('info', `販売者を手入力：${p.name} → ${v.clear ? '（消去）' : v.name + '（' + v.sid + '）'}`);
     setView('seller');
@@ -5534,13 +5630,13 @@
         </tbody></table></div>
         <div class="acts"><button data-close style="background:#306fff;border-color:#306fff;color:#fff;font-weight:700">閉じる</button></div></div>`;
       d.querySelector('[data-close]').onclick = close;
-      d.querySelectorAll('[data-sd-keep]').forEach((b) => { b.onclick = () => { const x = rows.find((y) => y.key === b.dataset.sdKeep); if (!x) return; wInfo[x.key] = { ...wInfo[x.key], ack: x.sig }; lsSetJson(LS_WINFO, wInfo); log('info', `販売者名の違い：${x.key} はいまの記録のまま`); draw(); }; });
+      d.querySelectorAll('[data-sd-keep]').forEach((b) => { b.onclick = () => { const x = rows.find((y) => y.key === b.dataset.sdKeep); if (!x) return; wInfo[x.key] = { ...wInfo[x.key], ack: x.sig, mt: Date.now() }; lsSetJson(LS_WINFO, wInfo); log('info', `販売者名の違い：${x.key} はいまの記録のまま`); draw(); }; });
       // 名前を選んだ作品も「確かめ済み」にして一覧から消す（同じ位置を続けて押していけるように）
-      const pick = (x, st) => { const v = Object.fromEntries(x.sites)[st]; if (!v) return false; sellerDb[x.key] = { name: v.name, sid: v.sid, src: 'manual', status: 'ok', at: Date.now(), from: st }; wInfo[x.key] = { ...wInfo[x.key], ack: x.sig }; return true; };
+      const pick = (x, st) => { const v = Object.fromEntries(x.sites)[st]; if (!v) return false; sellerDb[x.key] = { name: v.name, sid: v.sid, src: 'manual', status: 'ok', at: Date.now(), from: st }; wInfo[x.key] = { ...wInfo[x.key], ack: x.sig, mt: Date.now() }; return true; };
       d.querySelectorAll('[data-sd-all]').forEach((b) => { b.onclick = () => {
         const how = b.dataset.sdAll, list = rows.filter((x) => (how === 'keep' ? x.rec : x.sites.some(([st]) => st === how)));
         if (!list.length || !window.confirm(`${list.length} 件を「${how === 'keep' ? 'いまの記録のまま' : SITE_NM[how] + ' の名前にする'}」にします。\n変わるのは販売者の記録だけで、フォルダは動かしません。よろしいですか？`)) return;
-        list.forEach((x) => { if (how === 'keep') wInfo[x.key] = { ...wInfo[x.key], ack: x.sig }; else pick(x, how); });
+        list.forEach((x) => { if (how === 'keep') wInfo[x.key] = { ...wInfo[x.key], ack: x.sig, mt: Date.now() }; else pick(x, how); });
         lsSetJson(LS_WINFO, wInfo); saveSellerDb(); log('info', `販売者名の違い：${list.length} 件をまとめて「${how === 'keep' ? 'いまの記録のまま' : SITE_NM[how] + ' の名前'}」にした（フォルダはまだ動かしていない）`); draw();
       }; });
       d.querySelectorAll('[data-sd-pick]').forEach((b) => { b.onclick = () => { const x = rows.find((y) => y.key === b.dataset.sdPick); const v = x && Object.fromEntries(x.sites)[b.dataset.st]; if (!v) return; pick(x, b.dataset.st); lsSetJson(LS_WINFO, wInfo); saveSellerDb(); log('info', `販売者名の違い：${x.key} を ${SITE_NM[b.dataset.st]} の「${v.name}」にした（フォルダはまだ動かしていない）`); draw(); }; });
@@ -6179,6 +6275,7 @@
       const names = el.querySelector('[data-pvi-act]').value.split(/[、,，\n]/).map((x) => x.trim()).filter(Boolean).slice(0, 30);
       const o = wInfo[k.key] || { at: Date.now() };
       if (names.length) o.manual = { actresses: names }; else delete o.manual;
+      o.mt = Date.now(); // 手入力した時刻（ほかのタブの古い中身より新しいとわかるように）
       wInfo[k.key] = o; lsSetJson(LS_WINFO, wInfo); log('info', `出演者を手入力：${k.label} → ${names.join('、') || '（消去）'}`); pvInfoRender(el, id, name);
     };
     const lb = el.querySelector('[data-pvi-look]');
@@ -6599,7 +6696,7 @@
   // 再生しようとしたファイルが PikPak にもうないとき：分かりやすい知らせに置き換え、再生の記録（履歴・続きを見る）から外す
   function markGone(id) {
     const db = mediaAll(); const name = (db[id] || {}).name || (fileById(id) || {}).name || id;
-    if (db[id]) { delete db[id]; mediaSave(true); }
+    if (db[id]) { delete db[id]; tombAdd(LS_MEDIA, [id]); mediaSave(true); }
     if (libSt && libSt.items.some((x) => x.id === id)) { libSt.items = libSt.items.filter((x) => x.id !== id); renderLib(); }
     log('info', 'PikPak にもうないファイルを再生の記録から外しました（削除・整理で消えたもの）', name);
     const e = new Error('このファイルは PikPak にもうありません（削除されたか、整理でゴミ箱へ移したもの）。再生の記録から外しました'); e.gone = true; return e;
@@ -6685,6 +6782,8 @@
   //   { [id]: { name, size, thumb, at: 最後に再生した日時, pos: 続きの位置（秒）, dur: 長さ, done: 見終わった, skip: [[始め, 終わり], …] } }
   const LS_MEDIA = 'ppdup:media:v1', LS_PLAYLOG = 'ppdup:playlog:v1';
   let mediaDb = null;
+  // ほかのタブの分が合わさったとき：このタブの再生の記録に反映する（まだ保存していない手元の分は残す）
+  recOnMerged.set(LS_MEDIA, (v) => { let o = {}; try { o = JSON.parse(v || '{}') || {}; } catch (e) { o = {}; } mediaDb = PPCore.mergeRecObj(o, mediaDb || lsJson(LS_MEDIA, {}), tombOf(LS_MEDIA), REC_PRUNE[LS_MEDIA]); });
   function mediaAll() {
     if (mediaDb) return mediaDb;
     mediaDb = lsJson(LS_MEDIA, {});
@@ -6712,7 +6811,7 @@
   function mediaPut(id, patch, now) {
     if (!id) return null;
     const db = mediaAll(); const r = db[id] || (db[id] = { at: new Date().toISOString() });
-    Object.assign(r, patch); mediaSave(now); return r;
+    Object.assign(r, patch, { mt: Date.now() }); mediaSave(now); return r; // mt：変えた時刻（タブを 2 つ開いたとき、新しい方を残すため）
   }
   function playLogPush(id, name) {
     if (!id) return;
@@ -6831,7 +6930,7 @@
     else if (k === 'uimode') setUiMode(b.dataset.v);
     else if (k === 'log') { closeSettings(); showLog(); }
     else if (k === 'fabreset') { setFabPos(null, '入口ボタンを元の位置に戻しました'); renderSettings(); }
-    else if (k === 'sclear') { if (confirm(tr('調べた販売者の結果（手入力を含む）をすべて消去しますか？'))) { sellerDb = {}; saveSellerDb(); syncCleared(LS_SELLER); sellerSel.clear(); log('info', '販売者の調査結果を消去'); renderSettings(); if (root.classList.contains('on') && !busy) setView(view); } }
+    else if (k === 'sclear') { if (confirm(tr('調べた販売者の結果（手入力を含む）をすべて消去しますか？'))) { sellerDb = {}; tombAdd(LS_SELLER); saveSellerDb(); syncCleared(LS_SELLER); sellerSel.clear(); log('info', '販売者の調査結果を消去'); renderSettings(); if (root.classList.contains('on') && !busy) setView(view); } }
     else if (k === 'pwclear') { if (confirm(tr('記録した解凍パスワードをすべて消去しますか？'))) { clearPws(); syncCleared(LS_PWX); log('info', '解凍パスワードを消去'); renderSettings(); } }
     else if (k === 'syncnow') syncNow('手動').then((ok) => { status(ok ? 'PikPak と同期しました' : '同期できませんでした（「ログを表示」で理由を確認できます）'); renderSettings(); });
     else if (k === 'export') exportData();
@@ -7411,7 +7510,7 @@
     if (a === 'sunack') { sellerAck = false; render(); return; }
     if (t.dataset.ssave) { if (!busy) saveRowSeller(t.dataset.ssave); return; }
     if (t.dataset.sext) { if (document.getElementById('pd-ext')) { closeExt(); return; } openExt(t, t.dataset.sext); return; }
-    if (t.dataset.sredo) { if (busy) return; const p = selPlan.find((x) => x.id === t.dataset.sredo); if (p) { p.keys.forEach((k) => { if (sellerDb[k.key] && sellerDb[k.key].src !== 'manual') delete sellerDb[k.key]; }); saveSellerDb(); sellerSel.delete(p.id); sellerAck = false; log('info', `販売者を調べ直す対象に戻した：${p.name}`); setView('seller'); } return; }
+    if (t.dataset.sredo) { if (busy) return; const p = selPlan.find((x) => x.id === t.dataset.sredo); if (p) { { const gone = p.keys.filter((k) => sellerDb[k.key] && sellerDb[k.key].src !== 'manual').map((k) => k.key); gone.forEach((k) => delete sellerDb[k]); tombAdd(LS_SELLER, gone); } saveSellerDb(); sellerSel.delete(p.id); sellerAck = false; log('info', `販売者を調べ直す対象に戻した：${p.name}`); setView('seller'); } return; }
     if (t.dataset.sedit) { if (!busy) editSeller(t.dataset.sedit); return; }
     if (a === 'theme') { setTheme(t.dataset.v); return; }
     if (a === 'lang') { if (!busy) setLang(LANG === 'en' ? 'ja' : 'en'); return; }
@@ -9834,5 +9933,5 @@
   resumeAfterReload();
   ddStart();
 
-  window.PPDup = { log, tr, openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
+  window.PPDup = { log, tr, get sellerDb() { return sellerDb; }, saveSellerDb, get wInfo() { return wInfo; }, saveWInfo: () => lsSetJson(LS_WINFO, wInfo), mediaPut, mediaGet, tombAdd, openCompare, openFrames, playFile, openSettings, askOmakase, visHooks, lsGet, bigKV, apiGet, addJunkSweep, addSortCheck, buildCleanPlan, buildSortPlan, buildRenamePlan, get folders() { return folders; }, scanApi, buildGroups, render, get files() { return files; }, set files(v) { files = v; } };
 })();

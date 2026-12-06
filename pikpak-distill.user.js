@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.30.0
+// @version      4.30.1
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -178,7 +178,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.30.0'; // @version と合わせて更新する
+  const VER = '4.30.1'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -413,6 +413,18 @@
         taken.get(pid).add(n.toLowerCase());
       };
       const keep = opts.keep || /* @__PURE__ */ new Set();
+      const byId = new Map(folders.map((f) => [f.id, f]));
+      const nums = (n) => String(n || "").match(/(?<!\d)\d{6,8}(?!\d)/g) || [];
+      const isPart = (fo) => {
+        const par = byId.get(fo.parentId);
+        const pn = par ? nums(par.name) : [];
+        return !!pn.length && nums(fo.name).some((x) => pn.includes(x));
+      };
+      const partsOnly = (fo) => {
+        const ks = kids.get(fo.id) || [];
+        const my = nums(fo.name);
+        return !(direct.get(fo.id) || []).length && !!ks.length && !!my.length && ks.every((k) => nums(k.name).some((x) => my.includes(x)));
+      };
       const plan = folders.map((fo) => {
         const fs = (direct.get(fo.id) || []).filter((f) => hasWorkId(f.name, fo.name));
         let bases = [...new Set(fs.map((f) => baseName(f.name, fo.name)))];
@@ -425,9 +437,19 @@
           }
         }
         const p = { id: fo.id, parentId: fo.parentId, trail: fo.trail, path: fo.path, cur: fo.name, target: "", status: "skip", note: "" };
-        if (fo.isRoot || fo.parentId === "root" || fo.parentId === "") p.note = "最上位・スキャン起点のフォルダは変更しません";
-        else if (keep.has(fo.id)) p.note = "「販売者ごとに仕分け」のフォルダは変更しません";
-        else if (!bases.length) p.note = (direct.get(fo.id) || []).length ? "品番の入ったファイルがないため変更しません" : "直下にファイルなし";
+        if (fo.isRoot || fo.parentId === "root" || fo.parentId === "") {
+          p.status = "same";
+          p.note = "最上位・スキャン起点のフォルダは変更しません";
+        } else if (keep.has(fo.id)) {
+          p.status = "same";
+          p.note = "「販売者ごとに仕分け」のフォルダは変更しません";
+        } else if (!bases.length && isPart(fo)) {
+          p.status = "same";
+          p.note = "作品の中の分割フォルダです（名前は変えません）";
+        } else if (!bases.length && partsOnly(fo)) {
+          p.status = "same";
+          p.note = "中身は分割フォルダです（名前は変えません）";
+        } else if (!bases.length) p.note = (direct.get(fo.id) || []).length ? "品番の入ったファイルがないため変更しません" : "直下にファイルなし";
         else if (bases.length > 1) {
           p.note = (fromSub ? "中に品番の異なるフォルダが複数: " : "直下に名前の異なるファイルが複数: ") + bases.slice(0, 3).join(" / ");
           p.cands = bases;
@@ -3617,6 +3639,9 @@
     ['追加できませんでした', "Couldn't add"], ['見つかりません', 'Not found'], ['もう一度追加', 'Add again'],
     ['保存先に見当たりません（削除・移動した可能性があります）', 'Not in the save folder (it may have been deleted or moved)'],
     ['このリンクを、リンク追加の画面にもう一度入れます', 'Put this link into the add-links screen again'],
+    // 5. フォルダ名：分割フォルダ（4.30.1）
+    ['作品の中の分割フォルダです（名前は変えません）', 'A part folder inside a work (name is kept)'],
+    ['中身は分割フォルダです（名前は変えません）', 'Contains only part folders (name is kept)'],
     // おまかせの周回・iPhone／iPad・実行の前の確認（4.30）
     ['販売者を調べるのはパソコンで（同期でこの端末にも反映されます）', 'Look up sellers on a computer (the results sync to this device)'],
     ['別の端末などで PikPak が変わっていたため、先に読み込み直します', 'PikPak was changed elsewhere (another device, etc.), so reloading first'],

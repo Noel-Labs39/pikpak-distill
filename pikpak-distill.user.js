@@ -7,7 +7,7 @@
 // @supportURL   https://github.com/Noel-Labs39/pikpak-distill/issues
 // @updateURL    https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
 // @downloadURL  https://raw.githubusercontent.com/Noel-Labs39/pikpak-distill/main/pikpak-distill.user.js
-// @version      4.30.1
+// @version      4.30.2
 // @icon         data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJwcGR1cC1sZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzIyYzNhNiIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMyZjZiZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3YjVjZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxOCIgZmlsbD0iIzE0MTYxYyIvPjxyZWN0IHg9IjkiIHk9IjE0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxyZWN0IHg9IjkiIHk9IjM0IiB3aWR0aD0iMTMiIGhlaWdodD0iMTYiIHJ4PSIzIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjUiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0yMiAyMmg2bDUgMTBNMjIgNDJoNmw1LTEwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcHBkdXAtbGcpIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTM2IDE4aDdhMTQgMTQgMCAwIDEgMCAyOGgtN3oiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNwcGR1cC1sZykiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iNTEiIGN5PSI0NSIgcj0iNiIgZmlsbD0iI2ZmYjAyMCIgc3Ryb2tlPSIjMTQxNjFjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDguMyA0NWwxLjkgMS45IDMuMS0zLjQiIHN0cm9rZT0iIzE0MTYxYyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=
 // @description  PikPak のファイル整理・重複整理を助けるツール。重複の見比べと削除、不要ファイルの削除、ファイル名・フォルダ名の整理、フォルダ一覧と簡易プレーヤーに対応。
 // @match        https://mypikpak.com/*
@@ -178,7 +178,7 @@
   const LS_OPT_NAME = 'ppdup:opt:cleanname:v1';
   const LS_OPT_JUNK = 'ppdup:opt:junk:v1';
   const SS_RESUME = 'ppdup:resume:v1';
-  const VER = '4.30.1'; // @version と合わせて更新する
+  const VER = '4.30.2'; // @version と合わせて更新する
 
   // ---------- 判定の部品（src/core/*.mjs）----------
   // 組み立てのときに esbuild で 1 つにまとめて、下の印の場所に入れる（PPCore）。画面側からは今までと同じ名前で呼ぶ
@@ -3197,12 +3197,17 @@
   /* ---- 4.25 シンプル／詳細・整理のホーム（次にやること・絵のタイル・確かめてほしいもの・下に固定の実行） ---- */
   #ppdup.simple .rail .adv,#ppdup.simple .rail .rl-grp,#ppdup.simple .adv-only{display:none!important}
   #ppdup.simple header nav{display:none}
-  #ppdup .rail .rl-mode{display:flex;flex:none;gap:2px;margin:8px 6px 0;padding:3px;border-radius:12px;background:var(--panel2)}
+  /* 見せ方（シンプル／詳細）：左のメニューのいちばん上（4.30.2）。切り替えると変わるメニューのすぐ上に置く */
+  #ppdup .rail .rl-mode{display:flex;flex:none;gap:2px;margin:0 6px 6px;padding:3px;border-radius:12px;background:var(--panel2)}
+  #ppdup .rail .rl-modelab{display:none}
+  #ppdup:not(.pop):not(.navmin) .rail .rl-modelab,#ppdup.narrow:not(.pop) .rail .rl-modelab{display:block;flex:none;padding:2px 12px 4px;font-size:11px;font-weight:800;color:var(--mute);letter-spacing:.04em}
+  @media (pointer:coarse){#ppdup .rail .rl-mode button{min-height:44px}}
   #ppdup .rail .rl-mode button{flex:1;width:auto!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:7px 4px!important;font-size:12px!important;font-weight:700!important;border-radius:9px!important;color:var(--mute)!important}
   #ppdup .rail .rl-mode button.on{background:var(--panel)!important;color:var(--fg)!important;box-shadow:0 1px 3px #0003}
+  html.pd-dark #ppdup .rail .rl-mode button.on{background:#3a3f4b!important}
   #ppdup .rail .rl-mode svg{width:16px!important;height:16px!important;color:currentColor!important}
-  #ppdup.pop .rail .rl-mode,#ppdup.narrow .rail .rl-mode,#ppdup.navmin .rail .rl-mode{flex-direction:column;margin:8px 0 0}
-  #ppdup.pop .rail .rl-mode span,#ppdup.narrow .rail .rl-mode span,#ppdup.navmin .rail .rl-mode span{display:none}
+  #ppdup.pop .rail .rl-mode,#ppdup.navmin:not(.narrow) .rail .rl-mode{flex-direction:column;margin:0 0 8px}
+  #ppdup.pop .rail .rl-mode span,#ppdup.navmin:not(.narrow) .rail .rl-mode span{display:none}
   #ppdup .hm{--warn:#b35f00;--warn-soft:#fff4e0;display:flex;flex-direction:column;gap:18px;max-width:1180px;min-height:100%;box-sizing:border-box}
   html.pd-dark #ppdup .hm{--warn:#f3a54a;--warn-soft:#3a2a12}
   #ppdup .hm-next{display:flex;align-items:center;gap:20px;padding:20px 22px;border-radius:16px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--pri-soft)}
@@ -3362,6 +3367,8 @@
   const root = document.createElement('div'); root.id = 'ppdup';
   root.innerHTML = `
     <aside class="rail" data-r="rail">
+      <div class="rl-modelab" aria-hidden="true">見せ方</div>
+      <div class="rl-mode" role="group" aria-label="見せ方"><button data-a="uimode" data-v="simple" title="シンプル（よく使う機能だけ）" aria-label="シンプル">${RAIL_IC.simple}<span>シンプル</span></button><button data-a="uimode" data-v="adv" title="詳細（すべての機能）" aria-label="詳細">${RAIL_IC.adv}<span>詳細</span></button></div>
       <div class="rl-grp" aria-hidden="true">整理する</div>
       <button data-a="toflow" data-rail="flow" title="整理（1〜8 のステップ）">${RAIL_IC.flow}<span>整理</span></button>
       <button data-a="tree" data-rail="tree" title="フォルダ一覧（Finder やエクスプローラーのように、フォルダを開いて中身を見られます）">${RAIL_IC.tree}<span>フォルダ​一覧</span></button>
@@ -3378,7 +3385,6 @@
       <div class="rl-sep"></div>
       <button data-a="settings" data-rail="set" title="設定（表示・再生・整理・情報）">${RAIL_IC.set}<span>設定</span></button>
       <button class="rl-sub adv" data-a="log" title="ログを見る・不具合を報告する">${RAIL_IC.log}<span>ログ・不具合の報告</span></button>
-      <div class="rl-mode" role="group" aria-label="見せ方"><button data-a="uimode" data-v="simple" title="シンプル（よく使う機能だけ）" aria-label="シンプル">${RAIL_IC.simple}<span>シンプル</span></button><button data-a="uimode" data-v="adv" title="詳細（すべての機能）" aria-label="詳細">${RAIL_IC.adv}<span>詳細</span></button></div>
       <button class="rl-acct" data-a="acct" data-r="acct" title="PikPak のログイン状態と同期"></button>
     </aside>
     <header>
